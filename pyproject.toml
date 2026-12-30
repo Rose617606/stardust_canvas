@@ -1,0 +1,105 @@
+[project]
+name = "stardust-canvas"
+version = "0.4.0"
+readme = "README.md"
+# Why >=3.12（P-156）：3.11 从来没有 CI/实跑证据（本机 venv 一直是 3.14；发版构建
+# `packaging/build_backend.ps1` 已于 W2 钉 3.12），声明面按实际支持面收口。
+requires-python = ">=3.12"
+authors = [{ name = "Stardust Canvas Authors" }]
+license = { text = "Apache-2.0" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    # 事件源（存储 2b 第 1 包）。**精确锁定**：监听语义按版本实测过
+    # （存储 2b 事件源侦察（2026-09-24，不入本仓）§3），换版本要重测三条代价
+    # （子文件重复 created / 跨目录移动退化 / 无写完成信号）。
+    # Why 直接依赖而不是靠 `uvicorn[standard]` 的传递依赖：那是 extra 的副作用，
+    # 哪天 uvicorn 换 extra 它就没了（侦察 §1.1 判据表第 4 行）。
+    "watchdog==6.0.0",
+    # 技能包读 YAML（`canvas/skills_service.py` 的 `_build_js_yaml_loader` 那一族，
+    # 按 js-yaml 的 1.2 core schema 自己改 loader）。用的是它却一直没直依赖——
+    # 同 watchdog 的理由：靠传递依赖＝哪天上游换 extra 就没了，2026-10-01 小修批补上。
+    "pyyaml>=6.0",
+    # Why 必须直依赖（2026-10-07 集成审查 F-1）：src 下 9 个文件顶层 `import httpx`
+    # （comfyui_client/engines/asr/tts/files_import 一族）。此前只在 dev extras，
+    # `pip install .` 生产安装后 import 即崩——开发环境靠 editable+dev 碰巧掩盖。
+    "httpx>=0.27",
+    # Why 必须直依赖（2026-10-07 集成审查 F-2）：4 个 router 的路由签名用
+    # `UploadFile | None = File(default=None)`（comfyui_inputs/comfyui_workflows/
+    # luts/upload_import）。FastAPI 注册路由时就 assert 本包，缺它＝启动即崩；
+    # venv 里那份是手动装的幽灵依赖（Required-by 为空），换构建机就丢。
+    "python-multipart>=0.0.9",
+    # Why 直依赖（声明面检查脚本首跑命中）：media_files.py 直
+    # import starlette（fastapi 的传递依赖）——「直 import 必须直声明」，靠传递
+    # 链＝哪天上游换依赖树它就没了（同 F-1 理由）。
+    "starlette>=0.41",
+    # HEIC 预览的**唯一可用后端**（P5，2026-10-11）。`heic-preview` 那条路由的解码链
+    # 原三级在本仓 win/linux 上全是"未建"（`sharp`/`heic-convert` 是 Node 侧的包、
+    # `sips` 只在 macOS）⇒ 不上它，那条路由在 win/linux **恒 500**。
+    # Why 主依赖而不是 extras（同族的 cairosvg 在 `raster` extras）：cairosvg 是
+    # **可选增强**（缺件有降级出口、主路照跑）；这一件是"那条路由到底能不能用"本身，
+    # 属核心能力。落地时按预先备好的 cp314 wheel 装（离线可复现）。
+    # 运行期仍**懒 import**（`_decode_heic_with_pillow_heif`）：缺件降级成链上"未建"一节，
+    # 不让一个解码栈把启动期拖崩。
+    "pillow-heif>=1.8",
+    # 重绘框 → 蒙版（`media_editor_local.ensure_redraw_mask`，2026-10-17）：直 import
+    # `PIL.Image`／`PIL.ImageDraw`。此前只有 `pillow-heif` 的传递链带进它——
+    # 按本仓「直 import 必须直声明」（声明面检查脚本），不能靠传递。
+    "pillow>=10",
+    # Why（P-154）：`canvas/text_versions.py` 的 zstd 编解码在 Python 3.14+ 用标准库
+    # `compression.zstd`（PEP 784），3.12/3.13 没有该包、回退到第三方 `zstandard`
+    # （两边产出同一 zstd 帧格式，调用门面一致）。marker 让 3.14+ 不必装这份依赖；
+    # 只捕获 ModuleNotFoundError 的顶层回退见该文件 import 处注释。
+    'zstandard>=0.25; python_version < "3.14"',
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+]
+# SVG 栅格化（watermark_apply._rasterize_svg 的可选增强）：缺件是常态
+# （延迟导入+降级 RasterizerUnavailable），装上自动生效——声明在明面，
+# 不进主依赖（watermark_apply.py:104-107 的 Why）。
+raster = [
+    "cairosvg>=2.7",
+]
+# MCP 服务器（`src/mcp_server/`，类 1「画布读写」九件）。**可选增强不是主依赖**：
+# 它是独立进程、走 stdio 由宿主客户端拉起，不跑 MCP 的部署（只有网关）不该被迫装它。
+#
+# 版本下限 = 实装版本 2.3.0，理由是**调用面换过**：2.x 的低层服务器是
+# `Server(name, on_list_tools=..., on_call_tool=...)`（钩子走构造参数），1.x 是
+# `@server.list_tools()` 装饰器形态；高层那层 2.x 里更名（`FastMCP` → `MCPServer`，
+# `mcp/server/fastmcp.py` 现在只抛迁移提示）。把下限钉在实装版本，别让"装了个 1.x"
+# 变成一条 import 期的怪错误。
+mcp = [
+    "mcp>=2.3.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ★ wheel 必须带上两处 SQLite 迁移目录。.sql 是数据文件，setuptools 默认不装
+# 非 .py 文件——漏了＝干净 `pip install .` 后开库 discover_migrations 直接
+# FileNotFoundError，服务起不来（IT-5 T-1 实测咬出；editable 安装直读 src/
+# 看不见此坑，同族先例＝F-1/F-2 声明面纪律）。
+[tool.setuptools.package-data]
+# `asset_projected_data_keys.json` 是前后端共享的写盘裁剪键表（P-283/P-286）：
+# `constants.py` 运行时读它，漏进 wheel ＝ 干净安装后 import 期 RuntimeError。
+canvas = [
+    "vault_store/migrations/*.sql",
+    "asset_center/migrations/*.sql",
+    "asset_projected_data_keys.json",
+]
+
+[tool.pytest.ini_options]
+# 全量测试从仓库根的 tests/ 收集：scope 外的测试＝系统性盲区（本仓有前科："测不到"
+# 其实是 cwd/scope 陷阱）。
+testpaths = ["tests"]
+asyncio_mode = "auto"

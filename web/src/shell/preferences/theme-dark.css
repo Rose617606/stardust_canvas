@@ -1,0 +1,73 @@
+/*
+ * 暗色主题 —— **同一套 token 的暗色值映射**（P-310，2026-10-27）。
+ *
+ * 事实来源：本仓退役前的暗版契约（`d3ce90e9^` 的 `theme.css` `:root`；
+ * 更早一版 `6200c355` 的「token 逐字接 MASTER 暗版」）。**变量名一个不改**，
+ * 只换值——不是第二套 token，所以组件层零改动（`@theme inline` 已把
+ * `--color-*` 指到这些变量上）。
+ *
+ * 为什么单开一张表而不是写回 `theme.css`：本包允许清单只到 `shell/**` 与
+ * `TopbarAccountMenu`；`theme.css` 是全局单一入口，改它超出本包范围。若后续
+ * 决定把暗版收回单一入口，把本文件的 `:root[data-theme="dark"]` 块整段搬进
+ * `theme.css` 即可（值与注释原样带走）。
+ *
+ * `--ink-block*` 三枚在暗版退役后才引入（亮版＝墨黑块＝活跃态）。暗底上墨黑块
+ * 会隐形，故沿用退役暗版里同语义的三枚值（primary/primary-foreground/muted-
+ * foreground），不新调色。
+ */
+
+/* 让 shadcn 组件的 `dark:` 分支跟随**用户选择**而不是操作系统：
+   不写这条的话，OS 暗色 + 用户选亮色时那些 `dark:` 工具类仍会生效。
+   本仓此前是浅色唯一，这条顺带把那个潜在不一致收口。 */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---- 灰阶：退役暗版逐字（d3ce90e9^） ---- */
+  --background: #101010;
+  --foreground: #eae9e7;
+  --card: #181818;
+  --card-foreground: #eae9e7;
+  --popover: #1e1e1e;
+  --popover-foreground: #eae9e7;
+  --primary: #eae9e7;
+  --primary-foreground: #141414;
+  /* UX-15（2026-11-02）：暗色「选中/次级态可辨」精修——原值 #1c1c1c/#242424 在
+     `--card #181818` 上只有 1.05:1 / 1.14:1，选中行与未选中行几乎同色（table 的
+     `data-[state=selected]:bg-muted` 首当其冲）。提到 1.41:1 / 1.51:1，且保持
+     muted < secondary 的层级不塌。门槛与实测见 `darkTokenContrast.test.ts`。 */
+  --secondary: #383838;
+  --secondary-foreground: #d6d4d1;
+  --muted: #333333;
+  --muted-foreground: #9c9a97;
+  --accent: #f26a2e;
+  --accent-ink: #f26a2e;
+  --accent-foreground: #141414;
+  --destructive: #ff7a7a;
+  --destructive-foreground: #141414;
+  /* UX-15：边框/输入框原值 #2c2c2c/#282828 在卡片底只有 1.25:1/1.18:1——看不见。
+     提到 #3a3a3a（1.56:1），与 `--edge` 同档；输入框边框与普通边框同可见度。 */
+  --border: #3a3a3a;
+  --input: #3a3a3a;
+  --ring: #f26a2e;
+
+  /* ---- 状态四色：退役暗版逐字 ---- */
+  --success: #3fb950;
+  --warning: #dca32b;
+  --info: #4c8dff;
+
+  /* ---- 墨黑块：暗底反转（值取退役暗版的同语义 token，不新调色） ---- */
+  --ink-block: #eae9e7;
+  --ink-block-foreground: #141414;
+  --ink-block-muted: #9c9a97;
+
+  /* ---- 画布专用 + 线条档：退役暗版逐字 ---- */
+  --bed: #0b0b0b;
+  --dot: #232323;
+  --edge: #3d3d3d;
+  --rule: #3a3a3a;
+
+  /* 浮层阴影：退役暗版值（亮版 0.14 在暗底太轻）。 */
+  --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.55);
+}

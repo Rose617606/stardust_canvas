@@ -1,0 +1,58 @@
+{
+  "title": "扩图（SDXL 1.0 Inpainting 本地轨——原生节点，产品路径按前端 offsets 扩边）",
+  "media_type": "image",
+  "params": {
+    "source": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "image_paths": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "prompt": {
+      "node": "pos",
+      "input": "text"
+    },
+    "seed": {
+      "node": "sampler",
+      "input": "seed"
+    },
+    "offset_left": {
+      "spots": [
+        {
+          "node": "pad",
+          "input": "left"
+        },
+        {
+          "node": "composite",
+          "input": "x"
+        }
+      ]
+    },
+    "offset_top": {
+      "spots": [
+        {
+          "node": "pad",
+          "input": "top"
+        },
+        {
+          "node": "composite",
+          "input": "y"
+        }
+      ]
+    },
+    "offset_right": {
+      "node": "pad",
+      "input": "right"
+    },
+    "offset_bottom": {
+      "node": "pad",
+      "input": "bottom"
+    }
+  },
+  "ignored_params": {
+    "resolution": "SDXL 本地轨的输出尺寸＝源图尺寸＋货单扩边量（offset_left/top/right/bottom；缺省左右各 256px），分辨率设置不改变扩边尺寸",
+    "aspect_ratio": "SDXL 本地轨的输出比例由源图与货单扩边量决定，比例设置暂不生效"
+  }
+}

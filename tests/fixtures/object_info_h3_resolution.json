@@ -1,0 +1,92 @@
+{
+  "provenance": {
+    "source": ".stardust/object_info.json（1202 节点快照）",
+    "fetched_at": "2026-10-09T23:40:45Z",
+    "nodes": {
+      "ResolutionSelector": [
+        "input.required.megapixels",
+        "input.required.multiple"
+      ],
+      "MiniMaxH3ImageToVideo": [
+        "input.required.width",
+        "input.required.height",
+        "input.required.length"
+      ]
+    },
+    "notes": "aspect_ratio 于 2026-11-07 按同一快照补入（C7 前端比对用）；其余字段值未改动。"
+  },
+  "object_info": {
+    "ResolutionSelector": {
+      "input": {
+        "required": {
+          "aspect_ratio": [
+            "COMBO",
+            {
+              "tooltip": "The aspect ratio for the output dimensions.",
+              "default": "1:1 (Square)",
+              "multiselect": false,
+              "options": [
+                "1:1 (Square)",
+                "2:3 (Portrait Photo)",
+                "3:2 (Photo)",
+                "3:4 (Portrait Standard)",
+                "4:3 (Standard)",
+                "9:16 (Portrait Widescreen)",
+                "16:9 (Widescreen)",
+                "21:9 (Ultrawide)"
+              ]
+            }
+          ],
+          "megapixels": [
+            "FLOAT",
+            {
+              "min": 0.1,
+              "max": 16.0,
+              "step": 0.1,
+              "default": 1.0
+            }
+          ],
+          "multiple": [
+            "INT",
+            {
+              "min": 8,
+              "max": 128,
+              "step": 4,
+              "default": 8
+            }
+          ]
+        }
+      }
+    },
+    "MiniMaxH3ImageToVideo": {
+      "input": {
+        "required": {
+          "width": [
+            "INT",
+            {
+              "min": 32,
+              "max": 16384,
+              "step": 32
+            }
+          ],
+          "height": [
+            "INT",
+            {
+              "min": 32,
+              "max": 16384,
+              "step": 32
+            }
+          ],
+          "length": [
+            "INT",
+            {
+              "min": 5,
+              "max": 3600,
+              "step": 17
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "unet": {
+    "inputs": {
+      "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "加载 2511 主模型（fp8mixed）"
+    }
+  },
+  "clip": {
+    "inputs": {
+      "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载文本编码器（qwen2.5-vl 7b）"
+    }
+  },
+  "vae": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载 VAE"
+    }
+  },
+  "load_source": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载源图（source 绑定落点）——★ 第二版：现在直喂三处（pos/neg 的 image1 ＋ vae_encode 的 pixels）；旧写「经 ImagePadForOutpaint 后分两路」"
+    }
+  },
+  "pos": {
+    "inputs": {
+      "clip": [
+        "clip",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ],
+      "image1": [
+        "load_source",
+        0
+      ],
+      "prompt": "Extend the image into the added border area. Keep the original image content unchanged.\n1. Style fidelity: match the source rendering style exactly - flat graphic, illustration, 3D render, or photograph. Never convert the image to a different medium. Do not add surface texture, grain, or noise the source does not have.\n2. Geometry: continue existing lines, horizons, planes and perspective naturally into the new area, at the same scale.\n3. Content: extend only what is already present at the border. Do not invent new objects, do not duplicate existing objects, do not add people.\n4. Color and light: match the source palette exactly, keep the same light direction and shading. No color shift, no vignette, no borders, no frames.\nSeamless, invisible transition. High fidelity, sharp."
+    },
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "_meta": {
+      "title": "正向编码（v8 提示词一字未动）——★ 第二版：image1 由 pad 改直取源图；提示词里「added border area」现指客户端合成时铺的白带（不是本工作流加的 pad）"
+    }
+  },
+  "neg": {
+    "inputs": {
+      "clip": [
+        "clip",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ],
+      "image1": [
+        "load_source",
+        0
+      ],
+      "prompt": "words, letters, typography, captions, watermark, signature, logo, duplicate objects, repeated elements, extra props, added texture, grain, noise"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "_meta": {
+      "title": "负向编码（v8 禁字表一字未动）——★ 第二版：image1 由 pad 改直取源图"
+    }
+  },
+  "pos_rm": {
+    "inputs": {
+      "conditioning": [
+        "pos",
+        0
+      ],
+      "reference_latents_method": "index_timestep_zero"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod",
+    "_meta": {
+      "title": "正向条件（reference latents）"
+    }
+  },
+  "neg_rm": {
+    "inputs": {
+      "conditioning": [
+        "neg",
+        0
+      ],
+      "reference_latents_method": "index_timestep_zero"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod",
+    "_meta": {
+      "title": "负向条件（同法）"
+    }
+  },
+  "model_sampling": {
+    "inputs": {
+      "model": [
+        "unet",
+        0
+      ],
+      "shift": 3.1
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "采样位移（shift 3.1）"
+    }
+  },
+  "cfg_norm": {
+    "inputs": {
+      "model": [
+        "model_sampling",
+        0
+      ],
+      "strength": 1.0,
+      "pre_cfg": false
+    },
+    "class_type": "CFGNorm",
+    "_meta": {
+      "title": "CFG 归一"
+    }
+  },
+  "lora": {
+    "inputs": {
+      "model": [
+        "cfg_norm",
+        0
+      ],
+      "lora_name": "Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+      "strength_model": 1.0
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "闪电加速（2509 版临时代打）"
+    }
+  },
+  "vae_encode": {
+    "inputs": {
+      "pixels": [
+        "load_source",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "源图入潜空间——★ 第二版：由 pad 改直取源图 ⇒ 潜空间尺寸＝交上来的那张图（＝客户端合成的目标画布），「按目标比例整张重出」就落在这一格"
+    }
+  },
+  "band_mask": {
+    "inputs": {
+      "image": [
+        "load_source",
+        0
+      ],
+      "color": 16777215
+    },
+    "class_type": "ImageColorToMask",
+    "_meta": {
+      "title": "白带掩码（0xFFFFFF）——★ 第三版：客户端合成的白底是**恰好纯白**（renderer 的 `ctx.fillStyle = \"#ffffff\"`，我方逐条对应 web/src/edit/outpaintComposite.ts；导出走 canvas.toBlob(..., \"image/png\")、上传链不二次编码）⇒ 用「恰好等于 16777215」逐像素选中白带。已知边界：源图内部若也有**恰好纯白**的像素会被一起选中（本批输入图实测为 0；一般用户图不保证——治本要「透明带合成」或路由补 offsetX/targetWidth，另开单）"
+    }
+  },
+  "latent_mask": {
+    "inputs": {
+      "samples": [
+        "vae_encode",
+        0
+      ],
+      "mask": [
+        "band_mask",
+        0
+      ]
+    },
+    "class_type": "SetLatentNoiseMask",
+    "_meta": {
+      "title": "潜空间掩码（只对白带去噪）——★ 第三版接回：掩码=1 的区域被重画、=0 的区域每步被恢复成原 latent（ComfyUI comfy/samplers.py：`out = out * denoise_mask + self.latent_image * latent_mask`）⇒ 源区不被重画、白带被补成画面。★ 与第一版的差别：第一版的掩码来自 ImagePadForOutpaint（它只能给**它自己扩出来**的那圈打掩码）；白带在第二版起是**客户端合成**出来的，在画布**内部** ⇒ 掩码必须从图上认（band_mask）"
+    }
+  },
+  "sampler": {
+    "inputs": {
+      "model": [
+        "cfg_norm",
+        0
+      ],
+      "seed": 0,
+      "steps": 20,
+      "cfg": 4.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "pos_rm",
+        0
+      ],
+      "negative": [
+        "neg_rm",
+        0
+      ],
+      "latent_image": [
+        "latent_mask",
+        0
+      ],
+      "denoise": 1.0
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "采样（20 步／cfg 4.0／**只重绘白带**）——★ 第三版：latent_image 由 vae_encode 改回经 SetLatentNoiseMask（＝第一版那格接回来，掩码换来源）。denoise=1.0 是**对的**：掩码外的 latent 每步被恢复，1.0 只作用在掩码内（第二版那次整幅重画是**掩码没了**造成的，不是 denoise——见 git 上一版与本件第三版）。撤法＝本文件 git 上一版（把 latent_image 接回 vae_encode 并删掉 band_mask／latent_mask 两节点）"
+    }
+  },
+  "decode": {
+    "inputs": {
+      "samples": [
+        "sampler",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "解码"
+    }
+  },
+  "save": {
+    "inputs": {
+      "images": [
+        "decode",
+        0
+      ],
+      "filename_prefix": "qwen_image_outpaint_v2"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图片——★ 第二版前缀（旧前缀 qwen_image_outpaint_v8；换前缀顺带让 ComfyUI 执行缓存必然失效一次，便于验真跑）"
+    }
+  },
+  "sink_resolution": {
+    "inputs": {
+      "value": "1K"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "参数占位（resolution：本地轨不消费——出图尺寸由图（潜空间）定；旧写「按扩后尺寸」，第二版同义：按交上来的合成图尺寸）"
+    }
+  },
+  "sink_aspect_ratio": {
+    "inputs": {
+      "value": 0.0
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "参数占位（aspect_ratio：本地轨仍不消费，但第二版已判——旧写「固定 pad；按比例扩边留第二版」已闭：比例不再由本工作流扩，改由客户端合成时烘进图（渲染端 compositeOutpaintCanvas／handleOutpaint 两条负责合成，云端只收整图＋prompt）；本轨再消费它＝把同一件事做两遍。撤法＝若将来改由本轨按比例扩，得先给路由补 targetWidth／offsetX 那几格（现 DTO 五键里没有））"
+    }
+  }
+}

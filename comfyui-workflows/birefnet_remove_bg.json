@@ -1,0 +1,77 @@
+{
+  "load_source": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载源图"
+    }
+  },
+  "bg_model": {
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    },
+    "class_type": "LoadBackgroundRemovalModel",
+    "_meta": {
+      "title": "加载去背景模型（BiRefNet）"
+    }
+  },
+  "remove_bg": {
+    "inputs": {
+      "bg_removal_model": [
+        "bg_model",
+        0
+      ],
+      "image": [
+        "load_source",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground",
+    "_meta": {
+      "title": "去背景（出**前景**掩码：人像=1——节点自带 tooltip「Generated foreground mask」，实现 comfy/bg_removal_model.py 的 `mask = out.sigmoid()`）"
+    }
+  },
+  "alpha_invert": {
+    "inputs": {
+      "mask": [
+        "remove_bg",
+        0
+      ]
+    },
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "掩码反相（`out = 1.0 - mask`）——★ 修「人像被挖空」那一刀：下游 JoinImageWithAlpha **自己就做一次** `alpha = 1.0 - resize_mask(...)`（comfy_extras/nodes_compositing.py），而 RemoveBackground 给的是前景掩码 ⇒ 不先反回来，写出的 alpha＝1-前景＝**人像透明、背景不透明**（2026-10-16 现场实证）。撤法＝删本节点并把 join_alpha 的 alpha 接回 remove_bg（＝git 上一版）"
+    }
+  },
+  "join_alpha": {
+    "inputs": {
+      "image": [
+        "load_source",
+        0
+      ],
+      "alpha": [
+        "alpha_invert",
+        0
+      ]
+    },
+    "class_type": "JoinImageWithAlpha",
+    "_meta": {
+      "title": "合成透明通道（PNG 带 alpha）——★ 修后：alpha 来自 alpha_invert（＝前景掩码本体）⇒ 人像不透明、背景透明"
+    }
+  },
+  "save": {
+    "inputs": {
+      "images": [
+        "join_alpha",
+        0
+      ],
+      "filename_prefix": "birefnet_remove_bg"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图片"
+    }
+  }
+}

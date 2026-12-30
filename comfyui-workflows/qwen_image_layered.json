@@ -1,0 +1,272 @@
+{
+  "37": {
+    "inputs": {
+      "unet_name": "qwen_image_layered_fp8mixed.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "加载主模型（Qwen-Image-Layered——档位已换 fp8mixed，盘只装得下它）"
+    }
+  },
+  "38": {
+    "inputs": {
+      "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载文本编码器（qwen2.5-vl 7b）"
+    }
+  },
+  "39": {
+    "inputs": {
+      "vae_name": "qwen_image_layered_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载 VAE（layered 专用——与 qwen_image_vae 不同权重）"
+    }
+  },
+  "74": {
+    "inputs": {
+      "image": "coastal_smiling_woman.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载源图（source 绑定落点）"
+    }
+  },
+  "82": {
+    "inputs": {
+      "image": [
+        "74",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "largest_size": 640
+    },
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "按最长边规整到 640（lanczos）"
+    }
+  },
+  "116": {
+    "inputs": {
+      "value": ""
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "提示词（prompt 绑定落点）"
+    }
+  },
+  "6": {
+    "inputs": {
+      "clip": [
+        "38",
+        0
+      ],
+      "text": [
+        "116",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode（Positive Prompt）"
+    }
+  },
+  "7": {
+    "inputs": {
+      "clip": [
+        "38",
+        0
+      ],
+      "text": ""
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode（Negative Prompt）"
+    }
+  },
+  "69": {
+    "inputs": {
+      "conditioning": [
+        "6",
+        0
+      ],
+      "latent": [
+        "71",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent（正向；引导潜＝源图）"
+    }
+  },
+  "70": {
+    "inputs": {
+      "conditioning": [
+        "7",
+        0
+      ],
+      "latent": [
+        "71",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent（负向；引导潜＝源图）"
+    }
+  },
+  "66": {
+    "inputs": {
+      "model": [
+        "37",
+        0
+      ],
+      "shift": 1
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "采样位移（shift=1）"
+    }
+  },
+  "78": {
+    "inputs": {
+      "image": [
+        "82",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "量尺寸（width/height 喂空潜骨架）"
+    }
+  },
+  "71": {
+    "inputs": {
+      "pixels": [
+        "82",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "源图入潜空间"
+    }
+  },
+  "118": {
+    "inputs": {
+      "width": [
+        "78",
+        0
+      ],
+      "height": [
+        "78",
+        1
+      ],
+      "layers": 2,
+      "batch_size": 1
+    },
+    "class_type": "EmptyQwenImageLayeredLatentImage",
+    "_meta": {
+      "title": "空潜骨架（layers=2：输出＝layers+1 帧，后面丢第 1 帧）"
+    }
+  },
+  "3": {
+    "inputs": {
+      "model": [
+        "66",
+        0
+      ],
+      "positive": [
+        "69",
+        0
+      ],
+      "negative": [
+        "70",
+        0
+      ],
+      "latent_image": [
+        "118",
+        0
+      ],
+      "steps": 20,
+      "cfg": 2.5,
+      "seed": 331728509923362,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "采样（20 步／cfg 2.5／euler/simple）"
+    }
+  },
+  "140": {
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "dim": "t",
+      "index": 1,
+      "amount": 16384
+    },
+    "class_type": "LatentCut",
+    "_meta": {
+      "title": "沿 t 切走第 0 帧（dim=t, index=1, amount=16384）"
+    }
+  },
+  "76": {
+    "inputs": {
+      "samples": [
+        "140",
+        0
+      ],
+      "dim": "t",
+      "slice_size": 1
+    },
+    "class_type": "LatentCutToBatch",
+    "_meta": {
+      "title": "t 维转批（dim=t, slice_size=1）——N 层＝一批 N 张"
+    }
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "76",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "解码"
+    }
+  },
+  "60": {
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "Qwen-image-layers"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图片（一批 N 张各落一个文件；output_prefix 绑定落点）"
+    }
+  }
+}

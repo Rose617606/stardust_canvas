@@ -1,0 +1,1597 @@
+{
+  "generated_with": "DTO 白名单闸 check_dto_gate（由一次性生成器产出，生成器已在交付前删除）",
+  "cases": [
+    {
+      "id": "group/clean_min",
+      "route": "POST api/canvas/group",
+      "input": {
+        "nodeIds": [
+          "a",
+          "b"
+        ]
+      },
+      "message": null
+    },
+    {
+      "id": "group/unknown_1",
+      "route": "POST api/canvas/group",
+      "input": {
+        "nodeIds": [
+          "a",
+          "b"
+        ],
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "group/unknown_2",
+      "route": "POST api/canvas/group",
+      "input": {
+        "nodeIds": [
+          "a",
+          "b"
+        ],
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "group/empty",
+      "route": "POST api/canvas/group",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "group/blind___defineGetter__",
+      "route": "POST api/canvas/group",
+      "input": {
+        "nodeIds": [
+          "a",
+          "b"
+        ],
+        "__defineGetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "ungroup/clean_min",
+      "route": "POST api/canvas/ungroup",
+      "input": {
+        "groupId": "g"
+      },
+      "message": null
+    },
+    {
+      "id": "ungroup/unknown_1",
+      "route": "POST api/canvas/ungroup",
+      "input": {
+        "groupId": "g",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "ungroup/unknown_2",
+      "route": "POST api/canvas/ungroup",
+      "input": {
+        "groupId": "g",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "ungroup/empty",
+      "route": "POST api/canvas/ungroup",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "ungroup/blind___defineSetter__",
+      "route": "POST api/canvas/ungroup",
+      "input": {
+        "groupId": "g",
+        "__defineSetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "tags-create/clean_min",
+      "route": "POST api/canvas/tags",
+      "input": {
+        "name": "n",
+        "revision": 0
+      },
+      "message": null
+    },
+    {
+      "id": "tags-create/unknown_1",
+      "route": "POST api/canvas/tags",
+      "input": {
+        "name": "n",
+        "revision": 0,
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "tags-create/unknown_2",
+      "route": "POST api/canvas/tags",
+      "input": {
+        "name": "n",
+        "revision": 0,
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "tags-create/empty",
+      "route": "POST api/canvas/tags",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "tags-create/blind___lookupGetter__",
+      "route": "POST api/canvas/tags",
+      "input": {
+        "name": "n",
+        "revision": 0,
+        "__lookupGetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "tags-update/clean_min",
+      "route": "PATCH api/canvas/tags/:id",
+      "input": {
+        "revision": 0
+      },
+      "message": null
+    },
+    {
+      "id": "tags-update/unknown_1",
+      "route": "PATCH api/canvas/tags/:id",
+      "input": {
+        "revision": 0,
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "tags-update/unknown_2",
+      "route": "PATCH api/canvas/tags/:id",
+      "input": {
+        "revision": 0,
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "tags-update/empty",
+      "route": "PATCH api/canvas/tags/:id",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "tags-update/blind___lookupSetter__",
+      "route": "PATCH api/canvas/tags/:id",
+      "input": {
+        "revision": 0,
+        "__lookupSetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "tags-order/clean_min",
+      "route": "PUT api/canvas/tags/order",
+      "input": {
+        "tagIds": [],
+        "revision": 0
+      },
+      "message": null
+    },
+    {
+      "id": "tags-order/unknown_1",
+      "route": "PUT api/canvas/tags/order",
+      "input": {
+        "tagIds": [],
+        "revision": 0,
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "tags-order/unknown_2",
+      "route": "PUT api/canvas/tags/order",
+      "input": {
+        "tagIds": [],
+        "revision": 0,
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "tags-order/empty",
+      "route": "PUT api/canvas/tags/order",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "tags-order/blind___proto__",
+      "route": "PUT api/canvas/tags/order",
+      "input": {
+        "tagIds": [],
+        "revision": 0,
+        "__proto__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "tags-delete/clean_min",
+      "route": "DELETE api/canvas/tags/:id",
+      "input": {
+        "revision": 0
+      },
+      "message": null
+    },
+    {
+      "id": "tags-delete/unknown_1",
+      "route": "DELETE api/canvas/tags/:id",
+      "input": {
+        "revision": 0,
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "tags-delete/unknown_2",
+      "route": "DELETE api/canvas/tags/:id",
+      "input": {
+        "revision": 0,
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "tags-delete/empty",
+      "route": "DELETE api/canvas/tags/:id",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "tags-delete/blind_constructor",
+      "route": "DELETE api/canvas/tags/:id",
+      "input": {
+        "revision": 0,
+        "constructor": 1
+      },
+      "message": null
+    },
+    {
+      "id": "add-node/clean_min",
+      "route": "POST api/canvas/add-node",
+      "input": {
+        "assetId": "a1"
+      },
+      "message": null
+    },
+    {
+      "id": "add-node/unknown_1",
+      "route": "POST api/canvas/add-node",
+      "input": {
+        "assetId": "a1",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "add-node/unknown_2",
+      "route": "POST api/canvas/add-node",
+      "input": {
+        "assetId": "a1",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "add-node/empty",
+      "route": "POST api/canvas/add-node",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "add-node/blind_hasOwnProperty",
+      "route": "POST api/canvas/add-node",
+      "input": {
+        "assetId": "a1",
+        "hasOwnProperty": 1
+      },
+      "message": null
+    },
+    {
+      "id": "nodes-detail/clean_min",
+      "route": "POST api/canvas/nodes/detail",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ]
+      },
+      "message": null
+    },
+    {
+      "id": "nodes-detail/unknown_1",
+      "route": "POST api/canvas/nodes/detail",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ],
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "nodes-detail/unknown_2",
+      "route": "POST api/canvas/nodes/detail",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ],
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "nodes-detail/empty",
+      "route": "POST api/canvas/nodes/detail",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "nodes-detail/blind_isPrototypeOf",
+      "route": "POST api/canvas/nodes/detail",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ],
+        "isPrototypeOf": 1
+      },
+      "message": null
+    },
+    {
+      "id": "nodes-delete/clean_min",
+      "route": "POST api/canvas/nodes/delete",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ]
+      },
+      "message": null
+    },
+    {
+      "id": "nodes-delete/unknown_1",
+      "route": "POST api/canvas/nodes/delete",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ],
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "nodes-delete/unknown_2",
+      "route": "POST api/canvas/nodes/delete",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ],
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "nodes-delete/empty",
+      "route": "POST api/canvas/nodes/delete",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "nodes-delete/blind_propertyIsEnumerable",
+      "route": "POST api/canvas/nodes/delete",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ],
+        "propertyIsEnumerable": 1
+      },
+      "message": null
+    },
+    {
+      "id": "focus/clean_min",
+      "route": "POST api/canvas/focus",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ]
+      },
+      "message": null
+    },
+    {
+      "id": "focus/unknown_1",
+      "route": "POST api/canvas/focus",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ],
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "focus/unknown_2",
+      "route": "POST api/canvas/focus",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ],
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "focus/empty",
+      "route": "POST api/canvas/focus",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "focus/blind_prototype",
+      "route": "POST api/canvas/focus",
+      "input": {
+        "nodeIds": [
+          "n1"
+        ],
+        "prototype": 1
+      },
+      "message": null
+    },
+    {
+      "id": "text-node/clean_min",
+      "route": "POST api/canvas/text-node",
+      "input": {
+        "content": "hi"
+      },
+      "message": null
+    },
+    {
+      "id": "text-node/unknown_1",
+      "route": "POST api/canvas/text-node",
+      "input": {
+        "content": "hi",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "text-node/unknown_2",
+      "route": "POST api/canvas/text-node",
+      "input": {
+        "content": "hi",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "text-node/empty",
+      "route": "POST api/canvas/text-node",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "text-node/blind_toLocaleString",
+      "route": "POST api/canvas/text-node",
+      "input": {
+        "content": "hi",
+        "toLocaleString": 1
+      },
+      "message": null
+    },
+    {
+      "id": "text-node-apply-edits/clean_min",
+      "route": "POST api/canvas/text-node/apply-edits",
+      "input": {
+        "nodeId": "n1",
+        "edits": [
+          {
+            "annotationId": "a",
+            "exact": "e",
+            "replacement": "r"
+          }
+        ]
+      },
+      "message": null
+    },
+    {
+      "id": "text-node-apply-edits/unknown_1",
+      "route": "POST api/canvas/text-node/apply-edits",
+      "input": {
+        "nodeId": "n1",
+        "edits": [
+          {
+            "annotationId": "a",
+            "exact": "e",
+            "replacement": "r"
+          }
+        ],
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "text-node-apply-edits/unknown_2",
+      "route": "POST api/canvas/text-node/apply-edits",
+      "input": {
+        "nodeId": "n1",
+        "edits": [
+          {
+            "annotationId": "a",
+            "exact": "e",
+            "replacement": "r"
+          }
+        ],
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "text-node-apply-edits/empty",
+      "route": "POST api/canvas/text-node/apply-edits",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "text-node-apply-edits/blind_toString",
+      "route": "POST api/canvas/text-node/apply-edits",
+      "input": {
+        "nodeId": "n1",
+        "edits": [
+          {
+            "annotationId": "a",
+            "exact": "e",
+            "replacement": "r"
+          }
+        ],
+        "toString": 1
+      },
+      "message": null
+    },
+    {
+      "id": "text-node-revert-edits/clean_min",
+      "route": "POST api/canvas/text-node/revert-edits",
+      "input": {
+        "nodeId": "n1",
+        "edits": [
+          {
+            "annotationId": "a",
+            "exact": "e",
+            "replacement": "r"
+          }
+        ]
+      },
+      "message": null
+    },
+    {
+      "id": "text-node-revert-edits/unknown_1",
+      "route": "POST api/canvas/text-node/revert-edits",
+      "input": {
+        "nodeId": "n1",
+        "edits": [
+          {
+            "annotationId": "a",
+            "exact": "e",
+            "replacement": "r"
+          }
+        ],
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "text-node-revert-edits/unknown_2",
+      "route": "POST api/canvas/text-node/revert-edits",
+      "input": {
+        "nodeId": "n1",
+        "edits": [
+          {
+            "annotationId": "a",
+            "exact": "e",
+            "replacement": "r"
+          }
+        ],
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "text-node-revert-edits/empty",
+      "route": "POST api/canvas/text-node/revert-edits",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "text-node-revert-edits/blind_valueOf",
+      "route": "POST api/canvas/text-node/revert-edits",
+      "input": {
+        "nodeId": "n1",
+        "edits": [
+          {
+            "annotationId": "a",
+            "exact": "e",
+            "replacement": "r"
+          }
+        ],
+        "valueOf": 1
+      },
+      "message": null
+    },
+    {
+      "id": "table-node/clean_min",
+      "route": "POST api/canvas/table-node",
+      "input": {
+        "columns": [
+          {
+            "title": "t"
+          }
+        ],
+        "filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "columnIndex": 0,
+              "op": "equals"
+            }
+          ]
+        }
+      },
+      "message": null
+    },
+    {
+      "id": "table-node/unknown_1",
+      "route": "POST api/canvas/table-node",
+      "input": {
+        "columns": [
+          {
+            "title": "t"
+          }
+        ],
+        "filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "columnIndex": 0,
+              "op": "equals"
+            }
+          ]
+        },
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "table-node/unknown_2",
+      "route": "POST api/canvas/table-node",
+      "input": {
+        "columns": [
+          {
+            "title": "t"
+          }
+        ],
+        "filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "columnIndex": 0,
+              "op": "equals"
+            }
+          ]
+        },
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "table-node/empty",
+      "route": "POST api/canvas/table-node",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "table-node/blind___defineGetter__",
+      "route": "POST api/canvas/table-node",
+      "input": {
+        "columns": [
+          {
+            "title": "t"
+          }
+        ],
+        "filter": {
+          "match": "all",
+          "conditions": [
+            {
+              "columnIndex": 0,
+              "op": "equals"
+            }
+          ]
+        },
+        "__defineGetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "media-node/clean_min",
+      "route": "POST api/canvas/media-node",
+      "input": {
+        "assetPath": "/a/b.png"
+      },
+      "message": null
+    },
+    {
+      "id": "media-node/unknown_1",
+      "route": "POST api/canvas/media-node",
+      "input": {
+        "assetPath": "/a/b.png",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "media-node/unknown_2",
+      "route": "POST api/canvas/media-node",
+      "input": {
+        "assetPath": "/a/b.png",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "media-node/empty",
+      "route": "POST api/canvas/media-node",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "media-node/blind___defineSetter__",
+      "route": "POST api/canvas/media-node",
+      "input": {
+        "assetPath": "/a/b.png",
+        "__defineSetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "file-node/clean_min",
+      "route": "POST api/canvas/file-node",
+      "input": {
+        "assetPath": "/a/b.png"
+      },
+      "message": null
+    },
+    {
+      "id": "file-node/unknown_1",
+      "route": "POST api/canvas/file-node",
+      "input": {
+        "assetPath": "/a/b.png",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "file-node/unknown_2",
+      "route": "POST api/canvas/file-node",
+      "input": {
+        "assetPath": "/a/b.png",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "file-node/empty",
+      "route": "POST api/canvas/file-node",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "file-node/blind___lookupGetter__",
+      "route": "POST api/canvas/file-node",
+      "input": {
+        "assetPath": "/a/b.png",
+        "__lookupGetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "nodes-group/clean_min",
+      "route": "POST api/canvas/nodes-group",
+      "input": {
+        "sourceNodeId": "s",
+        "assetIds": [
+          "a1"
+        ]
+      },
+      "message": null
+    },
+    {
+      "id": "nodes-group/unknown_1",
+      "route": "POST api/canvas/nodes-group",
+      "input": {
+        "sourceNodeId": "s",
+        "assetIds": [
+          "a1"
+        ],
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "nodes-group/unknown_2",
+      "route": "POST api/canvas/nodes-group",
+      "input": {
+        "sourceNodeId": "s",
+        "assetIds": [
+          "a1"
+        ],
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "nodes-group/empty",
+      "route": "POST api/canvas/nodes-group",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "nodes-group/blind___lookupSetter__",
+      "route": "POST api/canvas/nodes-group",
+      "input": {
+        "sourceNodeId": "s",
+        "assetIds": [
+          "a1"
+        ],
+        "__lookupSetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "selection/clean_min",
+      "route": "POST api/canvas/selection",
+      "input": {
+        "nodeIds": []
+      },
+      "message": null
+    },
+    {
+      "id": "selection/unknown_1",
+      "route": "POST api/canvas/selection",
+      "input": {
+        "nodeIds": [],
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "selection/unknown_2",
+      "route": "POST api/canvas/selection",
+      "input": {
+        "nodeIds": [],
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "selection/empty",
+      "route": "POST api/canvas/selection",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "selection/blind___proto__",
+      "route": "POST api/canvas/selection",
+      "input": {
+        "nodeIds": [],
+        "__proto__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "text-edit-state/clean_min",
+      "route": "POST api/canvas/text-edit-state",
+      "input": {
+        "nodeId": "n1",
+        "active": true
+      },
+      "message": null
+    },
+    {
+      "id": "text-edit-state/unknown_1",
+      "route": "POST api/canvas/text-edit-state",
+      "input": {
+        "nodeId": "n1",
+        "active": true,
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "text-edit-state/unknown_2",
+      "route": "POST api/canvas/text-edit-state",
+      "input": {
+        "nodeId": "n1",
+        "active": true,
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "text-edit-state/empty",
+      "route": "POST api/canvas/text-edit-state",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "text-edit-state/blind_constructor",
+      "route": "POST api/canvas/text-edit-state",
+      "input": {
+        "nodeId": "n1",
+        "active": true,
+        "constructor": 1
+      },
+      "message": null
+    },
+    {
+      "id": "plugin-data/clean_min",
+      "route": "POST api/canvas/plugin-data",
+      "input": {
+        "nodeId": "n1",
+        "key": "k"
+      },
+      "message": null
+    },
+    {
+      "id": "plugin-data/unknown_1",
+      "route": "POST api/canvas/plugin-data",
+      "input": {
+        "nodeId": "n1",
+        "key": "k",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "plugin-data/unknown_2",
+      "route": "POST api/canvas/plugin-data",
+      "input": {
+        "nodeId": "n1",
+        "key": "k",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "plugin-data/empty",
+      "route": "POST api/canvas/plugin-data",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "plugin-data/blind_hasOwnProperty",
+      "route": "POST api/canvas/plugin-data",
+      "input": {
+        "nodeId": "n1",
+        "key": "k",
+        "hasOwnProperty": 1
+      },
+      "message": null
+    },
+    {
+      "id": "plugin-data-read/clean_min",
+      "route": "POST api/canvas/plugin-data/read",
+      "input": {
+        "nodeId": "n1"
+      },
+      "message": null
+    },
+    {
+      "id": "plugin-data-read/unknown_1",
+      "route": "POST api/canvas/plugin-data/read",
+      "input": {
+        "nodeId": "n1",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "plugin-data-read/unknown_2",
+      "route": "POST api/canvas/plugin-data/read",
+      "input": {
+        "nodeId": "n1",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "plugin-data-read/empty",
+      "route": "POST api/canvas/plugin-data/read",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "plugin-data-read/blind_isPrototypeOf",
+      "route": "POST api/canvas/plugin-data/read",
+      "input": {
+        "nodeId": "n1",
+        "isPrototypeOf": 1
+      },
+      "message": null
+    },
+    {
+      "id": "placeholder-group/clean_min",
+      "route": "POST api/canvas/placeholder-group",
+      "input": {
+        "sourceNodeId": "s",
+        "cells": [
+          {
+            "prompt": "p",
+            "model": "m"
+          }
+        ]
+      },
+      "message": null
+    },
+    {
+      "id": "placeholder-group/unknown_1",
+      "route": "POST api/canvas/placeholder-group",
+      "input": {
+        "sourceNodeId": "s",
+        "cells": [
+          {
+            "prompt": "p",
+            "model": "m"
+          }
+        ],
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "placeholder-group/unknown_2",
+      "route": "POST api/canvas/placeholder-group",
+      "input": {
+        "sourceNodeId": "s",
+        "cells": [
+          {
+            "prompt": "p",
+            "model": "m"
+          }
+        ],
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "placeholder-group/empty",
+      "route": "POST api/canvas/placeholder-group",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "placeholder-group/blind_propertyIsEnumerable",
+      "route": "POST api/canvas/placeholder-group",
+      "input": {
+        "sourceNodeId": "s",
+        "cells": [
+          {
+            "prompt": "p",
+            "model": "m"
+          }
+        ],
+        "propertyIsEnumerable": 1
+      },
+      "message": null
+    },
+    {
+      "id": "group-recent-outputs/clean_min",
+      "route": "POST api/canvas/group-recent-outputs",
+      "input": {
+        "label": "L"
+      },
+      "message": null
+    },
+    {
+      "id": "group-recent-outputs/unknown_1",
+      "route": "POST api/canvas/group-recent-outputs",
+      "input": {
+        "label": "L",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "group-recent-outputs/unknown_2",
+      "route": "POST api/canvas/group-recent-outputs",
+      "input": {
+        "label": "L",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "group-recent-outputs/empty",
+      "route": "POST api/canvas/group-recent-outputs",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "group-recent-outputs/blind_prototype",
+      "route": "POST api/canvas/group-recent-outputs",
+      "input": {
+        "label": "L",
+        "prototype": 1
+      },
+      "message": null
+    },
+    {
+      "id": "placeholder/clean_min",
+      "route": "POST api/canvas/placeholder",
+      "input": {
+        "sourceNodeId": "s",
+        "prompt": "p"
+      },
+      "message": null
+    },
+    {
+      "id": "placeholder/unknown_1",
+      "route": "POST api/canvas/placeholder",
+      "input": {
+        "sourceNodeId": "s",
+        "prompt": "p",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "placeholder/unknown_2",
+      "route": "POST api/canvas/placeholder",
+      "input": {
+        "sourceNodeId": "s",
+        "prompt": "p",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "placeholder/empty",
+      "route": "POST api/canvas/placeholder",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "placeholder/blind_toLocaleString",
+      "route": "POST api/canvas/placeholder",
+      "input": {
+        "sourceNodeId": "s",
+        "prompt": "p",
+        "toLocaleString": 1
+      },
+      "message": null
+    },
+    {
+      "id": "placeholder-fail/clean_min",
+      "route": "POST api/canvas/placeholder/fail",
+      "input": {
+        "placeholderId": "p",
+        "errorMessage": "e"
+      },
+      "message": null
+    },
+    {
+      "id": "placeholder-fail/unknown_1",
+      "route": "POST api/canvas/placeholder/fail",
+      "input": {
+        "placeholderId": "p",
+        "errorMessage": "e",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "placeholder-fail/unknown_2",
+      "route": "POST api/canvas/placeholder/fail",
+      "input": {
+        "placeholderId": "p",
+        "errorMessage": "e",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "placeholder-fail/empty",
+      "route": "POST api/canvas/placeholder/fail",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "placeholder-fail/blind_toString",
+      "route": "POST api/canvas/placeholder/fail",
+      "input": {
+        "placeholderId": "p",
+        "errorMessage": "e",
+        "toString": 1
+      },
+      "message": null
+    },
+    {
+      "id": "placeholder-cleanup/clean_min",
+      "route": "POST api/canvas/placeholder/cleanup",
+      "input": {
+        "placeholderId": "p"
+      },
+      "message": null
+    },
+    {
+      "id": "placeholder-cleanup/unknown_1",
+      "route": "POST api/canvas/placeholder/cleanup",
+      "input": {
+        "placeholderId": "p",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "placeholder-cleanup/unknown_2",
+      "route": "POST api/canvas/placeholder/cleanup",
+      "input": {
+        "placeholderId": "p",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "placeholder-cleanup/empty",
+      "route": "POST api/canvas/placeholder/cleanup",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "placeholder-cleanup/blind_valueOf",
+      "route": "POST api/canvas/placeholder/cleanup",
+      "input": {
+        "placeholderId": "p",
+        "valueOf": 1
+      },
+      "message": null
+    },
+    {
+      "id": "execute-group/clean_min",
+      "route": "POST api/canvas/execute-group",
+      "input": {
+        "groupId": "g"
+      },
+      "message": null
+    },
+    {
+      "id": "execute-group/unknown_1",
+      "route": "POST api/canvas/execute-group",
+      "input": {
+        "groupId": "g",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "execute-group/unknown_2",
+      "route": "POST api/canvas/execute-group",
+      "input": {
+        "groupId": "g",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "execute-group/empty",
+      "route": "POST api/canvas/execute-group",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "execute-group/blind___defineGetter__",
+      "route": "POST api/canvas/execute-group",
+      "input": {
+        "groupId": "g",
+        "__defineGetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "generate-image/clean_min",
+      "route": "POST api/generate/image",
+      "input": {
+        "backend": "comfyui",
+        "prompt": "p"
+      },
+      "message": null
+    },
+    {
+      "id": "generate-image/unknown_1",
+      "route": "POST api/generate/image",
+      "input": {
+        "backend": "comfyui",
+        "prompt": "p",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "generate-image/unknown_2",
+      "route": "POST api/generate/image",
+      "input": {
+        "backend": "comfyui",
+        "prompt": "p",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "generate-image/empty",
+      "route": "POST api/generate/image",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "generate-image/blind___defineSetter__",
+      "route": "POST api/generate/image",
+      "input": {
+        "backend": "comfyui",
+        "prompt": "p",
+        "__defineSetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "generate-video/clean_min",
+      "route": "POST api/generate/video",
+      "input": {
+        "backend": "comfyui",
+        "prompt": "p"
+      },
+      "message": null
+    },
+    {
+      "id": "generate-video/unknown_1",
+      "route": "POST api/generate/video",
+      "input": {
+        "backend": "comfyui",
+        "prompt": "p",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "generate-video/unknown_2",
+      "route": "POST api/generate/video",
+      "input": {
+        "backend": "comfyui",
+        "prompt": "p",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "generate-video/empty",
+      "route": "POST api/generate/video",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "generate-video/blind___lookupGetter__",
+      "route": "POST api/generate/video",
+      "input": {
+        "backend": "comfyui",
+        "prompt": "p",
+        "__lookupGetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "generation-task/clean_min",
+      "route": "POST api/canvas/generation-task",
+      "input": {
+        "nodeType": "image",
+        "prompt": "p"
+      },
+      "message": null
+    },
+    {
+      "id": "generation-task/unknown_1",
+      "route": "POST api/canvas/generation-task",
+      "input": {
+        "nodeType": "image",
+        "prompt": "p",
+        "foo": 1
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "generation-task/unknown_2",
+      "route": "POST api/canvas/generation-task",
+      "input": {
+        "nodeType": "image",
+        "prompt": "p",
+        "foo": 1,
+        "bar": 2
+      },
+      "message": "property foo should not exist"
+    },
+    {
+      "id": "generation-task/empty",
+      "route": "POST api/canvas/generation-task",
+      "input": {},
+      "message": null
+    },
+    {
+      "id": "generation-task/blind___lookupSetter__",
+      "route": "POST api/canvas/generation-task",
+      "input": {
+        "nodeType": "image",
+        "prompt": "p",
+        "__lookupSetter__": 1
+      },
+      "message": null
+    },
+    {
+      "id": "supplement_a/position_array",
+      "route": "POST api/canvas/add-node",
+      "input": {
+        "position": [
+          {
+            "bogus": 1
+          }
+        ]
+      },
+      "message": "position.0.property bogus should not exist"
+    },
+    {
+      "id": "supplement_a/edits_array",
+      "route": "POST api/canvas/text-node/apply-edits",
+      "input": {
+        "edits": [
+          {
+            "bogus": 1
+          }
+        ]
+      },
+      "message": "edits.0.property bogus should not exist"
+    },
+    {
+      "id": "supplement_a/filter_deep_array",
+      "route": "POST api/canvas/table-node",
+      "input": {
+        "filter": [
+          [
+            {
+              "bogus": 1
+            }
+          ]
+        ]
+      },
+      "message": "filter.0.0.property bogus should not exist"
+    },
+    {
+      "id": "supplement_b/position_scalar",
+      "route": "POST api/canvas/media-node",
+      "input": {
+        "position": 5
+      },
+      "message": null
+    },
+    {
+      "id": "supplement_b/position_null",
+      "route": "POST api/canvas/add-node",
+      "input": {
+        "position": null
+      },
+      "message": null
+    },
+    {
+      "id": "supplement_b/edits_string",
+      "route": "POST api/canvas/text-node/apply-edits",
+      "input": {
+        "edits": "x"
+      },
+      "message": null
+    },
+    {
+      "id": "supplement_c/edits_mixed",
+      "route": "POST api/canvas/text-node/apply-edits",
+      "input": {
+        "edits": [
+          1,
+          {
+            "bogus": 2
+          }
+        ]
+      },
+      "message": "edits.1.property bogus should not exist"
+    },
+    {
+      "id": "supplement_c/position_mixed",
+      "route": "POST api/canvas/media-node",
+      "input": {
+        "position": [
+          1,
+          {
+            "bogus": 2
+          }
+        ]
+      },
+      "message": "position.1.property bogus should not exist"
+    },
+    {
+      "id": "supplement_d/numeric_key_order",
+      "route": "POST api/canvas/group",
+      "input": {
+        "10": {
+          "bogus": 1
+        },
+        "2": {
+          "bogus": 2
+        },
+        "zzz": 1
+      },
+      "message": "property 2 should not exist"
+    },
+    {
+      "id": "supplement_d/top_level_plus_child",
+      "route": "POST api/canvas/media-node",
+      "input": {
+        "assetPath": "/a/b.png",
+        "position": [
+          {
+            "bogus": 1
+          }
+        ],
+        "aaa": 1
+      },
+      "message": "property aaa should not exist"
+    }
+  ]
+}

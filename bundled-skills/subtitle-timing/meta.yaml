@@ -1,0 +1,8 @@
+display-name-zh: 字幕与时间轴
+summary-cn: 从视频或音频转写、整理时间轴并输出 ASS／SRT／VTT，再放回画布并封装。
+desc-cn: 面向字幕生产的工作流：先拿到可信转写与时间轴，再排版成 ASS／SRT／VTT，用文本卡或表格卡承接，最后封装回视频。
+tag-cn: 字幕
+tag-en: subtitle
+version: "0.1.0"
+author-cn: Stardust Canvas
+source: original

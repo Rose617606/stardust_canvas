@@ -1,0 +1,8 @@
+display-name-zh: 本地生成（ComfyUI）
+summary-cn: 在本地 ComfyUI 上按货单选择工作流、预检、提交并观察生成结果。
+desc-cn: 面向本地 ComfyUI 的主链操作：先读运行时与模型包状态，再按工作流货单选件、预检、提交并查看批次终态。
+tag-cn: 本地生成
+tag-en: comfyui
+version: "0.1.0"
+author-cn: Stardust Canvas
+source: original

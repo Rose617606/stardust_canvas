@@ -1,0 +1,12 @@
+# GitHub Actions 模板：导出仓合规门禁（放 <oss>/.github/workflows/compliance-gate.yml）
+name: compliance-gate
+
+on: [push, pull_request]
+
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run compliance scan
+        run: python scripts/compliance_scan.py .

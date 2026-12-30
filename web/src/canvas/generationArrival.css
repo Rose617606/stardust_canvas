@@ -1,0 +1,56 @@
+/* UX-14（2026-11-02）：生成完成的一次反馈——连接亮起 → 作品落卡。
+ *
+ * 依据＝审计 §4.5：只做"回应动作"的动效；生成完成是 Stardust 独有的品牌时刻，
+ * 一次短促强调，不做常驻星光、不给每张卡加光效。
+ * 色＝`--signal-orange`（UX-13 定的信号橙：进行中/连接；品牌橙只给 Logo/品牌图形）。
+ *
+ * 类名由 `CanvasView` 按 `detectGenerationArrival` 的结果挂上，
+ * `GENERATION_ARRIVAL_MS`（900ms）后统一摘掉——只播一次。
+ */
+
+@keyframes generation-arrival-edge-glow {
+  0% {
+    stroke-width: 3.5;
+    opacity: 0.35;
+  }
+  28% {
+    stroke-width: 2.5;
+    opacity: 1;
+  }
+  100% {
+    stroke-width: 1.5;
+    opacity: 1;
+  }
+}
+
+@keyframes generation-arrival-node-land {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 连接亮起：来源卡 → 结果卡那条新边整条转信号橙，先亮后稳。
+ * 时长 480ms——ui-ux-pro-max 的 Duration Timing 指南（150–300ms 微交互、UI 动画不超 500ms）
+ * 与审计 §4.5 "一次短促强调"取交集：亮起是这一拍的主角，取上限内最长。 */
+.react-flow__edge.generation-arrived-edge .react-flow__edge-path {
+  stroke: var(--signal-orange);
+  animation: generation-arrival-edge-glow 480ms ease-out 1 both;
+}
+
+/* 作品落卡：结果卡轻微落定（只此一次，不常驻）。 */
+.react-flow__node.generation-arrived-node {
+  animation: generation-arrival-node-land 280ms ease-out 1 both;
+}
+
+/* 用户关了动效 ⇒ 直达终态：不播动画，颜色仍上（连接仍是信号橙）。 */
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__edge.generation-arrived-edge .react-flow__edge-path,
+  .react-flow__node.generation-arrived-node {
+    animation: none;
+  }
+}

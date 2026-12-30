@@ -1,0 +1,33 @@
+{
+  "title": "重绘（Qwen-Image-Edit-2511 本地轨）",
+  "media_type": "image",
+  "params": {
+    "source": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "prompt": {
+      "node": "pos",
+      "input": "prompt"
+    },
+    "mask": {
+      "node": "load_mask",
+      "input": "image"
+    },
+    "image_paths": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "largest_size": {
+      "node": "output_scale",
+      "input": "largest_size"
+    }
+  },
+  "ignored_params": {
+    "bbox": "重绘框已由本地轨转成蒙版后生效，不会再写入工作流",
+    "model": "本地轨固定使用 Qwen-Image-Edit 2511 单模型，模型选择仅云端轨生效",
+    "resolution": "移物按 1K/2K/4K 设置输出尺寸的最长边；其他使用本工作流的操作暂不消费分辨率档位",
+    "aspect_ratio": "本地轨出图宽高比跟随源图，比例设置暂不生效",
+    "reference": "本地轨暂不支持参考图，请去掉该输入或切云轨"
+  }
+}

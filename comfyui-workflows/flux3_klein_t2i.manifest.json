@@ -1,0 +1,32 @@
+{
+  "title": "出图（FLUX3 Klein 本地轨——distilled 16 步）",
+  "media_type": "image",
+  "params": {
+    "prompt": {
+      "node": "raw",
+      "input": "value"
+    },
+    "aspect_ratio": {
+      "node": "resolution",
+      "input": "aspect_ratio"
+    },
+    "megapixels": {
+      "node": "resolution",
+      "input": "megapixels"
+    },
+    "seed": {
+      "node": "sampler",
+      "input": "seed"
+    }
+  },
+  "ignored_params": {
+    "resolution": "FLUX3 工作流不认单个 resolution 串：尺寸由 aspect_ratio（如 \"16:9 (Widescreen)\"）＋ megapixels 决定，本次 resolution 设置未生效",
+    "filename": "本地轨产物名由工作流 filename_prefix 决定，本次 filename 设置未生效"
+  },
+  "legacy_params": {
+    "prompt": {
+      "node": "pos",
+      "input": "text"
+    }
+  }
+}

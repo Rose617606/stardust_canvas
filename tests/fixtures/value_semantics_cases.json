@@ -1,0 +1,1154 @@
+{
+ "generated_with": "canvas.prune（值语义三函数：trim / truthy / integer；由一次性生成器产出，生成器已在交付前删除）",
+ "generated_at": "2026-12-08T23:00:41",
+ "source_file": "src/canvas/prune.py",
+ "source_mtime_iso": "2026-12-06T17:44:16.475382",
+ "source_sha256": "ac743c86907bef73dc458c1660c4e6f890d9a67d7a9121578013e4119602df89",
+ "trim": {
+  "cases": [
+   {
+    "cp": 9,
+    "position": "left",
+    "input": "\tabc",
+    "expected": "abc"
+   },
+   {
+    "cp": 9,
+    "position": "right",
+    "input": "abc\t",
+    "expected": "abc"
+   },
+   {
+    "cp": 9,
+    "position": "both",
+    "input": "\tabc\t",
+    "expected": "abc"
+   },
+   {
+    "cp": 9,
+    "position": "middle",
+    "input": "a\tb",
+    "expected": "a\tb"
+   },
+   {
+    "cp": 9,
+    "position": "whole",
+    "input": "\t",
+    "expected": ""
+   },
+   {
+    "cp": 10,
+    "position": "left",
+    "input": "\nabc",
+    "expected": "abc"
+   },
+   {
+    "cp": 10,
+    "position": "right",
+    "input": "abc\n",
+    "expected": "abc"
+   },
+   {
+    "cp": 10,
+    "position": "both",
+    "input": "\nabc\n",
+    "expected": "abc"
+   },
+   {
+    "cp": 10,
+    "position": "middle",
+    "input": "a\nb",
+    "expected": "a\nb"
+   },
+   {
+    "cp": 10,
+    "position": "whole",
+    "input": "\n",
+    "expected": ""
+   },
+   {
+    "cp": 11,
+    "position": "left",
+    "input": "\u000babc",
+    "expected": "abc"
+   },
+   {
+    "cp": 11,
+    "position": "right",
+    "input": "abc\u000b",
+    "expected": "abc"
+   },
+   {
+    "cp": 11,
+    "position": "both",
+    "input": "\u000babc\u000b",
+    "expected": "abc"
+   },
+   {
+    "cp": 11,
+    "position": "middle",
+    "input": "a\u000bb",
+    "expected": "a\u000bb"
+   },
+   {
+    "cp": 11,
+    "position": "whole",
+    "input": "\u000b",
+    "expected": ""
+   },
+   {
+    "cp": 12,
+    "position": "left",
+    "input": "\fabc",
+    "expected": "abc"
+   },
+   {
+    "cp": 12,
+    "position": "right",
+    "input": "abc\f",
+    "expected": "abc"
+   },
+   {
+    "cp": 12,
+    "position": "both",
+    "input": "\fabc\f",
+    "expected": "abc"
+   },
+   {
+    "cp": 12,
+    "position": "middle",
+    "input": "a\fb",
+    "expected": "a\fb"
+   },
+   {
+    "cp": 12,
+    "position": "whole",
+    "input": "\f",
+    "expected": ""
+   },
+   {
+    "cp": 13,
+    "position": "left",
+    "input": "\rabc",
+    "expected": "abc"
+   },
+   {
+    "cp": 13,
+    "position": "right",
+    "input": "abc\r",
+    "expected": "abc"
+   },
+   {
+    "cp": 13,
+    "position": "both",
+    "input": "\rabc\r",
+    "expected": "abc"
+   },
+   {
+    "cp": 13,
+    "position": "middle",
+    "input": "a\rb",
+    "expected": "a\rb"
+   },
+   {
+    "cp": 13,
+    "position": "whole",
+    "input": "\r",
+    "expected": ""
+   },
+   {
+    "cp": 32,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 32,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 32,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 32,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 32,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 160,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 160,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 160,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 160,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 160,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 5760,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 5760,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 5760,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 5760,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 5760,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8192,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8192,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8192,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8192,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8192,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8193,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8193,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8193,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8193,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8193,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8194,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8194,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8194,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8194,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8194,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8195,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8195,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8195,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8195,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8195,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8196,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8196,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8196,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8196,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8196,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8197,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8197,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8197,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8197,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8197,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8198,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8198,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8198,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8198,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8198,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8199,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8199,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8199,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8199,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8199,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8200,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8200,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8200,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8200,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8200,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8201,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8201,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8201,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8201,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8201,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8202,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8202,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8202,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8202,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8202,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8232,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8232,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8232,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8232,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8232,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8233,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8233,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8233,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8233,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8233,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8239,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8239,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8239,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8239,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8239,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 8287,
+    "position": "left",
+    "input": " abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 8287,
+    "position": "right",
+    "input": "abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8287,
+    "position": "both",
+    "input": " abc ",
+    "expected": "abc"
+   },
+   {
+    "cp": 8287,
+    "position": "middle",
+    "input": "a b",
+    "expected": "a b"
+   },
+   {
+    "cp": 8287,
+    "position": "whole",
+    "input": " ",
+    "expected": ""
+   },
+   {
+    "cp": 12288,
+    "position": "left",
+    "input": "　abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 12288,
+    "position": "right",
+    "input": "abc　",
+    "expected": "abc"
+   },
+   {
+    "cp": 12288,
+    "position": "both",
+    "input": "　abc　",
+    "expected": "abc"
+   },
+   {
+    "cp": 12288,
+    "position": "middle",
+    "input": "a　b",
+    "expected": "a　b"
+   },
+   {
+    "cp": 12288,
+    "position": "whole",
+    "input": "　",
+    "expected": ""
+   },
+   {
+    "cp": 65279,
+    "position": "left",
+    "input": "﻿abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 65279,
+    "position": "right",
+    "input": "abc﻿",
+    "expected": "abc"
+   },
+   {
+    "cp": 65279,
+    "position": "both",
+    "input": "﻿abc﻿",
+    "expected": "abc"
+   },
+   {
+    "cp": 65279,
+    "position": "middle",
+    "input": "a﻿b",
+    "expected": "a﻿b"
+   },
+   {
+    "cp": 65279,
+    "position": "whole",
+    "input": "﻿",
+    "expected": ""
+   },
+   {
+    "cp": 28,
+    "position": "left",
+    "input": "\u001cabc",
+    "expected": "\u001cabc"
+   },
+   {
+    "cp": 28,
+    "position": "right",
+    "input": "abc\u001c",
+    "expected": "abc\u001c"
+   },
+   {
+    "cp": 28,
+    "position": "both",
+    "input": "\u001cabc\u001c",
+    "expected": "\u001cabc\u001c"
+   },
+   {
+    "cp": 28,
+    "position": "middle",
+    "input": "a\u001cb",
+    "expected": "a\u001cb"
+   },
+   {
+    "cp": 28,
+    "position": "whole",
+    "input": "\u001c",
+    "expected": "\u001c"
+   },
+   {
+    "cp": 29,
+    "position": "left",
+    "input": "\u001dabc",
+    "expected": "\u001dabc"
+   },
+   {
+    "cp": 29,
+    "position": "right",
+    "input": "abc\u001d",
+    "expected": "abc\u001d"
+   },
+   {
+    "cp": 29,
+    "position": "both",
+    "input": "\u001dabc\u001d",
+    "expected": "\u001dabc\u001d"
+   },
+   {
+    "cp": 29,
+    "position": "middle",
+    "input": "a\u001db",
+    "expected": "a\u001db"
+   },
+   {
+    "cp": 29,
+    "position": "whole",
+    "input": "\u001d",
+    "expected": "\u001d"
+   },
+   {
+    "cp": 30,
+    "position": "left",
+    "input": "\u001eabc",
+    "expected": "\u001eabc"
+   },
+   {
+    "cp": 30,
+    "position": "right",
+    "input": "abc\u001e",
+    "expected": "abc\u001e"
+   },
+   {
+    "cp": 30,
+    "position": "both",
+    "input": "\u001eabc\u001e",
+    "expected": "\u001eabc\u001e"
+   },
+   {
+    "cp": 30,
+    "position": "middle",
+    "input": "a\u001eb",
+    "expected": "a\u001eb"
+   },
+   {
+    "cp": 30,
+    "position": "whole",
+    "input": "\u001e",
+    "expected": "\u001e"
+   },
+   {
+    "cp": 31,
+    "position": "left",
+    "input": "\u001fabc",
+    "expected": "\u001fabc"
+   },
+   {
+    "cp": 31,
+    "position": "right",
+    "input": "abc\u001f",
+    "expected": "abc\u001f"
+   },
+   {
+    "cp": 31,
+    "position": "both",
+    "input": "\u001fabc\u001f",
+    "expected": "\u001fabc\u001f"
+   },
+   {
+    "cp": 31,
+    "position": "middle",
+    "input": "a\u001fb",
+    "expected": "a\u001fb"
+   },
+   {
+    "cp": 31,
+    "position": "whole",
+    "input": "\u001f",
+    "expected": "\u001f"
+   },
+   {
+    "cp": 133,
+    "position": "left",
+    "input": "abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 133,
+    "position": "right",
+    "input": "abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 133,
+    "position": "both",
+    "input": "abc",
+    "expected": "abc"
+   },
+   {
+    "cp": 133,
+    "position": "middle",
+    "input": "ab",
+    "expected": "ab"
+   },
+   {
+    "cp": 133,
+    "position": "whole",
+    "input": "",
+    "expected": ""
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "",
+    "expected": ""
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "   ",
+    "expected": ""
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "﻿",
+    "expected": ""
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "",
+    "expected": ""
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "\u001c",
+    "expected": "\u001c"
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "hello world",
+    "expected": "hello world"
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "  a b  ",
+    "expected": "a b"
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "\ta\tb\t",
+    "expected": "a\tb"
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "  　﻿ ",
+    "expected": ""
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": " ﻿ hello 　",
+    "expected": "hello 　"
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": " 中文标题 ",
+    "expected": "中文标题"
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "　\t混合 空白 ",
+    "expected": "混合 空白"
+   },
+   {
+    "cp": null,
+    "position": "extra",
+    "input": "note﻿book",
+    "expected": "note﻿book"
+   }
+  ],
+  "bmp_scan": {
+   "trimmed_all": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    32,
+    160,
+    5760,
+    8192,
+    8193,
+    8194,
+    8195,
+    8196,
+    8197,
+    8198,
+    8199,
+    8200,
+    8201,
+    8202,
+    8232,
+    8233,
+    8239,
+    8287,
+    12288,
+    65279
+   ],
+   "trim_only_vs_str_strip": [
+    65279
+   ],
+   "strip_only_vs_trim": [
+    28,
+    29,
+    30,
+    31,
+    133
+   ]
+  }
+ },
+ "truthy": [
+  {
+   "value": null,
+   "expected": false
+  },
+  {
+   "value": false,
+   "expected": false
+  },
+  {
+   "value": 0,
+   "expected": false
+  },
+  {
+   "value": -0.0,
+   "expected": false
+  },
+  {
+   "value": 0.0,
+   "expected": false
+  },
+  {
+   "value": "",
+   "expected": false
+  },
+  {
+   "value": [],
+   "expected": true
+  },
+  {
+   "value": {},
+   "expected": true
+  },
+  {
+   "value": {
+    "$tuple": []
+   },
+   "expected": true
+  },
+  {
+   "value": true,
+   "expected": true
+  },
+  {
+   "value": 1,
+   "expected": true
+  },
+  {
+   "value": "0",
+   "expected": true
+  },
+  {
+   "value": {
+    "$float": "NaN"
+   },
+   "expected": true
+  },
+  {
+   "value": {
+    "$float": "+Inf"
+   },
+   "expected": true
+  }
+ ],
+ "integer": [
+  {
+   "value": 0.0,
+   "expected": true
+  },
+  {
+   "value": 3.0,
+   "expected": true
+  },
+  {
+   "value": 3.5,
+   "expected": false
+  },
+  {
+   "value": -3.0,
+   "expected": true
+  },
+  {
+   "value": true,
+   "expected": false
+  },
+  {
+   "value": false,
+   "expected": false
+  },
+  {
+   "value": 1e+21,
+   "expected": true
+  },
+  {
+   "value": 1e-07,
+   "expected": false
+  },
+  {
+   "value": 1000000000000000000000000000000,
+   "expected": true
+  },
+  {
+   "value": "3",
+   "expected": false
+  },
+  {
+   "value": null,
+   "expected": false
+  },
+  {
+   "value": {
+    "$float": "NaN"
+   },
+   "expected": false
+  },
+  {
+   "value": {
+    "$float": "+Inf"
+   },
+   "expected": false
+  },
+  {
+   "value": "007",
+   "expected": false
+  }
+ ]
+}

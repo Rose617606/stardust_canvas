@@ -1,0 +1,93 @@
+{
+  "comment": "示例清单骨架：安装包只带清单+脚本，不随包嵌二进制。sha256 与下载地址在发布时由 release 脚本回填；FILL 未回填前安装路径一律拒绝。",
+  "schemaVersion": 3,
+  "version": "0.1.0-example",
+  "pluginVersion": "0.1.1",
+  "frontendVersion": "0.1.1",
+  "targets": {
+    "win32-x64-nvidia-cuda12": {
+      "status": "published",
+      "runtime": "cuda12",
+      "bundle": {
+        "schemaVersion": 3,
+        "target": "win32-x64-nvidia-cuda12",
+        "version": "0.1.11",
+        "buildId": "example-build-cuda12",
+        "file": "comfyui-backend-win32-x64-nvidia-cuda12.tar.gz",
+        "sha256": "FILL_SHA256_CUDA12",
+        "sizeBytes": 3305551891,
+        "installedBytes": 6699614572,
+        "urls": {
+          "domestic": "FILL_DOMESTIC_URL_CUDA12",
+          "overseas": "FILL_OVERSEAS_URL_CUDA12"
+        },
+        "launchArgs": []
+      }
+    },
+    "win32-x64-nvidia-cuda13": {
+      "status": "published",
+      "runtime": "cuda13",
+      "bundle": {
+        "schemaVersion": 3,
+        "target": "win32-x64-nvidia-cuda13",
+        "version": "0.1.11",
+        "buildId": "example-build-cuda13",
+        "file": "comfyui-backend-win32-x64-nvidia-cuda13.tar.gz",
+        "sha256": "FILL_SHA256_CUDA13",
+        "sizeBytes": 2692010146,
+        "installedBytes": 5476274602,
+        "urls": {
+          "domestic": "FILL_DOMESTIC_URL_CUDA13",
+          "overseas": "FILL_OVERSEAS_URL_CUDA13"
+        },
+        "launchArgs": []
+      }
+    },
+    "win32-x64-amd-directml": {
+      "status": "published",
+      "runtime": "directml",
+      "bundle": {
+        "schemaVersion": 3,
+        "target": "win32-x64-amd-directml",
+        "version": "0.1.7",
+        "buildId": "example-build-directml",
+        "file": "comfyui-backend-win32-x64-amd-directml.tar.gz",
+        "sha256": "FILL_SHA256_DIRECTML",
+        "sizeBytes": 831195199,
+        "installedBytes": 1743603890,
+        "urls": {
+          "domestic": "FILL_DOMESTIC_URL_DIRECTML",
+          "overseas": "FILL_OVERSEAS_URL_DIRECTML"
+        },
+        "launchArgs": ["--directml"]
+      }
+    },
+    "win32-x64-intel-xpu": {
+      "status": "candidate",
+      "runtime": "xpu",
+      "candidateUrls": {
+        "domestic": "FILL_CANDIDATE_LATEST_URL_XPU",
+        "overseas": "FILL_CANDIDATE_LATEST_URL_XPU"
+      }
+    },
+    "darwin-arm64": {
+      "status": "published",
+      "runtime": "metal",
+      "bundle": {
+        "schemaVersion": 3,
+        "target": "darwin-arm64",
+        "version": "0.1.12",
+        "buildId": "example-build-metal",
+        "file": "comfyui-backend-darwin-arm64.tar.gz",
+        "sha256": "FILL_SHA256_METAL",
+        "sizeBytes": 749237520,
+        "installedBytes": 1577371906,
+        "urls": {
+          "domestic": "FILL_DOMESTIC_URL_METAL",
+          "overseas": "FILL_OVERSEAS_URL_METAL"
+        },
+        "launchArgs": []
+      }
+    }
+  }
+}

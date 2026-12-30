@@ -1,0 +1,2753 @@
+{
+  "generated_with": "asset_center DTO 引擎（11 个公开 validate_* 入口＋3 个嵌套专属规格经同一引擎 _validate；由一次性生成器产出，生成器已在交付前删除）",
+  "cases": [
+    {
+      "id": "attachment_input/empty",
+      "spec": "attachment_input",
+      "input": {},
+      "messages": [
+        "blobPath should not be empty",
+        "blobPath must be a string",
+        "kind must be one of the following values: image, video, audio, text, document",
+        "originalFilename should not be empty",
+        "originalFilename must be a string",
+        "byteSize must not be less than 0",
+        "byteSize must be an integer number"
+      ]
+    },
+    {
+      "id": "attachment_input/valid_minimal",
+      "spec": "attachment_input",
+      "input": {
+        "blobPath": "a.png",
+        "kind": "image",
+        "originalFilename": "a.png",
+        "byteSize": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "attachment_input/valid_meta",
+      "spec": "attachment_input",
+      "input": {
+        "blobPath": "a.png",
+        "kind": "image",
+        "originalFilename": "a.png",
+        "byteSize": 3,
+        "meta": {
+          "width": 1
+        }
+      },
+      "ok": true
+    },
+    {
+      "id": "attachment_input/unknown_key",
+      "spec": "attachment_input",
+      "input": {
+        "blobPath": "a.png",
+        "kind": "image",
+        "originalFilename": "a.png",
+        "byteSize": 3,
+        "extra": 1
+      },
+      "messages": [
+        "property extra should not exist"
+      ]
+    },
+    {
+      "id": "attachment_input/type_wrong",
+      "spec": "attachment_input",
+      "input": {
+        "blobPath": 5,
+        "kind": "bad",
+        "originalFilename": null,
+        "byteSize": "3"
+      },
+      "messages": [
+        "blobPath must be a string",
+        "kind must be one of the following values: image, video, audio, text, document",
+        "originalFilename should not be empty",
+        "originalFilename must be a string",
+        "byteSize must not be less than 0",
+        "byteSize must be an integer number"
+      ]
+    },
+    {
+      "id": "attachment_input/meta_not_object",
+      "spec": "attachment_input",
+      "input": {
+        "blobPath": "a.png",
+        "kind": "image",
+        "originalFilename": "a.png",
+        "byteSize": 3,
+        "meta": [
+          1
+        ]
+      },
+      "messages": [
+        "meta must be an object"
+      ]
+    },
+    {
+      "id": "attachment_input/byteSize_negative",
+      "spec": "attachment_input",
+      "input": {
+        "blobPath": "a.png",
+        "kind": "image",
+        "originalFilename": "a.png",
+        "byteSize": -1
+      },
+      "messages": [
+        "byteSize must not be less than 0"
+      ]
+    },
+    {
+      "id": "attachment_input/byteSize_float",
+      "spec": "attachment_input",
+      "input": {
+        "blobPath": "a.png",
+        "kind": "image",
+        "originalFilename": "a.png",
+        "byteSize": 3.5
+      },
+      "messages": [
+        "byteSize must be an integer number"
+      ]
+    },
+    {
+      "id": "attachment_input/byteSize_float_integral",
+      "spec": "attachment_input",
+      "input": {
+        "blobPath": "a.png",
+        "kind": "image",
+        "originalFilename": "a.png",
+        "byteSize": 3.0
+      },
+      "ok": true
+    },
+    {
+      "id": "attachment_input/byteSize_true",
+      "spec": "attachment_input",
+      "input": {
+        "blobPath": "a.png",
+        "kind": "image",
+        "originalFilename": "a.png",
+        "byteSize": true
+      },
+      "messages": [
+        "byteSize must not be less than 0",
+        "byteSize must be an integer number"
+      ]
+    },
+    {
+      "id": "attachment_input/array_body",
+      "spec": "attachment_input",
+      "input": [
+        {
+          "blobPath": "a.png",
+          "kind": "image",
+          "originalFilename": "a.png",
+          "byteSize": 3
+        }
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "blobPath should not be empty",
+        "blobPath must be a string",
+        "kind must be one of the following values: image, video, audio, text, document",
+        "originalFilename should not be empty",
+        "originalFilename must be a string",
+        "byteSize must not be less than 0",
+        "byteSize must be an integer number"
+      ]
+    },
+    {
+      "id": "attachment_input/primitive_5",
+      "spec": "attachment_input",
+      "input": 5,
+      "messages": [
+        "blobPath should not be empty",
+        "blobPath must be a string",
+        "kind must be one of the following values: image, video, audio, text, document",
+        "originalFilename should not be empty",
+        "originalFilename must be a string",
+        "byteSize must not be less than 0",
+        "byteSize must be an integer number"
+      ]
+    },
+    {
+      "id": "attachment_input/primitive_null",
+      "spec": "attachment_input",
+      "input": null,
+      "messages": [
+        "blobPath should not be empty",
+        "blobPath must be a string",
+        "kind must be one of the following values: image, video, audio, text, document",
+        "originalFilename should not be empty",
+        "originalFilename must be a string",
+        "byteSize must not be less than 0",
+        "byteSize must be an integer number"
+      ]
+    },
+    {
+      "id": "create_entity/empty",
+      "spec": "create_entity",
+      "input": {},
+      "messages": [
+        "type must be one of the following values: character, scene, style_pack, prop, custom",
+        "name should not be empty",
+        "name must be a string"
+      ]
+    },
+    {
+      "id": "create_entity/valid_minimal",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": "x"
+      },
+      "ok": true
+    },
+    {
+      "id": "create_entity/valid_full",
+      "spec": "create_entity",
+      "input": {
+        "type": "character",
+        "name": "n",
+        "description": "d",
+        "schema": {
+          "a": 1
+        },
+        "metadata": {
+          "m": 1
+        },
+        "attachments": [
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "create_entity/valid_empty_attachments",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "attachments": []
+      },
+      "ok": true
+    },
+    {
+      "id": "create_entity/unknown_key",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "foo": 1
+      },
+      "messages": [
+        "property foo should not exist"
+      ]
+    },
+    {
+      "id": "create_entity/type_bad",
+      "spec": "create_entity",
+      "input": {
+        "type": "bogus"
+      },
+      "messages": [
+        "type must be one of the following values: character, scene, style_pack, prop, custom",
+        "name should not be empty",
+        "name must be a string"
+      ]
+    },
+    {
+      "id": "create_entity/name_not_string",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": 5
+      },
+      "messages": [
+        "name must be a string"
+      ]
+    },
+    {
+      "id": "create_entity/name_empty",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": ""
+      },
+      "messages": [
+        "name should not be empty"
+      ]
+    },
+    {
+      "id": "create_entity/name_null",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": null
+      },
+      "messages": [
+        "name should not be empty",
+        "name must be a string"
+      ]
+    },
+    {
+      "id": "create_entity/attachments_not_array",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "attachments": "nope"
+      },
+      "messages": [
+        "attachments must contain no more than 100 elements",
+        "attachments must be an array",
+        "each value in nested property attachments must be either object or array"
+      ]
+    },
+    {
+      "id": "create_entity/attachments_nested_bad",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "attachments": [
+          {
+            "blobPath": "",
+            "kind": "bad",
+            "originalFilename": "a.png",
+            "byteSize": -1.5
+          }
+        ]
+      },
+      "messages": [
+        "attachments.0.blobPath should not be empty",
+        "attachments.0.kind must be one of the following values: image, video, audio, text, document",
+        "attachments.0.byteSize must not be less than 0",
+        "attachments.0.byteSize must be an integer number"
+      ]
+    },
+    {
+      "id": "create_entity/attachments_element_scalar",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "attachments": [
+          5
+        ]
+      },
+      "messages": [
+        "attachments.each value in nested property attachments must be either object or array"
+      ]
+    },
+    {
+      "id": "create_entity/attachments_over_max",
+      "spec": "create_entity",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "attachments": [
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          },
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          }
+        ]
+      },
+      "messages": [
+        "attachments must contain no more than 100 elements"
+      ]
+    },
+    {
+      "id": "create_entity/array_body",
+      "spec": "create_entity",
+      "input": [
+        1,
+        2
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "property 1 should not exist",
+        "type must be one of the following values: character, scene, style_pack, prop, custom",
+        "name should not be empty",
+        "name must be a string"
+      ]
+    },
+    {
+      "id": "create_entity/primitive_5",
+      "spec": "create_entity",
+      "input": 5,
+      "messages": [
+        "type must be one of the following values: character, scene, style_pack, prop, custom",
+        "name should not be empty",
+        "name must be a string"
+      ]
+    },
+    {
+      "id": "create_entity/primitive_null",
+      "spec": "create_entity",
+      "input": null,
+      "messages": [
+        "type must be one of the following values: character, scene, style_pack, prop, custom",
+        "name should not be empty",
+        "name must be a string"
+      ]
+    },
+    {
+      "id": "update_entity/empty",
+      "spec": "update_entity",
+      "input": {},
+      "ok": true
+    },
+    {
+      "id": "update_entity/valid_full",
+      "spec": "update_entity",
+      "input": {
+        "type": "character",
+        "name": "n",
+        "description": "d",
+        "schema": {
+          "a": 1
+        },
+        "metadata": {
+          "m": 1
+        },
+        "attachments": [
+          {
+            "blobPath": "a.png",
+            "kind": "image",
+            "originalFilename": "a.png",
+            "byteSize": 3
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "update_entity/unknown_key",
+      "spec": "update_entity",
+      "input": {
+        "foo": 1
+      },
+      "messages": [
+        "property foo should not exist"
+      ]
+    },
+    {
+      "id": "update_entity/name_bad",
+      "spec": "update_entity",
+      "input": {
+        "name": 5
+      },
+      "messages": [
+        "name must be a string"
+      ]
+    },
+    {
+      "id": "update_entity/name_null",
+      "spec": "update_entity",
+      "input": {
+        "name": null
+      },
+      "ok": true
+    },
+    {
+      "id": "update_entity/type_bad",
+      "spec": "update_entity",
+      "input": {
+        "type": "bogus"
+      },
+      "messages": [
+        "type must be one of the following values: character, scene, style_pack, prop, custom"
+      ]
+    },
+    {
+      "id": "update_entity/schema_array",
+      "spec": "update_entity",
+      "input": {
+        "schema": [
+          1
+        ]
+      },
+      "messages": [
+        "schema must be an object"
+      ]
+    },
+    {
+      "id": "update_entity/attachments_not_array",
+      "spec": "update_entity",
+      "input": {
+        "attachments": "nope"
+      },
+      "messages": [
+        "attachments must contain no more than 100 elements",
+        "attachments must be an array",
+        "each value in nested property attachments must be either object or array"
+      ]
+    },
+    {
+      "id": "update_entity/attachments_nested_bad",
+      "spec": "update_entity",
+      "input": {
+        "attachments": [
+          {
+            "blobPath": "",
+            "kind": "bad",
+            "originalFilename": "a.png",
+            "byteSize": -1.5
+          }
+        ]
+      },
+      "messages": [
+        "attachments.0.blobPath should not be empty",
+        "attachments.0.kind must be one of the following values: image, video, audio, text, document",
+        "attachments.0.byteSize must not be less than 0",
+        "attachments.0.byteSize must be an integer number"
+      ]
+    },
+    {
+      "id": "update_entity/array_body",
+      "spec": "update_entity",
+      "input": [
+        1,
+        2
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "property 1 should not exist"
+      ]
+    },
+    {
+      "id": "update_entity/primitive_5",
+      "spec": "update_entity",
+      "input": 5,
+      "ok": true
+    },
+    {
+      "id": "update_entity/primitive_null",
+      "spec": "update_entity",
+      "input": null,
+      "ok": true
+    },
+    {
+      "id": "from_paths_file/empty",
+      "spec": "from_paths_file",
+      "input": {},
+      "messages": [
+        "absolutePath should not be empty",
+        "absolutePath must be a string"
+      ]
+    },
+    {
+      "id": "from_paths_file/valid_minimal",
+      "spec": "from_paths_file",
+      "input": {
+        "absolutePath": "C:\\a.png"
+      },
+      "ok": true
+    },
+    {
+      "id": "from_paths_file/valid_user_desc",
+      "spec": "from_paths_file",
+      "input": {
+        "absolutePath": "C:\\a.png",
+        "user_desc": "d"
+      },
+      "ok": true
+    },
+    {
+      "id": "from_paths_file/unknown_key",
+      "spec": "from_paths_file",
+      "input": {
+        "absolutePath": "C:\\a.png",
+        "extra": 1
+      },
+      "messages": [
+        "property extra should not exist"
+      ]
+    },
+    {
+      "id": "from_paths_file/absolutePath_not_string",
+      "spec": "from_paths_file",
+      "input": {
+        "absolutePath": 5
+      },
+      "messages": [
+        "absolutePath must be a string"
+      ]
+    },
+    {
+      "id": "from_paths_file/absolutePath_empty",
+      "spec": "from_paths_file",
+      "input": {
+        "absolutePath": ""
+      },
+      "messages": [
+        "absolutePath should not be empty"
+      ]
+    },
+    {
+      "id": "from_paths_file/user_desc_bad",
+      "spec": "from_paths_file",
+      "input": {
+        "absolutePath": "C:\\a.png",
+        "user_desc": 5
+      },
+      "messages": [
+        "user_desc must be a string"
+      ]
+    },
+    {
+      "id": "from_paths_file/user_desc_null",
+      "spec": "from_paths_file",
+      "input": {
+        "absolutePath": "C:\\a.png",
+        "user_desc": null
+      },
+      "ok": true
+    },
+    {
+      "id": "from_paths_file/array_body",
+      "spec": "from_paths_file",
+      "input": [
+        "x"
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "absolutePath should not be empty",
+        "absolutePath must be a string"
+      ]
+    },
+    {
+      "id": "from_paths_file/primitive_null",
+      "spec": "from_paths_file",
+      "input": null,
+      "messages": [
+        "absolutePath should not be empty",
+        "absolutePath must be a string"
+      ]
+    },
+    {
+      "id": "from_paths/empty",
+      "spec": "from_paths",
+      "input": {},
+      "messages": [
+        "type must be one of the following values: character, scene, style_pack, prop, custom",
+        "name should not be empty",
+        "name must be a string",
+        "files must contain no more than 100 elements",
+        "files must be an array"
+      ]
+    },
+    {
+      "id": "from_paths/valid_empty_files",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "files": []
+      },
+      "ok": true
+    },
+    {
+      "id": "from_paths/valid_file",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "files": [
+          {
+            "absolutePath": "C:\\a.png",
+            "user_desc": "d"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "from_paths/unknown_key",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "files": [],
+        "extra": 1
+      },
+      "messages": [
+        "property extra should not exist"
+      ]
+    },
+    {
+      "id": "from_paths/type_bad",
+      "spec": "from_paths",
+      "input": {
+        "type": "bogus",
+        "name": "x",
+        "files": []
+      },
+      "messages": [
+        "type must be one of the following values: character, scene, style_pack, prop, custom"
+      ]
+    },
+    {
+      "id": "from_paths/name_empty",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "",
+        "files": []
+      },
+      "messages": [
+        "name should not be empty"
+      ]
+    },
+    {
+      "id": "from_paths/files_missing",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "x"
+      },
+      "messages": [
+        "files must contain no more than 100 elements",
+        "files must be an array"
+      ]
+    },
+    {
+      "id": "from_paths/files_not_array",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "files": "nope"
+      },
+      "messages": [
+        "files must contain no more than 100 elements",
+        "files must be an array",
+        "each value in nested property files must be either object or array"
+      ]
+    },
+    {
+      "id": "from_paths/files_nested_bad",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "files": [
+          {
+            "absolutePath": "C:\\a.png",
+            "user_desc": 5
+          }
+        ]
+      },
+      "messages": [
+        "files.0.user_desc must be a string"
+      ]
+    },
+    {
+      "id": "from_paths/files_element_scalar",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "files": [
+          5
+        ]
+      },
+      "messages": [
+        "files.each value in nested property files must be either object or array"
+      ]
+    },
+    {
+      "id": "from_paths/files_over_max",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "files": [
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          },
+          {
+            "absolutePath": "C:\\a.png"
+          }
+        ]
+      },
+      "messages": [
+        "files must contain no more than 100 elements"
+      ]
+    },
+    {
+      "id": "from_paths/workspaceRoot_bad",
+      "spec": "from_paths",
+      "input": {
+        "type": "custom",
+        "name": "x",
+        "files": [],
+        "workspaceRootForVault": 5
+      },
+      "messages": [
+        "workspaceRootForVault must be a string"
+      ]
+    },
+    {
+      "id": "from_paths/array_body",
+      "spec": "from_paths",
+      "input": [
+        {
+          "type": "custom"
+        }
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "type must be one of the following values: character, scene, style_pack, prop, custom",
+        "name should not be empty",
+        "name must be a string",
+        "files must contain no more than 100 elements",
+        "files must be an array"
+      ]
+    },
+    {
+      "id": "from_paths/primitive_5",
+      "spec": "from_paths",
+      "input": 5,
+      "messages": [
+        "type must be one of the following values: character, scene, style_pack, prop, custom",
+        "name should not be empty",
+        "name must be a string",
+        "files must contain no more than 100 elements",
+        "files must be an array"
+      ]
+    },
+    {
+      "id": "append_from_workspace/empty",
+      "spec": "append_from_workspace",
+      "input": {},
+      "ok": true
+    },
+    {
+      "id": "append_from_workspace/valid_one",
+      "spec": "append_from_workspace",
+      "input": {
+        "workspaceRelPath": "a/b.png"
+      },
+      "ok": true
+    },
+    {
+      "id": "append_from_workspace/valid_all",
+      "spec": "append_from_workspace",
+      "input": {
+        "workspaceRelPath": "a",
+        "absolutePath": "C:\\a",
+        "user_desc": "d"
+      },
+      "ok": true
+    },
+    {
+      "id": "append_from_workspace/unknown_key",
+      "spec": "append_from_workspace",
+      "input": {
+        "extra": 1
+      },
+      "messages": [
+        "property extra should not exist"
+      ]
+    },
+    {
+      "id": "append_from_workspace/wrong_types",
+      "spec": "append_from_workspace",
+      "input": {
+        "workspaceRelPath": 5,
+        "absolutePath": [],
+        "user_desc": {}
+      },
+      "messages": [
+        "workspaceRelPath must be a string",
+        "absolutePath must be a string",
+        "user_desc must be a string"
+      ]
+    },
+    {
+      "id": "append_from_workspace/nulls",
+      "spec": "append_from_workspace",
+      "input": {
+        "workspaceRelPath": null,
+        "absolutePath": null,
+        "user_desc": null
+      },
+      "ok": true
+    },
+    {
+      "id": "append_from_workspace/array_body",
+      "spec": "append_from_workspace",
+      "input": [
+        1
+      ],
+      "messages": [
+        "property 0 should not exist"
+      ]
+    },
+    {
+      "id": "append_from_workspace/primitive_5",
+      "spec": "append_from_workspace",
+      "input": 5,
+      "ok": true
+    },
+    {
+      "id": "patch_prompt/empty",
+      "spec": "patch_prompt",
+      "input": {},
+      "messages": [
+        "prompt should not be empty",
+        "prompt must be a string"
+      ]
+    },
+    {
+      "id": "patch_prompt/valid",
+      "spec": "patch_prompt",
+      "input": {
+        "prompt": "x"
+      },
+      "ok": true
+    },
+    {
+      "id": "patch_prompt/unknown_key",
+      "spec": "patch_prompt",
+      "input": {
+        "prompt": "x",
+        "extra": 1
+      },
+      "messages": [
+        "property extra should not exist"
+      ]
+    },
+    {
+      "id": "patch_prompt/prompt_not_string",
+      "spec": "patch_prompt",
+      "input": {
+        "prompt": 5
+      },
+      "messages": [
+        "prompt must be a string"
+      ]
+    },
+    {
+      "id": "patch_prompt/prompt_empty",
+      "spec": "patch_prompt",
+      "input": {
+        "prompt": ""
+      },
+      "messages": [
+        "prompt should not be empty"
+      ]
+    },
+    {
+      "id": "patch_prompt/prompt_null",
+      "spec": "patch_prompt",
+      "input": {
+        "prompt": null
+      },
+      "messages": [
+        "prompt should not be empty",
+        "prompt must be a string"
+      ]
+    },
+    {
+      "id": "patch_prompt/array_body",
+      "spec": "patch_prompt",
+      "input": [
+        1
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "prompt should not be empty",
+        "prompt must be a string"
+      ]
+    },
+    {
+      "id": "patch_prompt/primitive_5",
+      "spec": "patch_prompt",
+      "input": 5,
+      "messages": [
+        "prompt should not be empty",
+        "prompt must be a string"
+      ]
+    },
+    {
+      "id": "drop_to_canvas_position/empty",
+      "spec": "drop_to_canvas_position",
+      "input": {},
+      "messages": [
+        "x must be a number conforming to the specified constraints",
+        "y must be a number conforming to the specified constraints"
+      ]
+    },
+    {
+      "id": "drop_to_canvas_position/valid_int",
+      "spec": "drop_to_canvas_position",
+      "input": {
+        "x": 1,
+        "y": 2
+      },
+      "ok": true
+    },
+    {
+      "id": "drop_to_canvas_position/valid_float",
+      "spec": "drop_to_canvas_position",
+      "input": {
+        "x": 1.5,
+        "y": -2.5
+      },
+      "ok": true
+    },
+    {
+      "id": "drop_to_canvas_position/unknown_key",
+      "spec": "drop_to_canvas_position",
+      "input": {
+        "x": 1,
+        "y": 2,
+        "z": 3
+      },
+      "messages": [
+        "property z should not exist"
+      ]
+    },
+    {
+      "id": "drop_to_canvas_position/x_not_number",
+      "spec": "drop_to_canvas_position",
+      "input": {
+        "x": "3",
+        "y": 2
+      },
+      "messages": [
+        "x must be a number conforming to the specified constraints"
+      ]
+    },
+    {
+      "id": "drop_to_canvas_position/y_bool",
+      "spec": "drop_to_canvas_position",
+      "input": {
+        "x": 1,
+        "y": true
+      },
+      "messages": [
+        "y must be a number conforming to the specified constraints"
+      ]
+    },
+    {
+      "id": "drop_to_canvas_position/x_null",
+      "spec": "drop_to_canvas_position",
+      "input": {
+        "x": null,
+        "y": 2
+      },
+      "messages": [
+        "x must be a number conforming to the specified constraints"
+      ]
+    },
+    {
+      "id": "drop_to_canvas_position/array_body",
+      "spec": "drop_to_canvas_position",
+      "input": [
+        1,
+        2
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "property 1 should not exist",
+        "x must be a number conforming to the specified constraints",
+        "y must be a number conforming to the specified constraints"
+      ]
+    },
+    {
+      "id": "drop_to_canvas_position/primitive_5",
+      "spec": "drop_to_canvas_position",
+      "input": 5,
+      "messages": [
+        "x must be a number conforming to the specified constraints",
+        "y must be a number conforming to the specified constraints"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/empty",
+      "spec": "drop_to_canvas",
+      "input": {},
+      "ok": true
+    },
+    {
+      "id": "drop_to_canvas/valid",
+      "spec": "drop_to_canvas",
+      "input": {
+        "position": {
+          "x": 1,
+          "y": 2
+        },
+        "attachmentIds": [
+          "a"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "drop_to_canvas/unknown_key",
+      "spec": "drop_to_canvas",
+      "input": {
+        "extra": 1
+      },
+      "messages": [
+        "property extra should not exist"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/position_not_object",
+      "spec": "drop_to_canvas",
+      "input": {
+        "position": "x"
+      },
+      "messages": [
+        "position must be an object",
+        "nested property position must be either object or array"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/position_array",
+      "spec": "drop_to_canvas",
+      "input": {
+        "position": [
+          1,
+          2
+        ]
+      },
+      "messages": [
+        "position.nested property position must be either object or array",
+        "position.nested property position must be either object or array"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/position_bad_children",
+      "spec": "drop_to_canvas",
+      "input": {
+        "position": {
+          "x": "1",
+          "y": 2
+        }
+      },
+      "messages": [
+        "position.x must be a number conforming to the specified constraints"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/position_empty_object",
+      "spec": "drop_to_canvas",
+      "input": {
+        "position": {}
+      },
+      "messages": [
+        "position.x must be a number conforming to the specified constraints",
+        "position.y must be a number conforming to the specified constraints"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/attachment_ids_empty",
+      "spec": "drop_to_canvas",
+      "input": {
+        "attachmentIds": []
+      },
+      "messages": [
+        "attachmentIds should not be empty"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/attachment_ids_not_string_elem",
+      "spec": "drop_to_canvas",
+      "input": {
+        "attachmentIds": [
+          1
+        ]
+      },
+      "messages": [
+        "each value in attachmentIds must be a string"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/attachment_ids_not_array",
+      "spec": "drop_to_canvas",
+      "input": {
+        "attachmentIds": "x"
+      },
+      "messages": [
+        "attachmentIds should not be empty",
+        "attachmentIds must be an array"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/nulls",
+      "spec": "drop_to_canvas",
+      "input": {
+        "position": null,
+        "attachmentIds": null
+      },
+      "ok": true
+    },
+    {
+      "id": "drop_to_canvas/array_body",
+      "spec": "drop_to_canvas",
+      "input": [
+        1
+      ],
+      "messages": [
+        "property 0 should not exist"
+      ]
+    },
+    {
+      "id": "drop_to_canvas/primitive_5",
+      "spec": "drop_to_canvas",
+      "input": 5,
+      "ok": true
+    },
+    {
+      "id": "materialize/empty",
+      "spec": "materialize",
+      "input": {},
+      "messages": [
+        "workspacePath should not be empty",
+        "workspacePath must be a string"
+      ]
+    },
+    {
+      "id": "materialize/valid",
+      "spec": "materialize",
+      "input": {
+        "workspacePath": "a"
+      },
+      "ok": true
+    },
+    {
+      "id": "materialize/unknown_key",
+      "spec": "materialize",
+      "input": {
+        "workspacePath": "a",
+        "extra": 1
+      },
+      "messages": [
+        "property extra should not exist"
+      ]
+    },
+    {
+      "id": "materialize/not_string",
+      "spec": "materialize",
+      "input": {
+        "workspacePath": 5
+      },
+      "messages": [
+        "workspacePath must be a string"
+      ]
+    },
+    {
+      "id": "materialize/empty_string",
+      "spec": "materialize",
+      "input": {
+        "workspacePath": ""
+      },
+      "messages": [
+        "workspacePath should not be empty"
+      ]
+    },
+    {
+      "id": "materialize/null",
+      "spec": "materialize",
+      "input": {
+        "workspacePath": null
+      },
+      "messages": [
+        "workspacePath should not be empty",
+        "workspacePath must be a string"
+      ]
+    },
+    {
+      "id": "materialize/array_body",
+      "spec": "materialize",
+      "input": [
+        1
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "workspacePath should not be empty",
+        "workspacePath must be a string"
+      ]
+    },
+    {
+      "id": "materialize/primitive_5",
+      "spec": "materialize",
+      "input": 5,
+      "messages": [
+        "workspacePath should not be empty",
+        "workspacePath must be a string"
+      ]
+    },
+    {
+      "id": "create_suggestion/empty",
+      "spec": "create_suggestion",
+      "input": {},
+      "messages": [
+        "suggested must be an object",
+        "source must be one of the following values: chat, batch_ai_onboarding"
+      ]
+    },
+    {
+      "id": "create_suggestion/valid",
+      "spec": "create_suggestion",
+      "input": {
+        "suggested": {
+          "type": "custom",
+          "name": "A"
+        },
+        "source": "chat"
+      },
+      "ok": true
+    },
+    {
+      "id": "create_suggestion/valid_full",
+      "spec": "create_suggestion",
+      "input": {
+        "suggested": {},
+        "source": "batch_ai_onboarding",
+        "sourceChatId": "c",
+        "sourceAgentCallId": "a"
+      },
+      "ok": true
+    },
+    {
+      "id": "create_suggestion/junk_suggested",
+      "spec": "create_suggestion",
+      "input": {
+        "suggested": {
+          "bogus": 1
+        },
+        "source": "chat"
+      },
+      "ok": true
+    },
+    {
+      "id": "create_suggestion/suggested_null",
+      "spec": "create_suggestion",
+      "input": {
+        "suggested": null,
+        "source": "chat"
+      },
+      "messages": [
+        "suggested must be an object"
+      ]
+    },
+    {
+      "id": "create_suggestion/suggested_array",
+      "spec": "create_suggestion",
+      "input": {
+        "suggested": [],
+        "source": "chat"
+      },
+      "messages": [
+        "suggested must be an object"
+      ]
+    },
+    {
+      "id": "create_suggestion/source_bad",
+      "spec": "create_suggestion",
+      "input": {
+        "suggested": {},
+        "source": "bogus"
+      },
+      "messages": [
+        "source must be one of the following values: chat, batch_ai_onboarding"
+      ]
+    },
+    {
+      "id": "create_suggestion/source_not_string",
+      "spec": "create_suggestion",
+      "input": {
+        "suggested": {},
+        "source": 5
+      },
+      "messages": [
+        "source must be one of the following values: chat, batch_ai_onboarding"
+      ]
+    },
+    {
+      "id": "create_suggestion/optional_bad",
+      "spec": "create_suggestion",
+      "input": {
+        "suggested": {},
+        "source": "chat",
+        "sourceChatId": 5
+      },
+      "messages": [
+        "sourceChatId must be a string"
+      ]
+    },
+    {
+      "id": "create_suggestion/unknown_key",
+      "spec": "create_suggestion",
+      "input": {
+        "suggested": {},
+        "source": "chat",
+        "extra": 1
+      },
+      "messages": [
+        "property extra should not exist"
+      ]
+    },
+    {
+      "id": "create_suggestion/array_body",
+      "spec": "create_suggestion",
+      "input": [
+        {
+          "suggested": {},
+          "source": "chat"
+        }
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "suggested must be an object",
+        "source must be one of the following values: chat, batch_ai_onboarding"
+      ]
+    },
+    {
+      "id": "create_suggestion/primitive_5",
+      "spec": "create_suggestion",
+      "input": 5,
+      "messages": [
+        "suggested must be an object",
+        "source must be one of the following values: chat, batch_ai_onboarding"
+      ]
+    },
+    {
+      "id": "approve_suggestion/empty",
+      "spec": "approve_suggestion",
+      "input": {},
+      "ok": true
+    },
+    {
+      "id": "approve_suggestion/valid_full",
+      "spec": "approve_suggestion",
+      "input": {
+        "name": "B",
+        "description": "d",
+        "schema": {
+          "a": 1
+        },
+        "metadata": {
+          "m": 1
+        }
+      },
+      "ok": true
+    },
+    {
+      "id": "approve_suggestion/type_unknown",
+      "spec": "approve_suggestion",
+      "input": {
+        "type": "custom"
+      },
+      "messages": [
+        "property type should not exist"
+      ]
+    },
+    {
+      "id": "approve_suggestion/name_bad",
+      "spec": "approve_suggestion",
+      "input": {
+        "name": 5
+      },
+      "messages": [
+        "name must be a string"
+      ]
+    },
+    {
+      "id": "approve_suggestion/schema_array",
+      "spec": "approve_suggestion",
+      "input": {
+        "schema": [
+          1
+        ]
+      },
+      "messages": [
+        "schema must be an object"
+      ]
+    },
+    {
+      "id": "approve_suggestion/nulls",
+      "spec": "approve_suggestion",
+      "input": {
+        "name": null,
+        "description": null,
+        "schema": null,
+        "metadata": null
+      },
+      "ok": true
+    },
+    {
+      "id": "approve_suggestion/array_body",
+      "spec": "approve_suggestion",
+      "input": [
+        1
+      ],
+      "messages": [
+        "property 0 should not exist"
+      ]
+    },
+    {
+      "id": "approve_suggestion/primitive_5",
+      "spec": "approve_suggestion",
+      "input": 5,
+      "ok": true
+    },
+    {
+      "id": "add_dependency/empty",
+      "spec": "add_dependency",
+      "input": {},
+      "messages": [
+        "child_id should not be empty",
+        "child_id must be a string",
+        "role must be one of the following values: source, init_image, style, subject, mask, pose, depth, audio_track, subtitle, frame, reference"
+      ]
+    },
+    {
+      "id": "add_dependency/valid_minimal",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source"
+      },
+      "ok": true
+    },
+    {
+      "id": "add_dependency/valid_full",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "parent_id": "p",
+        "role": "init_image",
+        "input_index": 0,
+        "operation": "op",
+        "metadata": {
+          "m": 1
+        }
+      },
+      "ok": true
+    },
+    {
+      "id": "add_dependency/unknown_parent_attachment_id",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "parent_attachment_id": "a"
+      },
+      "messages": [
+        "property parent_attachment_id should not exist"
+      ]
+    },
+    {
+      "id": "add_dependency/child_id_empty",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "",
+        "role": "source"
+      },
+      "messages": [
+        "child_id should not be empty"
+      ]
+    },
+    {
+      "id": "add_dependency/role_bad",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "bogus"
+      },
+      "messages": [
+        "role must be one of the following values: source, init_image, style, subject, mask, pose, depth, audio_track, subtitle, frame, reference"
+      ]
+    },
+    {
+      "id": "add_dependency/role_not_string",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": 5
+      },
+      "messages": [
+        "role must be one of the following values: source, init_image, style, subject, mask, pose, depth, audio_track, subtitle, frame, reference"
+      ]
+    },
+    {
+      "id": "add_dependency/input_index_min",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "input_index": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "add_dependency/input_index_max",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "input_index": 1000000
+      },
+      "ok": true
+    },
+    {
+      "id": "add_dependency/input_index_negative",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "input_index": -1
+      },
+      "messages": [
+        "input_index must not be less than 0"
+      ]
+    },
+    {
+      "id": "add_dependency/input_index_over",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "input_index": 1000001
+      },
+      "messages": [
+        "input_index must not be greater than 1000000"
+      ]
+    },
+    {
+      "id": "add_dependency/input_index_float",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "input_index": 3.5
+      },
+      "messages": [
+        "input_index must be an integer number"
+      ]
+    },
+    {
+      "id": "add_dependency/input_index_float_integral",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "input_index": 3.0
+      },
+      "ok": true
+    },
+    {
+      "id": "add_dependency/input_index_string",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "input_index": "3"
+      },
+      "messages": [
+        "input_index must not be greater than 1000000",
+        "input_index must not be less than 0",
+        "input_index must be an integer number"
+      ]
+    },
+    {
+      "id": "add_dependency/input_index_true",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "input_index": true
+      },
+      "messages": [
+        "input_index must not be greater than 1000000",
+        "input_index must not be less than 0",
+        "input_index must be an integer number"
+      ]
+    },
+    {
+      "id": "add_dependency/parent_id_bad",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "parent_id": 5
+      },
+      "messages": [
+        "parent_id must be a string"
+      ]
+    },
+    {
+      "id": "add_dependency/metadata_array",
+      "spec": "add_dependency",
+      "input": {
+        "child_id": "c",
+        "role": "source",
+        "metadata": [
+          1
+        ]
+      },
+      "messages": [
+        "metadata must be an object"
+      ]
+    },
+    {
+      "id": "add_dependency/array_body",
+      "spec": "add_dependency",
+      "input": [
+        1
+      ],
+      "messages": [
+        "property 0 should not exist",
+        "child_id should not be empty",
+        "child_id must be a string",
+        "role must be one of the following values: source, init_image, style, subject, mask, pose, depth, audio_track, subtitle, frame, reference"
+      ]
+    },
+    {
+      "id": "add_dependency/primitive_5",
+      "spec": "add_dependency",
+      "input": 5,
+      "messages": [
+        "child_id should not be empty",
+        "child_id must be a string",
+        "role must be one of the following values: source, init_image, style, subject, mask, pose, depth, audio_track, subtitle, frame, reference"
+      ]
+    },
+    {
+      "id": "lineage_query/empty",
+      "spec": "lineage_query",
+      "input": {},
+      "ok": true
+    },
+    {
+      "id": "lineage_query/depth_min",
+      "spec": "lineage_query",
+      "input": {
+        "depth": 1
+      },
+      "ok": true
+    },
+    {
+      "id": "lineage_query/depth_max",
+      "spec": "lineage_query",
+      "input": {
+        "depth": 50
+      },
+      "ok": true
+    },
+    {
+      "id": "lineage_query/depth_zero",
+      "spec": "lineage_query",
+      "input": {
+        "depth": 0
+      },
+      "messages": [
+        "depth must not be less than 1"
+      ]
+    },
+    {
+      "id": "lineage_query/depth_over",
+      "spec": "lineage_query",
+      "input": {
+        "depth": 51
+      },
+      "messages": [
+        "depth must not be greater than 50"
+      ]
+    },
+    {
+      "id": "lineage_query/depth_string",
+      "spec": "lineage_query",
+      "input": {
+        "depth": "3"
+      },
+      "messages": [
+        "depth must not be greater than 50",
+        "depth must not be less than 1",
+        "depth must be an integer number"
+      ]
+    },
+    {
+      "id": "lineage_query/depth_true",
+      "spec": "lineage_query",
+      "input": {
+        "depth": true
+      },
+      "messages": [
+        "depth must not be greater than 50",
+        "depth must not be less than 1",
+        "depth must be an integer number"
+      ]
+    },
+    {
+      "id": "lineage_query/depth_float",
+      "spec": "lineage_query",
+      "input": {
+        "depth": 3.5
+      },
+      "messages": [
+        "depth must be an integer number"
+      ]
+    },
+    {
+      "id": "lineage_query/depth_float_integral",
+      "spec": "lineage_query",
+      "input": {
+        "depth": 3.0
+      },
+      "ok": true
+    },
+    {
+      "id": "lineage_query/depth_null",
+      "spec": "lineage_query",
+      "input": {
+        "depth": null
+      },
+      "ok": true
+    },
+    {
+      "id": "lineage_query/unknown_key",
+      "spec": "lineage_query",
+      "input": {
+        "depth": 5,
+        "extra": 1
+      },
+      "messages": [
+        "property extra should not exist"
+      ]
+    },
+    {
+      "id": "lineage_query/array_body",
+      "spec": "lineage_query",
+      "input": [
+        1
+      ],
+      "messages": [
+        "property 0 should not exist"
+      ]
+    },
+    {
+      "id": "lineage_query/primitive_5",
+      "spec": "lineage_query",
+      "input": 5,
+      "ok": true
+    }
+  ]
+}

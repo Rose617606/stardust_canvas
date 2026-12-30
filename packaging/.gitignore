@@ -1,0 +1,9 @@
+# 组装目录与安装包产物：体积大、可重建，不入库。
+dist/
+releases/
+# 本地 TTS worker staging（P-240）：由 build_local_worker.ps1 生成，可重建。
+local-worker-staging/
+
+# 随箱 opencode 二进制：约 170 MB，不入库。本地从已有 opencode 安装拷入（来源/版本/校验
+# 见 opencode/README.md）；NOTICE.txt 与 README.md 入库。
+opencode/*.exe

@@ -1,0 +1,209 @@
+{
+  "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "sd_xl_inpaint_unet_fp16.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "加载 SDXL 1.0 Inpainting UNet（官方 diffusers fp16 分件，落 models/diffusion_models；2026-10-26 起不再走单文件 checkpoint）"
+    }
+  },
+  "clip": {
+    "class_type": "DualCLIPLoader",
+    "inputs": {
+      "clip_name1": "sd_xl_clip_l_fp16.safetensors",
+      "clip_name2": "sd_xl_clip_g_fp16.safetensors",
+      "type": "sdxl"
+    },
+    "_meta": {
+      "title": "加载 SDXL 双文本编码器（CLIP-L＋CLIP-G 两件 fp16；type=sdxl 让 0.42.1 按 SDXL 规则合并两路，写错会静默加载错编码器）"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "sd_xl_inpaint_vae_fp16.safetensors"
+    },
+    "_meta": {
+      "title": "加载 SDXL 1.0 Inpainting VAE（官方 diffusers fp16 分件，落 models/vae；inpaint 条件与解码共用这一份）"
+    }
+  },
+  "pos": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "clip",
+        0
+      ],
+      "text": "Extend the scene naturally beyond the existing image borders, matching the existing perspective, lighting, colors and photographic style. Fill the new area seamlessly. Keep the existing photo content unchanged."
+    },
+    "_meta": {
+      "title": "正向提示词（扩边指令；货单声明 prompt 落点，货单注入可覆盖）"
+    }
+  },
+  "neg": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "clip",
+        0
+      ],
+      "text": "seam, border, frame, blur, distortion, duplicated objects, text, watermark"
+    },
+    "_meta": {
+      "title": "负向提示词（压接缝/重复/文字）"
+    }
+  },
+  "load_source": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "example.png"
+    },
+    "_meta": {
+      "title": "加载源图（source 绑定落点；宽高需为 8 的倍数——InpaintModelConditioning 会居中裁到 8 的倍数）"
+    }
+  },
+  "pad": {
+    "class_type": "ImagePadForOutpaint",
+    "inputs": {
+      "image": [
+        "load_source",
+        0
+      ],
+      "left": 256,
+      "top": 0,
+      "right": 256,
+      "bottom": 0,
+      "feathering": 0
+    },
+    "_meta": {
+      "title": "扩边（缺省左右各 256px，产品路径由货单 offset_left/top/right/bottom 覆盖；左右/上下都要保持 8 的倍数，且源图宽高最好为 8 的倍数，否则 InpaintModelConditioning 居中裁剪会让回贴偏移 ≤3px；源区像素由它原样复制）"
+    }
+  },
+  "conditioning": {
+    "class_type": "InpaintModelConditioning",
+    "inputs": {
+      "positive": [
+        "pos",
+        0
+      ],
+      "negative": [
+        "neg",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ],
+      "pixels": [
+        "pad",
+        0
+      ],
+      "mask": [
+        "pad",
+        1
+      ],
+      "noise_mask": true
+    },
+    "_meta": {
+      "title": "inpaint 条件（pixels/mask 来自扩边图；mask=1 的扩区才重画，源区 mask=0；noise_mask=true 让采样只作用在扩区）"
+    }
+  },
+  "sampler": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "unet",
+        0
+      ],
+      "seed": 0,
+      "steps": 30,
+      "cfg": 8.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "positive": [
+        "conditioning",
+        0
+      ],
+      "negative": [
+        "conditioning",
+        1
+      ],
+      "latent_image": [
+        "conditioning",
+        2
+      ],
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "采样（SDXL 常用档：30 步 / CFG 8.0 / dpmpp_2m karras；denoise 1.0，扩区从零生成、源区由 noise_mask 锁住）"
+    }
+  },
+  "decode": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "sampler",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "解码（输出＝扩边后的整图）"
+    }
+  },
+  "composite": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "decode",
+        0
+      ],
+      "source": [
+        "load_source",
+        0
+      ],
+      "x": 256,
+      "y": 0,
+      "resize_source": false
+    },
+    "_meta": {
+      "title": "原图回贴（destination=解码图、source=原图、x/y=pad.left/top；0.42.1 的 composite() 保留 destination 尺寸、把 source 左上角贴到 x/y ⇒ 输出仍是扩边尺寸，源区像素逐像素不变。★ 故意不接 mask：composite() 按 source 尺寸插值掩码，扩边尺寸的 pad 掩码会被缩到原图尺寸，源区反会被解码图渗入）"
+    }
+  },
+  "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "composite",
+        0
+      ],
+      "filename_prefix": "sdxl_inpaint_outpaint"
+    },
+    "_meta": {
+      "title": "保存图片"
+    }
+  },
+  "sink_resolution": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "1K"
+    },
+    "_meta": {
+      "title": "参数占位（resolution：本地轨不消费——输出尺寸＝源图＋货单扩边量；货单 ignored_params 如实声明）"
+    }
+  },
+  "sink_aspect_ratio": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": 0.0
+    },
+    "_meta": {
+      "title": "参数占位（aspect_ratio：本地轨不消费——输出比例由源图与货单扩边量决定；货单 ignored_params 如实声明）"
+    }
+  }
+}

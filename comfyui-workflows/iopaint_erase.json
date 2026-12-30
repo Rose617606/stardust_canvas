@@ -1,0 +1,262 @@
+{
+  "load_source": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载源图"
+    }
+  },
+  "image_size": {
+    "inputs": {
+      "image": [
+        "load_source",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "读取源图宽高"
+    }
+  },
+  "bbox_x1": {
+    "inputs": {
+      "expression": "round(a['x1']/999*b)",
+      "values.a": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0,
+        "y2": 0
+      },
+      "values.b": [
+        "image_size",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "擦除框 x1 → 像素（归一 0-999 换算）"
+    }
+  },
+  "bbox_y1": {
+    "inputs": {
+      "expression": "round(a['y1']/999*b)",
+      "values.a": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0,
+        "y2": 0
+      },
+      "values.b": [
+        "image_size",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "擦除框 y1 → 像素（归一 0-999 换算）"
+    }
+  },
+  "bbox_x2": {
+    "inputs": {
+      "expression": "round(a['x2']/999*b)",
+      "values.a": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0,
+        "y2": 0
+      },
+      "values.b": [
+        "image_size",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "擦除框 x2 → 像素（归一 0-999 换算）"
+    }
+  },
+  "bbox_y2": {
+    "inputs": {
+      "expression": "round(a['y2']/999*b)",
+      "values.a": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0,
+        "y2": 0
+      },
+      "values.b": [
+        "image_size",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "擦除框 y2 → 像素（归一 0-999 换算）"
+    }
+  },
+  "bbox_w": {
+    "inputs": {
+      "expression": "max(1,b-a)",
+      "values.a": [
+        "bbox_x1",
+        1
+      ],
+      "values.b": [
+        "bbox_x2",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "擦除框宽（像素，至少 1）"
+    }
+  },
+  "bbox_h": {
+    "inputs": {
+      "expression": "max(1,b-a)",
+      "values.a": [
+        "bbox_y1",
+        1
+      ],
+      "values.b": [
+        "bbox_y2",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "擦除框高（像素，至少 1）"
+    }
+  },
+  "mask_base": {
+    "inputs": {
+      "value": 0.0,
+      "width": [
+        "image_size",
+        0
+      ],
+      "height": [
+        "image_size",
+        1
+      ]
+    },
+    "class_type": "SolidMask",
+    "_meta": {
+      "title": "蒙版底座（全 0，源图尺寸）"
+    }
+  },
+  "mask_rect": {
+    "inputs": {
+      "value": 1.0,
+      "width": [
+        "bbox_w",
+        1
+      ],
+      "height": [
+        "bbox_h",
+        1
+      ]
+    },
+    "class_type": "SolidMask",
+    "_meta": {
+      "title": "擦除框实心块（全 1）"
+    }
+  },
+  "mask": {
+    "inputs": {
+      "destination": [
+        "mask_base",
+        0
+      ],
+      "source": [
+        "mask_rect",
+        0
+      ],
+      "x": [
+        "bbox_x1",
+        1
+      ],
+      "y": [
+        "bbox_y1",
+        1
+      ],
+      "operation": "add"
+    },
+    "class_type": "MaskComposite",
+    "_meta": {
+      "title": "擦除蒙版（框粘贴到底座）"
+    }
+  },
+  "inpaint_model": {
+    "inputs": {
+      "model_name": "big-lama.pt"
+    },
+    "class_type": "INPAINT_LoadInpaintModel",
+    "_meta": {
+      "title": "加载修补模型（big-lama）"
+    }
+  },
+  "inpaint": {
+    "inputs": {
+      "inpaint_model": [
+        "inpaint_model",
+        0
+      ],
+      "image": [
+        "load_source",
+        0
+      ],
+      "mask": [
+        "mask",
+        0
+      ],
+      "seed": 0
+    },
+    "class_type": "INPAINT_InpaintWithModel",
+    "_meta": {
+      "title": "擦除（蒙版区修补）"
+    }
+  },
+  "save": {
+    "inputs": {
+      "images": [
+        "inpaint",
+        0
+      ],
+      "filename_prefix": "iopaint_erase"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图片"
+    }
+  },
+  "sink_resolution": {
+    "inputs": {
+      "value": "1K"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "参数占位（resolution：本地轨不消费，按源图尺寸）"
+    }
+  },
+  "sink_aspect_ratio": {
+    "inputs": {
+      "value": 0.0
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "参数占位（aspect_ratio：本地轨不消费）"
+    }
+  },
+  "sink_prompt": {
+    "inputs": {
+      "value": ""
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "参数占位（prompt：IOPaint 按框/蒙版修补，不读提示词）"
+    }
+  }
+}

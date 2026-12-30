@@ -1,0 +1,7127 @@
+{
+ "generated_with": "canvas.placeholder_batch（跨模块协作者全部以桩替换，注入回调全部以假回调替换；由一次性生成器产出，生成器已在交付前删除）",
+ "generated_at": "2026-12-09T03:22:49",
+ "source_file": "src/canvas/placeholder_batch.py",
+ "source_mtime_iso": "2026-12-07T12:56:10.679967",
+ "source_sha256": "a65c4d66fdaa3a24d152acaca9ced02446a4226cf8438fe5b9916b62a9f1bf0c",
+ "create_placeholder": {
+  "cases": [
+   {
+    "case": "normal_single_source_all_data_keys",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "kwargs": {
+     "placeholder_id": "ph-1",
+     "position": {
+      "x": 10.5,
+      "y": 20
+     },
+     "data": {
+      "prompt": "a cat",
+      "model": "model-x",
+      "status": "generating",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "generationStartedAt": "2026-01-01T00:00:00.000Z",
+      "mediaType": "image",
+      "aspectRatio": "16:9",
+      "referenceImageIds": [
+       "asset-9"
+      ],
+      "backend": "local",
+      "model_id": "mid-1",
+      "providerTaskId": "task-9",
+      "params": {
+       "order": "0"
+      },
+      "source_tool": "tool-a",
+      "popoverDraft": {
+       "text": "draft"
+      }
+     },
+     "source_node_id": "src",
+     "reference_source_node_ids": [
+      "ref-1",
+      "ref-2"
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-1"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    "workflow",
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       10.5
+                      ],
+                      [
+                       "y",
+                       20
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "prompt",
+                    "a cat"
+                   ],
+                   [
+                    "model",
+                    "model-x"
+                   ],
+                   [
+                    "status",
+                    "generating"
+                   ],
+                   [
+                    "createdAt",
+                    "2026-01-01T00:00:00.000Z"
+                   ],
+                   [
+                    "generationStartedAt",
+                    "2026-01-01T00:00:00.000Z"
+                   ],
+                   [
+                    "mediaType",
+                    "image"
+                   ],
+                   [
+                    "aspectRatio",
+                    "16:9"
+                   ],
+                   [
+                    "referenceImageIds",
+                    [
+                     "asset-9"
+                    ]
+                   ],
+                   [
+                    "backend",
+                    "local"
+                   ],
+                   [
+                    "model_id",
+                    "mid-1"
+                   ],
+                   [
+                    "providerTaskId",
+                    "task-9"
+                   ],
+                   [
+                    "params",
+                    {
+                     "$pairs": [
+                      [
+                       "order",
+                       "0"
+                      ]
+                     ]
+                    }
+                   ],
+                   [
+                    "source_tool",
+                    "tool-a"
+                   ],
+                   [
+                    "popoverDraft",
+                    {
+                     "$pairs": [
+                      [
+                       "text",
+                       "draft"
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     "generating",
+                     "16:9",
+                     "image"
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-1:0"
+                ],
+                [
+                 "source",
+                 "src"
+                ],
+                [
+                 "target",
+                 "ph-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:00.000Z"
+                   ],
+                   [
+                    "prompt",
+                    "a cat"
+                   ],
+                   [
+                    "model",
+                    "model-x"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-1:1"
+                ],
+                [
+                 "source",
+                 "ref-1"
+                ],
+                [
+                 "target",
+                 "ph-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:00.000Z"
+                   ],
+                   [
+                    "prompt",
+                    "a cat"
+                   ],
+                   [
+                    "model",
+                    "model-x"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-1:2"
+                ],
+                [
+                 "source",
+                 "ref-2"
+                ],
+                [
+                 "target",
+                 "ph-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:00.000Z"
+                   ],
+                   [
+                    "prompt",
+                    "a cat"
+                   ],
+                   [
+                    "model",
+                    "model-x"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-1"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 "workflow",
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    10.5
+                   ],
+                   [
+                    "y",
+                    20
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "prompt",
+                 "a cat"
+                ],
+                [
+                 "model",
+                 "model-x"
+                ],
+                [
+                 "status",
+                 "generating"
+                ],
+                [
+                 "createdAt",
+                 "2026-01-01T00:00:00.000Z"
+                ],
+                [
+                 "generationStartedAt",
+                 "2026-01-01T00:00:00.000Z"
+                ],
+                [
+                 "mediaType",
+                 "image"
+                ],
+                [
+                 "aspectRatio",
+                 "16:9"
+                ],
+                [
+                 "referenceImageIds",
+                 [
+                  "asset-9"
+                 ]
+                ],
+                [
+                 "backend",
+                 "local"
+                ],
+                [
+                 "model_id",
+                 "mid-1"
+                ],
+                [
+                 "providerTaskId",
+                 "task-9"
+                ],
+                [
+                 "params",
+                 {
+                  "$pairs": [
+                   [
+                    "order",
+                    "0"
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "source_tool",
+                 "tool-a"
+                ],
+                [
+                 "popoverDraft",
+                 {
+                  "$pairs": [
+                   [
+                    "text",
+                    "draft"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  "generating",
+                  "16:9",
+                  "image"
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-1:0"
+             ],
+             [
+              "source",
+              "src"
+             ],
+             [
+              "target",
+              "ph-1"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:00.000Z"
+                ],
+                [
+                 "prompt",
+                 "a cat"
+                ],
+                [
+                 "model",
+                 "model-x"
+                ]
+               ]
+              }
+             ]
+            ]
+           },
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-1:1"
+             ],
+             [
+              "source",
+              "ref-1"
+             ],
+             [
+              "target",
+              "ph-1"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:00.000Z"
+                ],
+                [
+                 "prompt",
+                 "a cat"
+                ],
+                [
+                 "model",
+                 "model-x"
+                ]
+               ]
+              }
+             ]
+            ]
+           },
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-1:2"
+             ],
+             [
+              "source",
+              "ref-2"
+             ],
+             [
+              "target",
+              "ph-1"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:00.000Z"
+                ],
+                [
+                 "prompt",
+                 "a cat"
+                ],
+                [
+                 "model",
+                 "model-x"
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            "generating",
+            "16:9",
+            "image"
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           [
+            "src",
+            "ref-1",
+            "ref-2"
+           ]
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-1",
+            [
+             "src",
+             "ref-1",
+             "ref-2"
+            ],
+            "2026-01-01T00:00:00.000Z"
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "multi_source_no_position_missing_source_id",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "kwargs": {
+     "placeholder_id": "ph-2",
+     "position": null,
+     "data": {
+      "prompt": null,
+      "model": "",
+      "status": false
+     },
+     "reference_source_node_ids": {
+      "$tuple": [
+       "ref-1",
+       "ref-1",
+       "ref-2"
+      ]
+     }
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-2"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": []
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "prompt",
+                    null
+                   ],
+                   [
+                    "model",
+                    ""
+                   ],
+                   [
+                    "status",
+                    false
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     false,
+                     null,
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-2:0"
+                ],
+                [
+                 "source",
+                 "ref-1"
+                ],
+                [
+                 "target",
+                 "ph-2"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    null
+                   ],
+                   [
+                    "prompt",
+                    null
+                   ],
+                   [
+                    "model",
+                    ""
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-2:1"
+                ],
+                [
+                 "source",
+                 "ref-1"
+                ],
+                [
+                 "target",
+                 "ph-2"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    null
+                   ],
+                   [
+                    "prompt",
+                    null
+                   ],
+                   [
+                    "model",
+                    ""
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-2:2"
+                ],
+                [
+                 "source",
+                 "ref-2"
+                ],
+                [
+                 "target",
+                 "ph-2"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    null
+                   ],
+                   [
+                    "prompt",
+                    null
+                   ],
+                   [
+                    "model",
+                    ""
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-2"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": []
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "prompt",
+                 null
+                ],
+                [
+                 "model",
+                 ""
+                ],
+                [
+                 "status",
+                 false
+                ]
+               ]
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  false,
+                  null,
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-2:0"
+             ],
+             [
+              "source",
+              "ref-1"
+             ],
+             [
+              "target",
+              "ph-2"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 null
+                ],
+                [
+                 "prompt",
+                 null
+                ],
+                [
+                 "model",
+                 ""
+                ]
+               ]
+              }
+             ]
+            ]
+           },
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-2:1"
+             ],
+             [
+              "source",
+              "ref-1"
+             ],
+             [
+              "target",
+              "ph-2"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 null
+                ],
+                [
+                 "prompt",
+                 null
+                ],
+                [
+                 "model",
+                 ""
+                ]
+               ]
+              }
+             ]
+            ]
+           },
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-2:2"
+             ],
+             [
+              "source",
+              "ref-2"
+             ],
+             [
+              "target",
+              "ph-2"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 null
+                ],
+                [
+                 "prompt",
+                 null
+                ],
+                [
+                 "model",
+                 ""
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            false,
+            null,
+            null
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           [
+            "ref-1",
+            "ref-1",
+            "ref-2"
+           ]
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-2",
+            [
+             "ref-1",
+             "ref-1",
+             "ref-2"
+            ],
+            null
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "head_trio_absent",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "kwargs": {
+     "placeholder_id": "ph-3",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "data": {},
+     "source_node_id": "src"
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-3"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    "workflow",
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       0
+                      ],
+                      [
+                       "y",
+                       0
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": []
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     null,
+                     null,
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-3:0"
+                ],
+                [
+                 "source",
+                 "src"
+                ],
+                [
+                 "target",
+                 "ph-3"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    null
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-3"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 "workflow",
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    0
+                   ],
+                   [
+                    "y",
+                    0
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": []
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  null,
+                  null,
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-3:0"
+             ],
+             [
+              "source",
+              "src"
+             ],
+             [
+              "target",
+              "ph-3"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 null
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            null,
+            null,
+            null
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           [
+            "src"
+           ]
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-3",
+            [
+             "src"
+            ],
+            null
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "duplicate_id_shortcut",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "ph-dup",
+       "type": "placeholder"
+      }
+     ],
+     "edges": [
+      {
+       "id": "e-1"
+      }
+     ]
+    },
+    "kwargs": {
+     "placeholder_id": "ph-dup",
+     "position": {
+      "x": 1,
+      "y": 2
+     },
+     "data": {
+      "prompt": "a cat",
+      "model": "model-x",
+      "status": "generating",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "generationStartedAt": "2026-01-01T00:00:00.000Z",
+      "mediaType": "image",
+      "aspectRatio": "16:9",
+      "referenceImageIds": [
+       "asset-9"
+      ],
+      "backend": "local",
+      "model_id": "mid-1",
+      "providerTaskId": "task-9",
+      "params": {
+       "order": "0"
+      },
+      "source_tool": "tool-a",
+      "popoverDraft": {
+       "text": "draft"
+      }
+     },
+     "source_node_id": "src"
+    },
+    "same_object": true,
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-dup"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "e-1"
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "addedNodes",
+          []
+         ],
+         [
+          "addedEdges",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ],
+      [
+       "same_object",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "canvas_lacks_nodes_key",
+    "canvas": {
+     "mode": "free",
+     "edges": []
+    },
+    "kwargs": {
+     "placeholder_id": "ph-4",
+     "position": null,
+     "data": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "raises",
+       "KeyError"
+      ],
+      [
+       "message",
+       "'nodes'"
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "nodes_hold_non_mapping_entry",
+    "canvas": {
+     "mode": "free",
+     "nodes": [
+      "junk"
+     ],
+     "edges": []
+    },
+    "kwargs": {
+     "placeholder_id": "ph-5",
+     "position": null,
+     "data": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "raises",
+       "AttributeError"
+      ],
+      [
+       "message",
+       "'str' object has no attribute 'get'"
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "mode_absent_position_key_null",
+    "canvas": {
+     "version": 7,
+     "nodes": [],
+     "edges": []
+    },
+    "kwargs": {
+     "placeholder_id": "ph-6",
+     "position": {
+      "x": 1.0,
+      "y": 2.0
+     },
+     "data": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-6"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    null,
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       1.0
+                      ],
+                      [
+                       "y",
+                       2.0
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": []
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     null,
+                     null,
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             []
+            ]
+           ]
+          }
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-6"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 null,
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    1.0
+                   ],
+                   [
+                    "y",
+                    2.0
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": []
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  null,
+                  null,
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            null,
+            null,
+            null
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           []
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-6",
+            [],
+            null
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "existing_edges_no_sources_keeps_edge_list",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src"
+      }
+     ],
+     "edges": [
+      {
+       "id": "e-old",
+       "source": "a",
+       "target": "b"
+      }
+     ]
+    },
+    "kwargs": {
+     "placeholder_id": "ph-7",
+     "position": null,
+     "data": {},
+     "source_node_id": null,
+     "reference_source_node_ids": []
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-7"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": []
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": []
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     null,
+                     null,
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "e-old"
+                ],
+                [
+                 "source",
+                 "a"
+                ],
+                [
+                 "target",
+                 "b"
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-7"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": []
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": []
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  null,
+                  null,
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            null,
+            null,
+            null
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           []
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-7",
+            [],
+            null
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "zero_source_id_is_kept",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "kwargs": {
+     "placeholder_id": "ph-8",
+     "position": null,
+     "data": {},
+     "source_node_id": 0
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-8"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": []
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": []
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     null,
+                     null,
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-8:0"
+                ],
+                [
+                 "source",
+                 0
+                ],
+                [
+                 "target",
+                 "ph-8"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    null
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-8"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": []
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": []
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  null,
+                  null,
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-8:0"
+             ],
+             [
+              "source",
+              0
+             ],
+             [
+              "target",
+              "ph-8"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 null
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            null,
+            null,
+            null
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           [
+            0
+           ]
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-8",
+            [
+             0
+            ],
+            null
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "build_placeholders_for_batch": {
+  "cases": [
+   {
+    "case": "two_cells_full",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "source_node_id": "src",
+    "cells": [
+     {
+      "prompt": "p1",
+      "model": "m1",
+      "mediaType": "image",
+      "aspectRatio": "16:9"
+     },
+     {
+      "prompt": "p2"
+     }
+    ],
+    "ids": [
+     "ph-a",
+     "ph-b"
+    ],
+    "nows": [
+     "2026-01-01T00:00:00.000Z",
+     "2026-01-01T00:00:01.000Z"
+    ],
+    "dims": {
+     "asset-1": [
+      1920,
+      1080
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-a"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    "workflow",
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       10.0
+                      ],
+                      [
+                       "y",
+                       0.0
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "prompt",
+                    "p1"
+                   ],
+                   [
+                    "model",
+                    "m1"
+                   ],
+                   [
+                    "status",
+                    "generating"
+                   ],
+                   [
+                    "createdAt",
+                    "2026-01-01T00:00:00.000Z"
+                   ],
+                   [
+                    "generationStartedAt",
+                    "2026-01-01T00:00:00.000Z"
+                   ],
+                   [
+                    "mediaType",
+                    "image"
+                   ],
+                   [
+                    "aspectRatio",
+                    "16:9"
+                   ],
+                   [
+                    "params",
+                    {
+                     "$pairs": [
+                      [
+                       "order",
+                       "0"
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     "generating",
+                     "16:9",
+                     "image"
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-b"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    "workflow",
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       20.0
+                      ],
+                      [
+                       "y",
+                       5.0
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "prompt",
+                    "p2"
+                   ],
+                   [
+                    "status",
+                    "generating"
+                   ],
+                   [
+                    "createdAt",
+                    "2026-01-01T00:00:01.000Z"
+                   ],
+                   [
+                    "generationStartedAt",
+                    "2026-01-01T00:00:01.000Z"
+                   ],
+                   [
+                    "aspectRatio",
+                    "1920:1080"
+                   ],
+                   [
+                    "params",
+                    {
+                     "$pairs": [
+                      [
+                       "order",
+                       "1"
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     "generating",
+                     "1920:1080",
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-a:0"
+                ],
+                [
+                 "source",
+                 "src"
+                ],
+                [
+                 "target",
+                 "ph-a"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:00.000Z"
+                   ],
+                   [
+                    "prompt",
+                    "p1"
+                   ],
+                   [
+                    "model",
+                    "m1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-b:0"
+                ],
+                [
+                 "source",
+                 "src"
+                ],
+                [
+                 "target",
+                 "ph-b"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:01.000Z"
+                   ],
+                   [
+                    "prompt",
+                    "p2"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "placeholderIds",
+          [
+           "ph-a",
+           "ph-b"
+          ]
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-a"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 "workflow",
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    10.0
+                   ],
+                   [
+                    "y",
+                    0.0
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "prompt",
+                 "p1"
+                ],
+                [
+                 "model",
+                 "m1"
+                ],
+                [
+                 "status",
+                 "generating"
+                ],
+                [
+                 "createdAt",
+                 "2026-01-01T00:00:00.000Z"
+                ],
+                [
+                 "generationStartedAt",
+                 "2026-01-01T00:00:00.000Z"
+                ],
+                [
+                 "mediaType",
+                 "image"
+                ],
+                [
+                 "aspectRatio",
+                 "16:9"
+                ],
+                [
+                 "params",
+                 {
+                  "$pairs": [
+                   [
+                    "order",
+                    "0"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  "generating",
+                  "16:9",
+                  "image"
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           },
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-b"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 "workflow",
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    20.0
+                   ],
+                   [
+                    "y",
+                    5.0
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "prompt",
+                 "p2"
+                ],
+                [
+                 "status",
+                 "generating"
+                ],
+                [
+                 "createdAt",
+                 "2026-01-01T00:00:01.000Z"
+                ],
+                [
+                 "generationStartedAt",
+                 "2026-01-01T00:00:01.000Z"
+                ],
+                [
+                 "aspectRatio",
+                 "1920:1080"
+                ],
+                [
+                 "params",
+                 {
+                  "$pairs": [
+                   [
+                    "order",
+                    "1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  "generating",
+                  "1920:1080",
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-a:0"
+             ],
+             [
+              "source",
+              "src"
+             ],
+             [
+              "target",
+              "ph-a"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:00.000Z"
+                ],
+                [
+                 "prompt",
+                 "p1"
+                ],
+                [
+                 "model",
+                 "m1"
+                ]
+               ]
+              }
+             ]
+            ]
+           },
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-b:0"
+             ],
+             [
+              "source",
+              "src"
+             ],
+             [
+              "target",
+              "ph-b"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:01.000Z"
+                ],
+                [
+                 "prompt",
+                 "p2"
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            "generating",
+            "16:9",
+            "image"
+           ],
+           [
+            "generating",
+            "16:9",
+            "image"
+           ],
+           [
+            "generating",
+            "1920:1080",
+            null
+           ],
+           [
+            "generating",
+            "1920:1080",
+            null
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           [
+            "src"
+           ],
+           [
+            "src"
+           ]
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-a",
+            [
+             "src"
+            ],
+            "2026-01-01T00:00:00.000Z"
+           ],
+           [
+            "ph-b",
+            [
+             "src"
+            ],
+            "2026-01-01T00:00:01.000Z"
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          [
+           [
+            1,
+            "src",
+            "workflow",
+            {
+             "$pairs": [
+              [
+               "mock",
+               [
+                "generating",
+                "16:9",
+                "image"
+               ]
+              ]
+             ]
+            },
+            {
+             "$pairs": [
+              [
+               "verticalStacking",
+               true
+              ]
+             ]
+            }
+           ],
+           [
+            2,
+            "src",
+            "workflow",
+            {
+             "$pairs": [
+              [
+               "mock",
+               [
+                "generating",
+                "1920:1080",
+                null
+               ]
+              ]
+             ]
+            },
+            {
+             "$pairs": [
+              [
+               "verticalStacking",
+               true
+              ]
+             ]
+            }
+           ]
+          ]
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          [
+           "16:9"
+          ]
+         ],
+         [
+          "js_round",
+          [
+           1920,
+           1080
+          ]
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          [
+           true,
+           true
+          ]
+         ],
+         [
+          "now",
+          [
+           true,
+           true
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "null_model_vs_missing_model",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "source_node_id": "src",
+    "cells": [
+     {
+      "prompt": "",
+      "model": null,
+      "mediaType": ""
+     },
+     {
+      "prompt": "p2"
+     }
+    ],
+    "ids": [
+     "ph-c",
+     "ph-d"
+    ],
+    "nows": [
+     "2026-01-01T00:00:02.000Z",
+     "2026-01-01T00:00:03.000Z"
+    ],
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-c"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    "workflow",
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       10.0
+                      ],
+                      [
+                       "y",
+                       0.0
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "prompt",
+                    ""
+                   ],
+                   [
+                    "model",
+                    null
+                   ],
+                   [
+                    "status",
+                    "generating"
+                   ],
+                   [
+                    "createdAt",
+                    "2026-01-01T00:00:02.000Z"
+                   ],
+                   [
+                    "generationStartedAt",
+                    "2026-01-01T00:00:02.000Z"
+                   ],
+                   [
+                    "params",
+                    {
+                     "$pairs": [
+                      [
+                       "order",
+                       "0"
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     "generating",
+                     null,
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-d"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    "workflow",
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       20.0
+                      ],
+                      [
+                       "y",
+                       5.0
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "prompt",
+                    "p2"
+                   ],
+                   [
+                    "status",
+                    "generating"
+                   ],
+                   [
+                    "createdAt",
+                    "2026-01-01T00:00:03.000Z"
+                   ],
+                   [
+                    "generationStartedAt",
+                    "2026-01-01T00:00:03.000Z"
+                   ],
+                   [
+                    "params",
+                    {
+                     "$pairs": [
+                      [
+                       "order",
+                       "1"
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     "generating",
+                     null,
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-c:0"
+                ],
+                [
+                 "source",
+                 "src"
+                ],
+                [
+                 "target",
+                 "ph-c"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:02.000Z"
+                   ],
+                   [
+                    "prompt",
+                    ""
+                   ],
+                   [
+                    "model",
+                    null
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-d:0"
+                ],
+                [
+                 "source",
+                 "src"
+                ],
+                [
+                 "target",
+                 "ph-d"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:03.000Z"
+                   ],
+                   [
+                    "prompt",
+                    "p2"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "placeholderIds",
+          [
+           "ph-c",
+           "ph-d"
+          ]
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-c"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 "workflow",
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    10.0
+                   ],
+                   [
+                    "y",
+                    0.0
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "prompt",
+                 ""
+                ],
+                [
+                 "model",
+                 null
+                ],
+                [
+                 "status",
+                 "generating"
+                ],
+                [
+                 "createdAt",
+                 "2026-01-01T00:00:02.000Z"
+                ],
+                [
+                 "generationStartedAt",
+                 "2026-01-01T00:00:02.000Z"
+                ],
+                [
+                 "params",
+                 {
+                  "$pairs": [
+                   [
+                    "order",
+                    "0"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  "generating",
+                  null,
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           },
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-d"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 "workflow",
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    20.0
+                   ],
+                   [
+                    "y",
+                    5.0
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "prompt",
+                 "p2"
+                ],
+                [
+                 "status",
+                 "generating"
+                ],
+                [
+                 "createdAt",
+                 "2026-01-01T00:00:03.000Z"
+                ],
+                [
+                 "generationStartedAt",
+                 "2026-01-01T00:00:03.000Z"
+                ],
+                [
+                 "params",
+                 {
+                  "$pairs": [
+                   [
+                    "order",
+                    "1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  "generating",
+                  null,
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-c:0"
+             ],
+             [
+              "source",
+              "src"
+             ],
+             [
+              "target",
+              "ph-c"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:02.000Z"
+                ],
+                [
+                 "prompt",
+                 ""
+                ],
+                [
+                 "model",
+                 null
+                ]
+               ]
+              }
+             ]
+            ]
+           },
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-d:0"
+             ],
+             [
+              "source",
+              "src"
+             ],
+             [
+              "target",
+              "ph-d"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:03.000Z"
+                ],
+                [
+                 "prompt",
+                 "p2"
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            "generating",
+            null,
+            ""
+           ],
+           [
+            "generating",
+            null,
+            null
+           ],
+           [
+            "generating",
+            null,
+            null
+           ],
+           [
+            "generating",
+            null,
+            null
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           [
+            "src"
+           ],
+           [
+            "src"
+           ]
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-c",
+            [
+             "src"
+            ],
+            "2026-01-01T00:00:02.000Z"
+           ],
+           [
+            "ph-d",
+            [
+             "src"
+            ],
+            "2026-01-01T00:00:03.000Z"
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          [
+           [
+            1,
+            "src",
+            "workflow",
+            {
+             "$pairs": [
+              [
+               "mock",
+               [
+                "generating",
+                null,
+                ""
+               ]
+              ]
+             ]
+            },
+            {
+             "$pairs": [
+              [
+               "verticalStacking",
+               true
+              ]
+             ]
+            }
+           ],
+           [
+            2,
+            "src",
+            "workflow",
+            {
+             "$pairs": [
+              [
+               "mock",
+               [
+                "generating",
+                null,
+                null
+               ]
+              ]
+             ]
+            },
+            {
+             "$pairs": [
+              [
+               "verticalStacking",
+               true
+              ]
+             ]
+            }
+           ]
+          ]
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src",
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1",
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          [
+           true,
+           true
+          ]
+         ],
+         [
+          "now",
+          [
+           true,
+           true
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "source_not_found_raises",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "source_node_id": "ghost",
+    "cells": [
+     {
+      "prompt": "p",
+      "model": "m"
+     }
+    ],
+    "ids": [
+     "ph-wont-be-used"
+    ],
+    "nows": [
+     "2026-01-01T00:00:04.000Z"
+    ],
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "raises",
+       "PlaceholderSourceNotFoundError"
+      ],
+      [
+       "code",
+       "PLACEHOLDER_SOURCE_NOT_FOUND"
+      ],
+      [
+       "message",
+       "画布上找不到源节点"
+      ],
+      [
+       "source_node_id",
+       "ghost"
+      ],
+      [
+       "str",
+       "画布上找不到源节点"
+      ],
+      [
+       "body",
+       {
+        "$pairs": [
+         [
+          "code",
+          "PLACEHOLDER_SOURCE_NOT_FOUND"
+         ],
+         [
+          "message",
+          "画布上找不到源节点"
+         ],
+         [
+          "sourceNodeId",
+          "ghost"
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "empty_source_id_skips_guard",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "source_node_id": "",
+    "cells": [
+     {
+      "prompt": "p",
+      "model": "m"
+     }
+    ],
+    "ids": [
+     "ph-e"
+    ],
+    "nows": [
+     "2026-01-01T00:00:05.000Z"
+    ],
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-e"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    "workflow",
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       10.0
+                      ],
+                      [
+                       "y",
+                       0.0
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "prompt",
+                    "p"
+                   ],
+                   [
+                    "model",
+                    "m"
+                   ],
+                   [
+                    "status",
+                    "generating"
+                   ],
+                   [
+                    "createdAt",
+                    "2026-01-01T00:00:05.000Z"
+                   ],
+                   [
+                    "generationStartedAt",
+                    "2026-01-01T00:00:05.000Z"
+                   ],
+                   [
+                    "params",
+                    {
+                     "$pairs": [
+                      [
+                       "order",
+                       "0"
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     "generating",
+                     null,
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-e:0"
+                ],
+                [
+                 "source",
+                 ""
+                ],
+                [
+                 "target",
+                 "ph-e"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:05.000Z"
+                   ],
+                   [
+                    "prompt",
+                    "p"
+                   ],
+                   [
+                    "model",
+                    "m"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "placeholderIds",
+          [
+           "ph-e"
+          ]
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-e"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 "workflow",
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    10.0
+                   ],
+                   [
+                    "y",
+                    0.0
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "prompt",
+                 "p"
+                ],
+                [
+                 "model",
+                 "m"
+                ],
+                [
+                 "status",
+                 "generating"
+                ],
+                [
+                 "createdAt",
+                 "2026-01-01T00:00:05.000Z"
+                ],
+                [
+                 "generationStartedAt",
+                 "2026-01-01T00:00:05.000Z"
+                ],
+                [
+                 "params",
+                 {
+                  "$pairs": [
+                   [
+                    "order",
+                    "0"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  "generating",
+                  null,
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-e:0"
+             ],
+             [
+              "source",
+              ""
+             ],
+             [
+              "target",
+              "ph-e"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:05.000Z"
+                ],
+                [
+                 "prompt",
+                 "p"
+                ],
+                [
+                 "model",
+                 "m"
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            "generating",
+            null,
+            null
+           ],
+           [
+            "generating",
+            null,
+            null
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           [
+            ""
+           ]
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-e",
+            [
+             ""
+            ],
+            "2026-01-01T00:00:05.000Z"
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          [
+           [
+            1,
+            "",
+            "workflow",
+            {
+             "$pairs": [
+              [
+               "mock",
+               [
+                "generating",
+                null,
+                null
+               ]
+              ]
+             ]
+            },
+            {
+             "$pairs": [
+              [
+               "verticalStacking",
+               true
+              ]
+             ]
+            }
+           ]
+          ]
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          [
+           true
+          ]
+         ],
+         [
+          "now",
+          [
+           true
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "aspect_from_asset_dims_with_rounding",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "source_node_id": "src",
+    "cells": [
+     {
+      "prompt": "p",
+      "model": "m"
+     }
+    ],
+    "ids": [
+     "ph-f"
+    ],
+    "nows": [
+     "2026-01-01T00:00:06.000Z"
+    ],
+    "dims": {
+     "asset-1": [
+      10.5,
+      7.5
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-f"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    "workflow",
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       10.0
+                      ],
+                      [
+                       "y",
+                       0.0
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "prompt",
+                    "p"
+                   ],
+                   [
+                    "model",
+                    "m"
+                   ],
+                   [
+                    "status",
+                    "generating"
+                   ],
+                   [
+                    "createdAt",
+                    "2026-01-01T00:00:06.000Z"
+                   ],
+                   [
+                    "generationStartedAt",
+                    "2026-01-01T00:00:06.000Z"
+                   ],
+                   [
+                    "aspectRatio",
+                    "11:8"
+                   ],
+                   [
+                    "params",
+                    {
+                     "$pairs": [
+                      [
+                       "order",
+                       "0"
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     "generating",
+                     "11:8",
+                     null
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-f:0"
+                ],
+                [
+                 "source",
+                 "src"
+                ],
+                [
+                 "target",
+                 "ph-f"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:06.000Z"
+                   ],
+                   [
+                    "prompt",
+                    "p"
+                   ],
+                   [
+                    "model",
+                    "m"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "placeholderIds",
+          [
+           "ph-f"
+          ]
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-f"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 "workflow",
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    10.0
+                   ],
+                   [
+                    "y",
+                    0.0
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "prompt",
+                 "p"
+                ],
+                [
+                 "model",
+                 "m"
+                ],
+                [
+                 "status",
+                 "generating"
+                ],
+                [
+                 "createdAt",
+                 "2026-01-01T00:00:06.000Z"
+                ],
+                [
+                 "generationStartedAt",
+                 "2026-01-01T00:00:06.000Z"
+                ],
+                [
+                 "aspectRatio",
+                 "11:8"
+                ],
+                [
+                 "params",
+                 {
+                  "$pairs": [
+                   [
+                    "order",
+                    "0"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  "generating",
+                  "11:8",
+                  null
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-f:0"
+             ],
+             [
+              "source",
+              "src"
+             ],
+             [
+              "target",
+              "ph-f"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:06.000Z"
+                ],
+                [
+                 "prompt",
+                 "p"
+                ],
+                [
+                 "model",
+                 "m"
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            "generating",
+            "11:8",
+            null
+           ],
+           [
+            "generating",
+            "11:8",
+            null
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           [
+            "src"
+           ]
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-f",
+            [
+             "src"
+            ],
+            "2026-01-01T00:00:06.000Z"
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          [
+           [
+            1,
+            "src",
+            "workflow",
+            {
+             "$pairs": [
+              [
+               "mock",
+               [
+                "generating",
+                "11:8",
+                null
+               ]
+              ]
+             ]
+            },
+            {
+             "$pairs": [
+              [
+               "verticalStacking",
+               true
+              ]
+             ]
+            }
+           ]
+          ]
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          [
+           10.5,
+           7.5
+          ]
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          [
+           true
+          ]
+         ],
+         [
+          "now",
+          [
+           true
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "zero_dims_fall_back_to_no_ratio",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "source_node_id": "src",
+    "cells": [
+     {
+      "prompt": "p",
+      "model": "m",
+      "mediaType": "video"
+     }
+    ],
+    "ids": [
+     "ph-g"
+    ],
+    "nows": [
+     "2026-01-01T00:00:07.000Z"
+    ],
+    "dims": {
+     "asset-1": [
+      0,
+      1080
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              },
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "ph-g"
+                ],
+                [
+                 "type",
+                 "placeholder"
+                ],
+                [
+                 "positions",
+                 {
+                  "$pairs": [
+                   [
+                    "workflow",
+                    {
+                     "$pairs": [
+                      [
+                       "x",
+                       10.0
+                      ],
+                      [
+                       "y",
+                       0.0
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "prompt",
+                    "p"
+                   ],
+                   [
+                    "model",
+                    "m"
+                   ],
+                   [
+                    "status",
+                    "generating"
+                   ],
+                   [
+                    "createdAt",
+                    "2026-01-01T00:00:07.000Z"
+                   ],
+                   [
+                    "generationStartedAt",
+                    "2026-01-01T00:00:07.000Z"
+                   ],
+                   [
+                    "mediaType",
+                    "video"
+                   ],
+                   [
+                    "params",
+                    {
+                     "$pairs": [
+                      [
+                       "order",
+                       "0"
+                      ]
+                     ]
+                    }
+                   ]
+                  ]
+                 }
+                ],
+                [
+                 "size",
+                 {
+                  "$pairs": [
+                   [
+                    "mock",
+                    [
+                     "generating",
+                     null,
+                     "video"
+                    ]
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "edge:ph-g:0"
+                ],
+                [
+                 "source",
+                 "src"
+                ],
+                [
+                 "target",
+                 "ph-g"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "time",
+                    "2026-01-01T00:00:07.000Z"
+                   ],
+                   [
+                    "prompt",
+                    "p"
+                   ],
+                   [
+                    "model",
+                    "m"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           ]
+          }
+         ],
+         [
+          "placeholderIds",
+          [
+           "ph-g"
+          ]
+         ],
+         [
+          "addedNodes",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "ph-g"
+             ],
+             [
+              "type",
+              "placeholder"
+             ],
+             [
+              "positions",
+              {
+               "$pairs": [
+                [
+                 "workflow",
+                 {
+                  "$pairs": [
+                   [
+                    "x",
+                    10.0
+                   ],
+                   [
+                    "y",
+                    0.0
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "prompt",
+                 "p"
+                ],
+                [
+                 "model",
+                 "m"
+                ],
+                [
+                 "status",
+                 "generating"
+                ],
+                [
+                 "createdAt",
+                 "2026-01-01T00:00:07.000Z"
+                ],
+                [
+                 "generationStartedAt",
+                 "2026-01-01T00:00:07.000Z"
+                ],
+                [
+                 "mediaType",
+                 "video"
+                ],
+                [
+                 "params",
+                 {
+                  "$pairs": [
+                   [
+                    "order",
+                    "0"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              "size",
+              {
+               "$pairs": [
+                [
+                 "mock",
+                 [
+                  "generating",
+                  null,
+                  "video"
+                 ]
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ],
+         [
+          "addedEdges",
+          [
+           {
+            "$pairs": [
+             [
+              "id",
+              "edge:ph-g:0"
+             ],
+             [
+              "source",
+              "src"
+             ],
+             [
+              "target",
+              "ph-g"
+             ],
+             [
+              "data",
+              {
+               "$pairs": [
+                [
+                 "time",
+                 "2026-01-01T00:00:07.000Z"
+                ],
+                [
+                 "prompt",
+                 "p"
+                ],
+                [
+                 "model",
+                 "m"
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          [
+           [
+            "generating",
+            null,
+            "video"
+           ],
+           [
+            "generating",
+            null,
+            "video"
+           ]
+          ]
+         ],
+         [
+          "normalize_source_node_ids",
+          [
+           [
+            "src"
+           ]
+          ]
+         ],
+         [
+          "add_derivation_edges",
+          [
+           [
+            "ph-g",
+            [
+             "src"
+            ],
+            "2026-01-01T00:00:07.000Z"
+           ]
+          ]
+         ],
+         [
+          "resolve_derived_or_free_position",
+          [
+           [
+            1,
+            "src",
+            "workflow",
+            {
+             "$pairs": [
+              [
+               "mock",
+               [
+                "generating",
+                null,
+                "video"
+               ]
+              ]
+             ]
+            },
+            {
+             "$pairs": [
+              [
+               "verticalStacking",
+               true
+              ]
+             ]
+            }
+           ]
+          ]
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          [
+           true
+          ]
+         ],
+         [
+          "now",
+          [
+           true
+          ]
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "empty_cells_returns_input_canvas",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "source_node_id": "src",
+    "cells": [],
+    "ids": [],
+    "nows": [],
+    "dims": {},
+    "same_object": true,
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "canvas",
+          {
+           "$pairs": [
+            [
+             "version",
+             7
+            ],
+            [
+             "mode",
+             "workflow"
+            ],
+            [
+             "nodes",
+             [
+              {
+               "$pairs": [
+                [
+                 "id",
+                 "src"
+                ],
+                [
+                 "type",
+                 "image"
+                ],
+                [
+                 "assetId",
+                 "asset-1"
+                ],
+                [
+                 "data",
+                 {
+                  "$pairs": [
+                   [
+                    "assetId",
+                    "asset-1"
+                   ]
+                  ]
+                 }
+                ]
+               ]
+              }
+             ]
+            ],
+            [
+             "edges",
+             []
+            ]
+           ]
+          }
+         ],
+         [
+          "placeholderIds",
+          []
+         ],
+         [
+          "addedNodes",
+          []
+         ],
+         [
+          "addedEdges",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ],
+      [
+       "same_object",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "bad_nodes_table_raises_before_loop",
+    "canvas": {
+     "mode": "workflow",
+     "nodes": [
+      "junk"
+     ],
+     "edges": []
+    },
+    "source_node_id": "src",
+    "cells": [
+     {
+      "prompt": "p",
+      "model": "m"
+     }
+    ],
+    "ids": [
+     "ph-h"
+    ],
+    "nows": [
+     "2026-01-01T00:00:08.000Z"
+    ],
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "raises",
+       "AttributeError"
+      ],
+      [
+       "message",
+       "'str' object has no attribute 'get'"
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ],
+      [
+       "input_unchanged",
+       true
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "resolve_placeholder_aspect_ratio": {
+  "cases": [
+   {
+    "case": "requested_valid_string_wins",
+    "requested_ratio": "16:9",
+    "source_node_id": null,
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       "16:9"
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          [
+           "16:9"
+          ]
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "requested_auto_falls_back_no_source",
+    "requested_ratio": "auto",
+    "source_node_id": null,
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          [
+           "auto"
+          ]
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "requested_number_is_not_a_ratio",
+    "requested_ratio": 1.5,
+    "source_node_id": null,
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          [
+           1.5
+          ]
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "requested_zero_ratio_falls_back_to_dims",
+    "requested_ratio": "0:9",
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {
+     "asset-1": [
+      640,
+      480
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       "640:480"
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          [
+           "0:9"
+          ]
+         ],
+         [
+          "js_round",
+          [
+           640,
+           480
+          ]
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "no_source_id",
+    "requested_ratio": null,
+    "source_node_id": null,
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "source_missing_from_canvas",
+    "requested_ratio": null,
+    "source_node_id": "ghost",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          []
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "source_node_without_asset_id",
+    "requested_ratio": null,
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "data": {}
+      }
+     ],
+     "edges": []
+    },
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "valid_dims_plain",
+    "requested_ratio": null,
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {
+     "asset-1": [
+      1920,
+      1080
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       "1920:1080"
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          [
+           1920,
+           1080
+          ]
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "valid_dims_half_rounding",
+    "requested_ratio": null,
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {
+     "asset-1": [
+      10.5,
+      7.5
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       "11:8"
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          [
+           10.5,
+           7.5
+          ]
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "zero_width_has_no_ratio",
+    "requested_ratio": null,
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {
+     "asset-1": [
+      0,
+      100
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "negative_height_has_no_ratio",
+    "requested_ratio": null,
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {
+     "asset-1": [
+      100,
+      -1
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "none_dims_have_no_ratio",
+    "requested_ratio": null,
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {
+     "asset-1": [
+      null,
+      100
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "empty_string_dims_have_no_ratio",
+    "requested_ratio": null,
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {
+     "asset-1": [
+      "",
+      100
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "empty_asset_id_has_no_ratio",
+    "requested_ratio": null,
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "assetId": ""
+      }
+     ],
+     "edges": []
+    },
+    "dims": {},
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       null
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          []
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "string_dims_hit_python_compare_guard",
+    "requested_ratio": null,
+    "source_node_id": "src",
+    "canvas": {
+     "version": 7,
+     "mode": "workflow",
+     "nodes": [
+      {
+       "id": "src",
+       "type": "image",
+       "assetId": "asset-1",
+       "data": {
+        "assetId": "asset-1"
+       }
+      }
+     ],
+     "edges": []
+    },
+    "dims": {
+     "asset-1": [
+      "100",
+      50
+     ]
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "raises",
+       "TypeError"
+      ],
+      [
+       "message",
+       "'<=' not supported between instances of 'str' and 'int'"
+      ],
+      [
+       "calls",
+       {
+        "$pairs": [
+         [
+          "placeholder_node_size",
+          []
+         ],
+         [
+          "normalize_source_node_ids",
+          []
+         ],
+         [
+          "add_derivation_edges",
+          []
+         ],
+         [
+          "resolve_derived_or_free_position",
+          []
+         ],
+         [
+          "resolve_asset_id_from_node",
+          [
+           "src"
+          ]
+         ],
+         [
+          "parse_aspect_ratio",
+          []
+         ],
+         [
+          "js_round",
+          []
+         ],
+         [
+          "asset_dimensions",
+          [
+           "asset-1"
+          ]
+         ],
+         [
+          "new_placeholder_id",
+          []
+         ],
+         [
+          "now",
+          []
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Playwright 哨兵输出（刀0 基建 2026-10-16）：trace／截图／报告，不进库——
+# 跑完不脏树，守「跑前查树」纪律（#12④）。
+test-results/
+playwright-report/
+blob-report/

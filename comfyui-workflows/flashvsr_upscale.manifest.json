@@ -1,0 +1,62 @@
+{
+  "title": "超分（FlashVSR v1.1 本地轨）",
+  "media_type": "video",
+  "params": {
+    "source": {
+      "node": "load_video",
+      "input": "file"
+    },
+    "width": {
+      "node": "flashvsr_ksampler",
+      "input": "width"
+    },
+    "height": {
+      "node": "flashvsr_ksampler",
+      "input": "height"
+    },
+    "seed": {
+      "node": "flashvsr_ksampler",
+      "input": "seed"
+    },
+    "scale": {
+      "node": "flashvsr_ksampler",
+      "input": "scale"
+    },
+    "kv_ratio": {
+      "node": "flashvsr_ksampler",
+      "input": "kv_ratio"
+    },
+    "local_range": {
+      "node": "flashvsr_ksampler",
+      "input": "local_range"
+    },
+    "steps": {
+      "node": "flashvsr_ksampler",
+      "input": "steps"
+    },
+    "cfg": {
+      "node": "flashvsr_ksampler",
+      "input": "cfg"
+    },
+    "sparse_ratio": {
+      "node": "flashvsr_ksampler",
+      "input": "sparse_ratio"
+    },
+    "offload": {
+      "node": "flashvsr_model",
+      "input": "offload"
+    },
+    "tiny_long": {
+      "node": "flashvsr_model",
+      "input": "tiny_long"
+    },
+    "output_prefix": {
+      "node": "save_video",
+      "input": "filename_prefix"
+    },
+    "video_paths": {
+      "node": "load_video",
+      "input": "file"
+    }
+  }
+}

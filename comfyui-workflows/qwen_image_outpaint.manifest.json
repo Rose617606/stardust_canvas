@@ -1,0 +1,18 @@
+{
+  "title": "扩图（Qwen-Image-Edit-2511 本地轨——固定 outpaint 提示词）",
+  "media_type": "image",
+  "params": {
+    "source": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "image_paths": {
+      "node": "load_source",
+      "input": "image"
+    }
+  },
+  "ignored_params": {
+    "resolution": "本地轨出图尺寸由交上来的合成图决定，分辨率设置暂不生效",
+    "aspect_ratio": "本地轨输出比例由客户端合成的整图决定，比例设置暂不生效"
+  }
+}

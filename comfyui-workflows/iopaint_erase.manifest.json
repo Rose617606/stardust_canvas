@@ -1,0 +1,39 @@
+{
+  "title": "擦除（IOPaint big-lama 本地轨）",
+  "media_type": "image",
+  "params": {
+    "source": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "bbox": {
+      "spots": [
+        {
+          "node": "bbox_x1",
+          "input": "values.a"
+        },
+        {
+          "node": "bbox_y1",
+          "input": "values.a"
+        },
+        {
+          "node": "bbox_x2",
+          "input": "values.a"
+        },
+        {
+          "node": "bbox_y2",
+          "input": "values.a"
+        }
+      ]
+    },
+    "image_paths": {
+      "node": "load_source",
+      "input": "image"
+    }
+  },
+  "ignored_params": {
+    "resolution": "本地轨按源图尺寸擦除，分辨率设置暂不生效",
+    "aspect_ratio": "本地轨输出比例跟随源图，比例设置暂不生效",
+    "prompt": "IOPaint 按框/蒙版修补，不读提示词；提示词只在 FLUX3 无框擦除工作流生效"
+  }
+}

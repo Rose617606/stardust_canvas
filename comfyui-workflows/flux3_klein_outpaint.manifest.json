@@ -1,0 +1,32 @@
+{
+  "title": "扩图（FLUX3 Klein 本地轨——无框扩边，待产品拍板）",
+  "media_type": "image",
+  "params": {
+    "source": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "image_paths": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "prompt": {
+      "node": "raw",
+      "input": "value"
+    },
+    "seed": {
+      "node": "sampler",
+      "input": "seed"
+    }
+  },
+  "legacy_params": {
+    "prompt": {
+      "node": "pos",
+      "input": "text"
+    }
+  },
+  "ignored_params": {
+    "resolution": "FLUX3 本地轨输出尺寸由工作流模板固定（768×512），分辨率设置暂不生效",
+    "aspect_ratio": "FLUX3 本地轨输出宽高比由工作流模板固定，比例设置暂不生效"
+  }
+}

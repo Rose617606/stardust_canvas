@@ -1,0 +1,1496 @@
+{
+  "generated_with": "数值语义五函数 parse_number / trim_number_text / number_from_int / number_from_string / non_decimal_literal_value（由一次性生成器产出，生成器已在交付前删除）",
+  "cases": [
+    {
+      "id": "parse_number-000",
+      "func": "parse_number",
+      "input": 0,
+      "expected": 0.0,
+      "expected_text": "0.0"
+    },
+    {
+      "id": "parse_number-001",
+      "func": "parse_number",
+      "input": 1,
+      "expected": 1.0,
+      "expected_text": "1.0"
+    },
+    {
+      "id": "parse_number-002",
+      "func": "parse_number",
+      "input": -1,
+      "expected": -1.0,
+      "expected_text": "-1.0"
+    },
+    {
+      "id": "parse_number-003",
+      "func": "parse_number",
+      "input": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "expected": {
+        "$raise": "OverflowError"
+      },
+      "expected_text": "{\"$raise\":\"OverflowError\"}"
+    },
+    {
+      "id": "parse_number-004",
+      "func": "parse_number",
+      "input": 0.0,
+      "expected": 0.0,
+      "expected_text": "0.0"
+    },
+    {
+      "id": "parse_number-005",
+      "func": "parse_number",
+      "input": 1.5,
+      "expected": 1.5,
+      "expected_text": "1.5"
+    },
+    {
+      "id": "parse_number-006",
+      "func": "parse_number",
+      "input": -2.5,
+      "expected": -2.5,
+      "expected_text": "-2.5"
+    },
+    {
+      "id": "parse_number-007",
+      "func": "parse_number",
+      "input": {
+        "$float": "+Inf"
+      },
+      "expected": {
+        "$float": "+Inf"
+      },
+      "expected_text": "{\"$float\":\"+Inf\"}"
+    },
+    {
+      "id": "parse_number-008",
+      "func": "parse_number",
+      "input": {
+        "$float": "-Inf"
+      },
+      "expected": {
+        "$float": "-Inf"
+      },
+      "expected_text": "{\"$float\":\"-Inf\"}"
+    },
+    {
+      "id": "parse_number-009",
+      "func": "parse_number",
+      "input": {
+        "$float": "NaN"
+      },
+      "expected": {
+        "$float": "NaN"
+      },
+      "expected_text": "{\"$float\":\"NaN\"}"
+    },
+    {
+      "id": "parse_number-010",
+      "func": "parse_number",
+      "input": true,
+      "expected": 1.0,
+      "expected_text": "1.0"
+    },
+    {
+      "id": "parse_number-011",
+      "func": "parse_number",
+      "input": false,
+      "expected": 0.0,
+      "expected_text": "0.0"
+    },
+    {
+      "id": "parse_number-012",
+      "func": "parse_number",
+      "input": null,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-013",
+      "func": "parse_number",
+      "input": "",
+      "expected": 0.0,
+      "expected_text": "0.0"
+    },
+    {
+      "id": "parse_number-014",
+      "func": "parse_number",
+      "input": [],
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-015",
+      "func": "parse_number",
+      "input": [
+        5
+      ],
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-016",
+      "func": "parse_number",
+      "input": [
+        1,
+        2
+      ],
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-017",
+      "func": "parse_number",
+      "input": {},
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-018",
+      "func": "parse_number",
+      "input": {
+        "a": 1
+      },
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-019",
+      "func": "parse_number",
+      "input": [
+        {
+          "x": "12"
+        }
+      ],
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-020",
+      "func": "parse_number",
+      "input": "",
+      "expected": 0.0,
+      "expected_text": "0.0"
+    },
+    {
+      "id": "parse_number-021",
+      "func": "parse_number",
+      "input": " ",
+      "expected": 0.0,
+      "expected_text": "0.0"
+    },
+    {
+      "id": "parse_number-022",
+      "func": "parse_number",
+      "input": "  12  ",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "parse_number-023",
+      "func": "parse_number",
+      "input": " 12",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "parse_number-024",
+      "func": "parse_number",
+      "input": "12 ",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "parse_number-025",
+      "func": "parse_number",
+      "input": "12abc",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-026",
+      "func": "parse_number",
+      "input": "5 ",
+      "expected": 5.0,
+      "expected_text": "5.0"
+    },
+    {
+      "id": "parse_number-027",
+      "func": "parse_number",
+      "input": ".5",
+      "expected": 0.5,
+      "expected_text": "0.5"
+    },
+    {
+      "id": "parse_number-028",
+      "func": "parse_number",
+      "input": "5.",
+      "expected": 5.0,
+      "expected_text": "5.0"
+    },
+    {
+      "id": "parse_number-029",
+      "func": "parse_number",
+      "input": "1e3",
+      "expected": 1000.0,
+      "expected_text": "1000.0"
+    },
+    {
+      "id": "parse_number-030",
+      "func": "parse_number",
+      "input": "1E-3",
+      "expected": 0.001,
+      "expected_text": "0.001"
+    },
+    {
+      "id": "parse_number-031",
+      "func": "parse_number",
+      "input": "+12",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "parse_number-032",
+      "func": "parse_number",
+      "input": "-0",
+      "expected": -0.0,
+      "expected_text": "-0.0"
+    },
+    {
+      "id": "parse_number-033",
+      "func": "parse_number",
+      "input": "01",
+      "expected": 1.0,
+      "expected_text": "1.0"
+    },
+    {
+      "id": "parse_number-034",
+      "func": "parse_number",
+      "input": "01234567",
+      "expected": 1234567.0,
+      "expected_text": "1234567.0"
+    },
+    {
+      "id": "parse_number-035",
+      "func": "parse_number",
+      "input": "0b10",
+      "expected": 2.0,
+      "expected_text": "2.0"
+    },
+    {
+      "id": "parse_number-036",
+      "func": "parse_number",
+      "input": "0B10",
+      "expected": 2.0,
+      "expected_text": "2.0"
+    },
+    {
+      "id": "parse_number-037",
+      "func": "parse_number",
+      "input": "0o17",
+      "expected": 15.0,
+      "expected_text": "15.0"
+    },
+    {
+      "id": "parse_number-038",
+      "func": "parse_number",
+      "input": "0O17",
+      "expected": 15.0,
+      "expected_text": "15.0"
+    },
+    {
+      "id": "parse_number-039",
+      "func": "parse_number",
+      "input": "0x10",
+      "expected": 16.0,
+      "expected_text": "16.0"
+    },
+    {
+      "id": "parse_number-040",
+      "func": "parse_number",
+      "input": "0X1F",
+      "expected": 31.0,
+      "expected_text": "31.0"
+    },
+    {
+      "id": "parse_number-041",
+      "func": "parse_number",
+      "input": "-0x1f",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-042",
+      "func": "parse_number",
+      "input": "1_000",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-043",
+      "func": "parse_number",
+      "input": "inf",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-044",
+      "func": "parse_number",
+      "input": "Infinity",
+      "expected": {
+        "$float": "+Inf"
+      },
+      "expected_text": "{\"$float\":\"+Inf\"}"
+    },
+    {
+      "id": "parse_number-045",
+      "func": "parse_number",
+      "input": "+Infinity",
+      "expected": {
+        "$float": "+Inf"
+      },
+      "expected_text": "{\"$float\":\"+Inf\"}"
+    },
+    {
+      "id": "parse_number-046",
+      "func": "parse_number",
+      "input": "-Infinity",
+      "expected": {
+        "$float": "-Inf"
+      },
+      "expected_text": "{\"$float\":\"-Inf\"}"
+    },
+    {
+      "id": "parse_number-047",
+      "func": "parse_number",
+      "input": "NaN",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-048",
+      "func": "parse_number",
+      "input": "nan",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-049",
+      "func": "parse_number",
+      "input": "0x",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-050",
+      "func": "parse_number",
+      "input": "0b2",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-051",
+      "func": "parse_number",
+      "input": "0o8",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-052",
+      "func": "parse_number",
+      "input": "\u001c12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-053",
+      "func": "parse_number",
+      "input": "12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-054",
+      "func": "parse_number",
+      "input": "\u001f1\u001c",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-055",
+      "func": "parse_number",
+      "input": " 12 ",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "parse_number-056",
+      "func": "parse_number",
+      "input": "　12　",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "parse_number-057",
+      "func": "parse_number",
+      "input": "﻿12",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "parse_number-058",
+      "func": "parse_number",
+      "input": " +12 ",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "parse_number-059",
+      "func": "parse_number",
+      "input": " - 12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-060",
+      "func": "parse_number",
+      "input": "12. ",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "parse_number-061",
+      "func": "parse_number",
+      "input": "+5",
+      "expected": 5.0,
+      "expected_text": "5.0"
+    },
+    {
+      "id": "parse_number-062",
+      "func": "parse_number",
+      "input": "1.",
+      "expected": 1.0,
+      "expected_text": "1.0"
+    },
+    {
+      "id": "parse_number-063",
+      "func": "parse_number",
+      "input": "infinity",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-064",
+      "func": "parse_number",
+      "input": "0x1_0",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-065",
+      "func": "parse_number",
+      "input": "+0o17",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-066",
+      "func": "parse_number",
+      "input": "-0b10",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "parse_number-067",
+      "func": "parse_number",
+      "input": "﻿",
+      "expected": 0.0,
+      "expected_text": "0.0"
+    },
+    {
+      "id": "parse_number-068",
+      "func": "parse_number",
+      "input": "\u001d5",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-000",
+      "func": "trim_number_text",
+      "input": 0,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-001",
+      "func": "trim_number_text",
+      "input": 1,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-002",
+      "func": "trim_number_text",
+      "input": -1,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-003",
+      "func": "trim_number_text",
+      "input": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-004",
+      "func": "trim_number_text",
+      "input": 0.0,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-005",
+      "func": "trim_number_text",
+      "input": 1.5,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-006",
+      "func": "trim_number_text",
+      "input": -2.5,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-007",
+      "func": "trim_number_text",
+      "input": {
+        "$float": "+Inf"
+      },
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-008",
+      "func": "trim_number_text",
+      "input": {
+        "$float": "-Inf"
+      },
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-009",
+      "func": "trim_number_text",
+      "input": {
+        "$float": "NaN"
+      },
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-010",
+      "func": "trim_number_text",
+      "input": true,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-011",
+      "func": "trim_number_text",
+      "input": false,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-012",
+      "func": "trim_number_text",
+      "input": null,
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-013",
+      "func": "trim_number_text",
+      "input": "",
+      "expected": "",
+      "expected_text": "\"\""
+    },
+    {
+      "id": "trim_number_text-014",
+      "func": "trim_number_text",
+      "input": [],
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-015",
+      "func": "trim_number_text",
+      "input": [
+        5
+      ],
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-016",
+      "func": "trim_number_text",
+      "input": [
+        1,
+        2
+      ],
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-017",
+      "func": "trim_number_text",
+      "input": {},
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-018",
+      "func": "trim_number_text",
+      "input": {
+        "a": 1
+      },
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-019",
+      "func": "trim_number_text",
+      "input": [
+        {
+          "x": "12"
+        }
+      ],
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-020",
+      "func": "trim_number_text",
+      "input": "",
+      "expected": "",
+      "expected_text": "\"\""
+    },
+    {
+      "id": "trim_number_text-021",
+      "func": "trim_number_text",
+      "input": " ",
+      "expected": "",
+      "expected_text": "\"\""
+    },
+    {
+      "id": "trim_number_text-022",
+      "func": "trim_number_text",
+      "input": "  12  ",
+      "expected": "12",
+      "expected_text": "\"12\""
+    },
+    {
+      "id": "trim_number_text-023",
+      "func": "trim_number_text",
+      "input": " 12",
+      "expected": "12",
+      "expected_text": "\"12\""
+    },
+    {
+      "id": "trim_number_text-024",
+      "func": "trim_number_text",
+      "input": "12 ",
+      "expected": "12",
+      "expected_text": "\"12\""
+    },
+    {
+      "id": "trim_number_text-025",
+      "func": "trim_number_text",
+      "input": "12abc",
+      "expected": "12abc",
+      "expected_text": "\"12abc\""
+    },
+    {
+      "id": "trim_number_text-026",
+      "func": "trim_number_text",
+      "input": "5 ",
+      "expected": "5",
+      "expected_text": "\"5\""
+    },
+    {
+      "id": "trim_number_text-027",
+      "func": "trim_number_text",
+      "input": ".5",
+      "expected": ".5",
+      "expected_text": "\".5\""
+    },
+    {
+      "id": "trim_number_text-028",
+      "func": "trim_number_text",
+      "input": "5.",
+      "expected": "5.",
+      "expected_text": "\"5.\""
+    },
+    {
+      "id": "trim_number_text-029",
+      "func": "trim_number_text",
+      "input": "1e3",
+      "expected": "1e3",
+      "expected_text": "\"1e3\""
+    },
+    {
+      "id": "trim_number_text-030",
+      "func": "trim_number_text",
+      "input": "1E-3",
+      "expected": "1E-3",
+      "expected_text": "\"1E-3\""
+    },
+    {
+      "id": "trim_number_text-031",
+      "func": "trim_number_text",
+      "input": "+12",
+      "expected": "+12",
+      "expected_text": "\"+12\""
+    },
+    {
+      "id": "trim_number_text-032",
+      "func": "trim_number_text",
+      "input": "-0",
+      "expected": "-0",
+      "expected_text": "\"-0\""
+    },
+    {
+      "id": "trim_number_text-033",
+      "func": "trim_number_text",
+      "input": "01",
+      "expected": "01",
+      "expected_text": "\"01\""
+    },
+    {
+      "id": "trim_number_text-034",
+      "func": "trim_number_text",
+      "input": "01234567",
+      "expected": "01234567",
+      "expected_text": "\"01234567\""
+    },
+    {
+      "id": "trim_number_text-035",
+      "func": "trim_number_text",
+      "input": "0b10",
+      "expected": "0b10",
+      "expected_text": "\"0b10\""
+    },
+    {
+      "id": "trim_number_text-036",
+      "func": "trim_number_text",
+      "input": "0B10",
+      "expected": "0B10",
+      "expected_text": "\"0B10\""
+    },
+    {
+      "id": "trim_number_text-037",
+      "func": "trim_number_text",
+      "input": "0o17",
+      "expected": "0o17",
+      "expected_text": "\"0o17\""
+    },
+    {
+      "id": "trim_number_text-038",
+      "func": "trim_number_text",
+      "input": "0O17",
+      "expected": "0O17",
+      "expected_text": "\"0O17\""
+    },
+    {
+      "id": "trim_number_text-039",
+      "func": "trim_number_text",
+      "input": "0x10",
+      "expected": "0x10",
+      "expected_text": "\"0x10\""
+    },
+    {
+      "id": "trim_number_text-040",
+      "func": "trim_number_text",
+      "input": "0X1F",
+      "expected": "0X1F",
+      "expected_text": "\"0X1F\""
+    },
+    {
+      "id": "trim_number_text-041",
+      "func": "trim_number_text",
+      "input": "-0x1f",
+      "expected": "-0x1f",
+      "expected_text": "\"-0x1f\""
+    },
+    {
+      "id": "trim_number_text-042",
+      "func": "trim_number_text",
+      "input": "1_000",
+      "expected": "1_000",
+      "expected_text": "\"1_000\""
+    },
+    {
+      "id": "trim_number_text-043",
+      "func": "trim_number_text",
+      "input": "inf",
+      "expected": "inf",
+      "expected_text": "\"inf\""
+    },
+    {
+      "id": "trim_number_text-044",
+      "func": "trim_number_text",
+      "input": "Infinity",
+      "expected": "Infinity",
+      "expected_text": "\"Infinity\""
+    },
+    {
+      "id": "trim_number_text-045",
+      "func": "trim_number_text",
+      "input": "+Infinity",
+      "expected": "+Infinity",
+      "expected_text": "\"+Infinity\""
+    },
+    {
+      "id": "trim_number_text-046",
+      "func": "trim_number_text",
+      "input": "-Infinity",
+      "expected": "-Infinity",
+      "expected_text": "\"-Infinity\""
+    },
+    {
+      "id": "trim_number_text-047",
+      "func": "trim_number_text",
+      "input": "NaN",
+      "expected": "NaN",
+      "expected_text": "\"NaN\""
+    },
+    {
+      "id": "trim_number_text-048",
+      "func": "trim_number_text",
+      "input": "nan",
+      "expected": "nan",
+      "expected_text": "\"nan\""
+    },
+    {
+      "id": "trim_number_text-049",
+      "func": "trim_number_text",
+      "input": "0x",
+      "expected": "0x",
+      "expected_text": "\"0x\""
+    },
+    {
+      "id": "trim_number_text-050",
+      "func": "trim_number_text",
+      "input": "0b2",
+      "expected": "0b2",
+      "expected_text": "\"0b2\""
+    },
+    {
+      "id": "trim_number_text-051",
+      "func": "trim_number_text",
+      "input": "0o8",
+      "expected": "0o8",
+      "expected_text": "\"0o8\""
+    },
+    {
+      "id": "trim_number_text-052",
+      "func": "trim_number_text",
+      "input": "\u001c12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-053",
+      "func": "trim_number_text",
+      "input": "12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-054",
+      "func": "trim_number_text",
+      "input": "\u001f1\u001c",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "trim_number_text-055",
+      "func": "trim_number_text",
+      "input": " 12 ",
+      "expected": "12",
+      "expected_text": "\"12\""
+    },
+    {
+      "id": "trim_number_text-056",
+      "func": "trim_number_text",
+      "input": "　12　",
+      "expected": "12",
+      "expected_text": "\"12\""
+    },
+    {
+      "id": "trim_number_text-057",
+      "func": "trim_number_text",
+      "input": "﻿12",
+      "expected": "12",
+      "expected_text": "\"12\""
+    },
+    {
+      "id": "trim_number_text-058",
+      "func": "trim_number_text",
+      "input": " +12 ",
+      "expected": "+12",
+      "expected_text": "\"+12\""
+    },
+    {
+      "id": "trim_number_text-059",
+      "func": "trim_number_text",
+      "input": " - 12",
+      "expected": "- 12",
+      "expected_text": "\"- 12\""
+    },
+    {
+      "id": "trim_number_text-060",
+      "func": "trim_number_text",
+      "input": "12. ",
+      "expected": "12.",
+      "expected_text": "\"12.\""
+    },
+    {
+      "id": "trim_number_text-061",
+      "func": "trim_number_text",
+      "input": "+5",
+      "expected": "+5",
+      "expected_text": "\"+5\""
+    },
+    {
+      "id": "trim_number_text-062",
+      "func": "trim_number_text",
+      "input": "1.",
+      "expected": "1.",
+      "expected_text": "\"1.\""
+    },
+    {
+      "id": "trim_number_text-063",
+      "func": "trim_number_text",
+      "input": "infinity",
+      "expected": "infinity",
+      "expected_text": "\"infinity\""
+    },
+    {
+      "id": "trim_number_text-064",
+      "func": "trim_number_text",
+      "input": "0x1_0",
+      "expected": "0x1_0",
+      "expected_text": "\"0x1_0\""
+    },
+    {
+      "id": "trim_number_text-065",
+      "func": "trim_number_text",
+      "input": "+0o17",
+      "expected": "+0o17",
+      "expected_text": "\"+0o17\""
+    },
+    {
+      "id": "trim_number_text-066",
+      "func": "trim_number_text",
+      "input": "-0b10",
+      "expected": "-0b10",
+      "expected_text": "\"-0b10\""
+    },
+    {
+      "id": "trim_number_text-067",
+      "func": "trim_number_text",
+      "input": "﻿",
+      "expected": "",
+      "expected_text": "\"\""
+    },
+    {
+      "id": "trim_number_text-068",
+      "func": "trim_number_text",
+      "input": "\u001d5",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-000",
+      "func": "number_from_string",
+      "input": "",
+      "expected": 0.0,
+      "expected_text": "0.0"
+    },
+    {
+      "id": "number_from_string-001",
+      "func": "number_from_string",
+      "input": " ",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-002",
+      "func": "number_from_string",
+      "input": "  12  ",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-003",
+      "func": "number_from_string",
+      "input": " 12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-004",
+      "func": "number_from_string",
+      "input": "12 ",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-005",
+      "func": "number_from_string",
+      "input": "12abc",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-006",
+      "func": "number_from_string",
+      "input": "5 ",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-007",
+      "func": "number_from_string",
+      "input": ".5",
+      "expected": 0.5,
+      "expected_text": "0.5"
+    },
+    {
+      "id": "number_from_string-008",
+      "func": "number_from_string",
+      "input": "5.",
+      "expected": 5.0,
+      "expected_text": "5.0"
+    },
+    {
+      "id": "number_from_string-009",
+      "func": "number_from_string",
+      "input": "1e3",
+      "expected": 1000.0,
+      "expected_text": "1000.0"
+    },
+    {
+      "id": "number_from_string-010",
+      "func": "number_from_string",
+      "input": "1E-3",
+      "expected": 0.001,
+      "expected_text": "0.001"
+    },
+    {
+      "id": "number_from_string-011",
+      "func": "number_from_string",
+      "input": "+12",
+      "expected": 12.0,
+      "expected_text": "12.0"
+    },
+    {
+      "id": "number_from_string-012",
+      "func": "number_from_string",
+      "input": "-0",
+      "expected": -0.0,
+      "expected_text": "-0.0"
+    },
+    {
+      "id": "number_from_string-013",
+      "func": "number_from_string",
+      "input": "01",
+      "expected": 1.0,
+      "expected_text": "1.0"
+    },
+    {
+      "id": "number_from_string-014",
+      "func": "number_from_string",
+      "input": "01234567",
+      "expected": 1234567.0,
+      "expected_text": "1234567.0"
+    },
+    {
+      "id": "number_from_string-015",
+      "func": "number_from_string",
+      "input": "0b10",
+      "expected": 2.0,
+      "expected_text": "2.0"
+    },
+    {
+      "id": "number_from_string-016",
+      "func": "number_from_string",
+      "input": "0B10",
+      "expected": 2.0,
+      "expected_text": "2.0"
+    },
+    {
+      "id": "number_from_string-017",
+      "func": "number_from_string",
+      "input": "0o17",
+      "expected": 15.0,
+      "expected_text": "15.0"
+    },
+    {
+      "id": "number_from_string-018",
+      "func": "number_from_string",
+      "input": "0O17",
+      "expected": 15.0,
+      "expected_text": "15.0"
+    },
+    {
+      "id": "number_from_string-019",
+      "func": "number_from_string",
+      "input": "0x10",
+      "expected": 16.0,
+      "expected_text": "16.0"
+    },
+    {
+      "id": "number_from_string-020",
+      "func": "number_from_string",
+      "input": "0X1F",
+      "expected": 31.0,
+      "expected_text": "31.0"
+    },
+    {
+      "id": "number_from_string-021",
+      "func": "number_from_string",
+      "input": "-0x1f",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-022",
+      "func": "number_from_string",
+      "input": "1_000",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-023",
+      "func": "number_from_string",
+      "input": "inf",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-024",
+      "func": "number_from_string",
+      "input": "Infinity",
+      "expected": {
+        "$float": "+Inf"
+      },
+      "expected_text": "{\"$float\":\"+Inf\"}"
+    },
+    {
+      "id": "number_from_string-025",
+      "func": "number_from_string",
+      "input": "+Infinity",
+      "expected": {
+        "$float": "+Inf"
+      },
+      "expected_text": "{\"$float\":\"+Inf\"}"
+    },
+    {
+      "id": "number_from_string-026",
+      "func": "number_from_string",
+      "input": "-Infinity",
+      "expected": {
+        "$float": "-Inf"
+      },
+      "expected_text": "{\"$float\":\"-Inf\"}"
+    },
+    {
+      "id": "number_from_string-027",
+      "func": "number_from_string",
+      "input": "NaN",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-028",
+      "func": "number_from_string",
+      "input": "nan",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-029",
+      "func": "number_from_string",
+      "input": "0x",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-030",
+      "func": "number_from_string",
+      "input": "0b2",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-031",
+      "func": "number_from_string",
+      "input": "0o8",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-032",
+      "func": "number_from_string",
+      "input": "\u001c12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-033",
+      "func": "number_from_string",
+      "input": "12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-034",
+      "func": "number_from_string",
+      "input": "\u001f1\u001c",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-035",
+      "func": "number_from_string",
+      "input": " 12 ",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-036",
+      "func": "number_from_string",
+      "input": "　12　",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-037",
+      "func": "number_from_string",
+      "input": "﻿12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-038",
+      "func": "number_from_string",
+      "input": " +12 ",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-039",
+      "func": "number_from_string",
+      "input": " - 12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-040",
+      "func": "number_from_string",
+      "input": "12. ",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-041",
+      "func": "number_from_string",
+      "input": "+5",
+      "expected": 5.0,
+      "expected_text": "5.0"
+    },
+    {
+      "id": "number_from_string-042",
+      "func": "number_from_string",
+      "input": "1.",
+      "expected": 1.0,
+      "expected_text": "1.0"
+    },
+    {
+      "id": "number_from_string-043",
+      "func": "number_from_string",
+      "input": "infinity",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-044",
+      "func": "number_from_string",
+      "input": "0x1_0",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-045",
+      "func": "number_from_string",
+      "input": "+0o17",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-046",
+      "func": "number_from_string",
+      "input": "-0b10",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-047",
+      "func": "number_from_string",
+      "input": "﻿",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_string-048",
+      "func": "number_from_string",
+      "input": "\u001d5",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "number_from_int-000",
+      "func": "number_from_int",
+      "input": 0,
+      "expected": 0.0,
+      "expected_text": "0.0"
+    },
+    {
+      "id": "number_from_int-001",
+      "func": "number_from_int",
+      "input": 1,
+      "expected": 1.0,
+      "expected_text": "1.0"
+    },
+    {
+      "id": "number_from_int-002",
+      "func": "number_from_int",
+      "input": -1,
+      "expected": -1.0,
+      "expected_text": "-1.0"
+    },
+    {
+      "id": "number_from_int-003",
+      "func": "number_from_int",
+      "input": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "expected": {
+        "$float": "+Inf"
+      },
+      "expected_text": "{\"$float\":\"+Inf\"}"
+    },
+    {
+      "id": "number_from_int-004",
+      "func": "number_from_int",
+      "input": 89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608,
+      "expected": 8.98846567431158e+307,
+      "expected_text": "8.98846567431158e+307"
+    },
+    {
+      "id": "non_decimal_literal_value-000",
+      "func": "non_decimal_literal_value",
+      "input": "0x10",
+      "expected": 16.0,
+      "expected_text": "16.0"
+    },
+    {
+      "id": "non_decimal_literal_value-001",
+      "func": "non_decimal_literal_value",
+      "input": "0b10",
+      "expected": 2.0,
+      "expected_text": "2.0"
+    },
+    {
+      "id": "non_decimal_literal_value-002",
+      "func": "non_decimal_literal_value",
+      "input": "0o17",
+      "expected": 15.0,
+      "expected_text": "15.0"
+    },
+    {
+      "id": "non_decimal_literal_value-003",
+      "func": "non_decimal_literal_value",
+      "input": "-0x1f",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "non_decimal_literal_value-004",
+      "func": "non_decimal_literal_value",
+      "input": "12",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "non_decimal_literal_value-005",
+      "func": "non_decimal_literal_value",
+      "input": "0x",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "non_decimal_literal_value-006",
+      "func": "non_decimal_literal_value",
+      "input": "0b2",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "non_decimal_literal_value-007",
+      "func": "non_decimal_literal_value",
+      "input": "Infinity",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "non_decimal_literal_value-008",
+      "func": "non_decimal_literal_value",
+      "input": "0B10",
+      "expected": 2.0,
+      "expected_text": "2.0"
+    },
+    {
+      "id": "non_decimal_literal_value-009",
+      "func": "non_decimal_literal_value",
+      "input": "0O17",
+      "expected": 15.0,
+      "expected_text": "15.0"
+    },
+    {
+      "id": "non_decimal_literal_value-010",
+      "func": "non_decimal_literal_value",
+      "input": "+0o17",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "non_decimal_literal_value-011",
+      "func": "non_decimal_literal_value",
+      "input": "-0b10",
+      "expected": null,
+      "expected_text": "null"
+    },
+    {
+      "id": "non_decimal_literal_value-012",
+      "func": "non_decimal_literal_value",
+      "input": "0x1_0",
+      "expected": null,
+      "expected_text": "null"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "fetched_at": "2026-10-15T00:00:00+00:00",
+  "stale": false,
+  "object_info": {
+    "CLIPTextEncode": {
+      "input": {
+        "required": {
+          "text": ["STRING", {}],
+          "clip": ["CLIP", {}]
+        }
+      }
+    },
+    "CheckpointLoaderSimple": {
+      "input": {
+        "required": {
+          "ckpt_name": [["sdxl.safetensors"], {}]
+        }
+      }
+    }
+  }
+}

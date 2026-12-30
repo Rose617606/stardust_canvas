@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "what": "画布节点 data 的「写盘裁剪键表」——前后端唯一事实来源。prune=true 的键在有 assetId 的节点落盘时删除；prune=false 的键必须保留。",
+  "why": "这张表规定画布节点 data 在写盘时哪些键裁剪、哪些保留。资产库 metadata 只能覆盖一部分键，不能作为画布 data 的完整来源；若按资产库口径统一裁剪，会丢失用户编辑的 prompt 以及产物卡的 model_id、params 等运行所需数据。前后端共用这一份 JSON：web/src/canvas/persistFile.ts 直接 import，src/canvas/constants.py 运行时读取，两端都从本表派生。新增或修改键时，必须同时说明四列：键名、权威存储、判断依据、处置。",
+  "consumers": [
+    "web/src/canvas/persistFile.ts 的 ASSET_PROJECTED_DATA_KEYS",
+    "src/canvas/constants.py 的 ASSET_PROJECTED_DATA_KEYS"
+  ],
+  "keys": [
+    {
+      "key": "prompt",
+      "prune": false,
+      "authority": "画布文件 data（无资产库回填）",
+      "basis": "节点编辑与生成链读写该键；落盘后需要保留用户输入。",
+      "action": "保留"
+    },
+    {
+      "key": "description",
+      "prune": true,
+      "authority": "资产行 metadata（新建节点时投影，无回填）",
+      "basis": "节点侧无读取点，值仍保存在资产行。",
+      "action": "裁剪"
+    },
+    {
+      "key": "model",
+      "prune": true,
+      "authority": "资产行 metadata（新建节点时投影，无回填）",
+      "basis": "节点侧仅一个入口读取，该入口当前不可达；值仍保存在资产行。",
+      "action": "裁剪"
+    },
+    {
+      "key": "model_id",
+      "prune": false,
+      "authority": "无资产行写入者，也无回填路径",
+      "basis": "产物卡的重新生成与生成链依赖该键；落盘后需要保留。",
+      "action": "保留"
+    },
+    {
+      "key": "params",
+      "prune": false,
+      "authority": "无资产行写入者，也无回填路径",
+      "basis": "产物卡参数与生成链依赖该键；落盘后需要保留。",
+      "action": "保留"
+    },
+    {
+      "key": "backend",
+      "prune": true,
+      "authority": "无资产行写入者，也无回填路径",
+      "basis": "缺省值与当前唯一执行者一致；节点侧仅一个入口读取，该入口当前不可达。",
+      "action": "裁剪"
+    },
+    {
+      "key": "source_tool",
+      "prune": true,
+      "authority": "资产行 metadata（无回填）",
+      "basis": "节点侧无读取点。",
+      "action": "裁剪"
+    },
+    {
+      "key": "cloudTraceId",
+      "prune": true,
+      "authority": "无资产行写入者，也无回填路径",
+      "basis": "非错误态下节点侧无读取点；错误态例外由 ERROR_STATE_KEPT_KEYS 单独保留。",
+      "action": "裁剪"
+    },
+    {
+      "key": "cloudTaskId",
+      "prune": true,
+      "authority": "无资产行写入者，也无回填路径",
+      "basis": "有资产时节点侧无读取点；仅未物化生成节点把它当生成凭证。",
+      "action": "裁剪"
+    },
+    {
+      "key": "providerTaskId",
+      "prune": true,
+      "authority": "无资产行写入者，也无回填路径",
+      "basis": "仅一个节点入口读取，该入口当前不可达。",
+      "action": "裁剪"
+    },
+    {
+      "key": "time",
+      "prune": true,
+      "authority": "资产行 time 列（无节点回填）",
+      "basis": "节点侧无读取点。",
+      "action": "裁剪"
+    },
+    {
+      "key": "width",
+      "prune": true,
+      "authority": "无资产行写入者；消费方有重建路径",
+      "basis": "资产 metadata 通常不含宽高；需要时可按需探测或量图重建。",
+      "action": "裁剪"
+    },
+    {
+      "key": "height",
+      "prune": true,
+      "authority": "无资产行写入者；消费方有重建路径",
+      "basis": "资产 metadata 通常不含宽高；需要时可按需探测或量图重建。",
+      "action": "裁剪"
+    },
+    {
+      "key": "referenceImageIds",
+      "prune": false,
+      "authority": "无资产行写入者",
+      "basis": "节点读取该键解析引用图；当前只有读路径，没有写路径。",
+      "action": "保留"
+    },
+    {
+      "key": "referenceVideoIds",
+      "prune": false,
+      "authority": "无资产行写入者（与 referenceImageIds 同族）",
+      "basis": "节点读取该键解析参考视频。",
+      "action": "保留"
+    },
+    {
+      "key": "referenceAudioIds",
+      "prune": false,
+      "authority": "无资产行写入者（与 referenceImageIds 同族）",
+      "basis": "节点读取该键解析参考音频。",
+      "action": "保留"
+    },
+    {
+      "key": "voiceId",
+      "prune": true,
+      "authority": "同节点 data.voice_id 的持久副本",
+      "basis": "语音选择双写 voiceId 与 voice_id，读取侧兼容两种拼法。",
+      "action": "裁剪"
+    },
+    {
+      "key": "lyrics",
+      "prune": true,
+      "authority": "无资产行写入者，也无回填路径",
+      "basis": "节点侧无引用，当前也没有歌词编辑入口。",
+      "action": "裁剪"
+    }
+  ]
+}

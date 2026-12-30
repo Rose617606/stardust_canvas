@@ -1,0 +1,103 @@
+{
+  "load_video": {
+    "inputs": {
+      "file": "earring_15s.mp4"
+    },
+    "class_type": "LoadVideo",
+    "_meta": {
+      "title": "加载待超分视频（source 绑定落点）"
+    }
+  },
+  "video_components": {
+    "inputs": {
+      "video": ["load_video", 0]
+    },
+    "class_type": "GetVideoComponents",
+    "_meta": {
+      "title": "拆出帧序列 / 音频 / 帧率"
+    }
+  },
+  "flashvsr_model": {
+    "inputs": {
+      "dit": "diffusion_pytorch_model_streaming_dmd.safetensors",
+      "proj_pt": "LQ_proj_in.ckpt",
+      "emb_pt": "posi_prompt.pth",
+      "version": "1.1",
+      "tiny_long": false,
+      "offload": true
+    },
+    "class_type": "FlashVSR_SM_Model",
+    "_meta": {
+      "title": "装载 FlashVSR 主模型（version 必须与 proj_pt 权重同源）"
+    }
+  },
+  "flashvsr_ksampler": {
+    "inputs": {
+      "model": ["flashvsr_model", 0],
+      "image": ["video_components", 0],
+      "width": 576,
+      "height": 1024,
+      "seed": 1161955395,
+      "scale": 2,
+      "kv_ratio": 3.5,
+      "local_range": 9,
+      "steps": 1,
+      "cfg": 1,
+      "sparse_ratio": 2
+    },
+    "class_type": "FlashVSR_SM_KSampler",
+    "_meta": {
+      "title": "超分采样（width/height 先中心裁切定档，scale 是内部放大倍数）"
+    }
+  },
+  "flashvsr_vae": {
+    "inputs": {
+      "vae": "none",
+      "tcd_encoder": "TCDecoder.ckpt",
+      "lite_vae": "none"
+    },
+    "class_type": "FlashVSR_SM_Vae",
+    "_meta": {
+      "title": "解码器（走 TCDecoder 快档）"
+    }
+  },
+  "flashvsr_decoder": {
+    "inputs": {
+      "vae": ["flashvsr_vae", 0],
+      "latent": ["flashvsr_ksampler", 0],
+      "full_tiled": true,
+      "color_fix": true,
+      "fix_method": "wavelet"
+    },
+    "class_type": "FlashVSR_SM_Decoder",
+    "_meta": {
+      "title": "潜变量解码回帧"
+    }
+  },
+  "create_video": {
+    "inputs": {
+      "images": ["flashvsr_decoder", 0],
+      "fps": ["video_components", 2],
+      "audio": ["video_components", 1],
+      "bit_depth": "auto",
+      "color_space": "sRGB"
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "帧序列＋原音频合回视频"
+    }
+  },
+  "save_video": {
+    "inputs": {
+      "video": ["create_video", 0],
+      "filename_prefix": "video/FlashVSR",
+      "format": "mp4",
+      "format.codec": "h264",
+      "codec": "h264"
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "保存超分视频"
+    }
+  }
+}

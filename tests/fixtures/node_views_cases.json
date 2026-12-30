@@ -1,0 +1,1703 @@
+{
+ "generated_with": "canvas.node_views（NodeDetailDeps 注入面全桩：资产表／子组索引／画布节点；文本文件用真临时目录，mtime 只作判据形状不回放；由一次性生成器产出，生成器已在交付前删除）",
+ "generated_at": "2026-12-09T03:42:55",
+ "source_file": "src/canvas/node_views.py",
+ "source_mtime_iso": "2026-12-08T23:22:54.309473",
+ "source_sha256": "3dee1131efd956376b1f661b3e29c115bcd6d86356a0ff4399b0e94f62fc745a",
+ "head_blob_sha256": "54a6527b561e11f422d4a63d4d76c258c4e5b22b11e6540311535da368f230e3",
+ "compose_node_detail": {
+  "cases": [
+   {
+    "case": "image_missing_asset_row",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "assetId": "a1",
+      "data": {
+       "name": "x.png"
+      }
+     },
+     "assets": {},
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "name",
+       "x.png"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "image_asset_metadata_prompt_null_and_whitelist",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "assetId": "a1"
+     },
+     "assets": {
+      "a1": {
+       "name": "资产名",
+       "metadata": {
+        "prompt": null,
+        "model": "H3",
+        "model_id": "m1",
+        "description": "一段描述",
+        "voice_id": null,
+        "width": 1920,
+        "height": 1080,
+        "duration_ms": 0,
+        "fps": null,
+        "reference_images": [
+         "r1"
+        ],
+        "cloudTaskId": "must-not-leak",
+        "error_message": null
+       }
+      }
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "name",
+       "资产名"
+      ],
+      [
+       "prompt",
+       null
+      ],
+      [
+       "metadata",
+       {
+        "$pairs": [
+         [
+          "model",
+          "H3"
+         ],
+         [
+          "model_id",
+          "m1"
+         ],
+         [
+          "description",
+          "一段描述"
+         ],
+         [
+          "width",
+          1920
+         ],
+         [
+          "height",
+          1080
+         ],
+         [
+          "duration_ms",
+          0
+         ],
+         [
+          "reference_images",
+          [
+           "r1"
+          ]
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "case": "video_file_path_asset_priority",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "video",
+      "data": {
+       "path": "media/a.mp4"
+      }
+     },
+     "assets": {
+      "n1": {
+       "path": "assets/真/a.mp4"
+      }
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "video"
+      ],
+      [
+       "name",
+       "a.mp4"
+      ],
+      [
+       "filePath",
+       "assets/真/a.mp4"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "video_file_path_node_fallback",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "video",
+      "data": {
+       "path": "media/b.mp4"
+      }
+     },
+     "assets": {},
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "video"
+      ],
+      [
+       "name",
+       "b.mp4"
+      ],
+      [
+       "filePath",
+       "media/b.mp4"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_content_crlf_preserved",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text",
+      "assetId": "t1"
+     },
+     "assets": {
+      "t1": {
+       "path": "notes/a.md"
+      }
+     },
+     "files": {
+      "notes/a.md": "第一版\r\n第二行"
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "text"
+      ],
+      [
+       "textContent",
+       "第一版\r\n第二行"
+      ],
+      [
+       "textContentHash",
+       "1450b057bf3b7b8f3fb2eb801e6e81e9af7c08b6355dbb9ebfbc2edf486a081e"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_missing_file_silent",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text",
+      "assetId": "t1"
+     },
+     "assets": {
+      "t1": {
+       "path": "notes/missing.md"
+      }
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "text"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_no_asset_row_no_read",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "assets": {},
+     "files": {
+      "notes/a.md": "不该被读到"
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "text"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "table_content_not_implemented",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "table",
+      "data": {
+       "tablePath": "t.htable"
+      }
+     },
+     "assets": {},
+     "files": {
+      "t.htable": "a,b"
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "table"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "group_indexed_children_order",
+    "input": {
+     "node": {
+      "id": "g1",
+      "type": "group"
+     },
+     "children": {
+      "g1": [
+       "n2",
+       "n1"
+      ]
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "g1"
+      ],
+      [
+       "type",
+       "group"
+      ],
+      [
+       "childIds",
+       [
+        "n2",
+        "n1"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "case": "group_inline_children_utf16_sorted",
+    "input": {
+     "node": {
+      "id": "g1",
+      "type": "group"
+     },
+     "canvas_nodes": [
+      {
+       "id": "c-a",
+       "parentId": "g1"
+      },
+      {
+       "id": "c-😀",
+       "parentId": "g1"
+      },
+      {
+       "id": "c-￿",
+       "parentId": "g1"
+      },
+      {
+       "type": "image",
+       "parentId": "g1"
+      },
+      {
+       "id": "n9"
+      }
+     ],
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "g1"
+      ],
+      [
+       "type",
+       "group"
+      ],
+      [
+       "childIds",
+       [
+        "c-a",
+        "c-😀",
+        "c-￿",
+        null
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "case": "group_over_limit_truncated",
+    "input": {
+     "node": {
+      "id": "g1",
+      "type": "group"
+     },
+     "children": {
+      "g1": [
+       "n00",
+       "n01",
+       "n02",
+       "n03",
+       "n04",
+       "n05",
+       "n06",
+       "n07",
+       "n08",
+       "n09",
+       "n10",
+       "n11",
+       "n12",
+       "n13",
+       "n14",
+       "n15",
+       "n16",
+       "n17",
+       "n18",
+       "n19",
+       "n20",
+       "n21",
+       "n22",
+       "n23",
+       "n24",
+       "n25",
+       "n26",
+       "n27",
+       "n28",
+       "n29",
+       "n30",
+       "n31",
+       "n32",
+       "n33",
+       "n34",
+       "n35",
+       "n36",
+       "n37",
+       "n38",
+       "n39",
+       "n40",
+       "n41",
+       "n42",
+       "n43",
+       "n44",
+       "n45",
+       "n46",
+       "n47",
+       "n48",
+       "n49",
+       "n50",
+       "n51",
+       "n52",
+       "n53",
+       "n54",
+       "n55",
+       "n56"
+      ]
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "g1"
+      ],
+      [
+       "type",
+       "group"
+      ],
+      [
+       "childIds",
+       [
+        "n00",
+        "n01",
+        "n02",
+        "n03",
+        "n04",
+        "n05",
+        "n06",
+        "n07",
+        "n08",
+        "n09",
+        "n10",
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "n19",
+        "n20",
+        "n21",
+        "n22",
+        "n23",
+        "n24",
+        "n25",
+        "n26",
+        "n27",
+        "n28",
+        "n29",
+        "n30",
+        "n31",
+        "n32",
+        "n33",
+        "n34",
+        "n35",
+        "n36",
+        "n37",
+        "n38",
+        "n39",
+        "n40",
+        "n41",
+        "n42",
+        "n43",
+        "n44",
+        "n45",
+        "n46",
+        "n47",
+        "n48",
+        "n49"
+       ]
+      ],
+      [
+       "childIdsTotal",
+       57
+      ]
+     ]
+    }
+   },
+   {
+    "case": "file_identity_name_spaces_and_passthrough",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "file",
+      "data": {
+       "name": "  说明书.pdf  ",
+       "pluginId": "comfyui",
+       "currentWorkflowId": "w1",
+       "currentWorkflowName": "工作流",
+       "comfyuiTemplateCopyOrdinal": 2,
+       "sourceTemplateId": "t1",
+       "sourceTemplateName": "模板",
+       "hasWorkflowContent": true
+      }
+     },
+     "assets": {},
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "file"
+      ],
+      [
+       "name",
+       "  说明书.pdf  "
+      ],
+      [
+       "pluginId",
+       "comfyui"
+      ],
+      [
+       "currentWorkflowId",
+       "w1"
+      ],
+      [
+       "currentWorkflowName",
+       "工作流"
+      ],
+      [
+       "comfyuiTemplateCopyOrdinal",
+       2
+      ],
+      [
+       "sourceTemplateId",
+       "t1"
+      ],
+      [
+       "sourceTemplateName",
+       "模板"
+      ],
+      [
+       "hasWorkflowContent",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "file_persisted_name_from_path",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "file",
+      "data": {
+       "path": "assets/说明书.pdf"
+      }
+     },
+     "assets": {},
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "file"
+      ],
+      [
+       "name",
+       "说明书.pdf"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "file_no_name_at_all",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "file",
+      "data": {
+       "pluginId": "p"
+      }
+     },
+     "assets": {},
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "file"
+      ],
+      [
+       "pluginId",
+       "p"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "edges_present_and_absent_keys",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image"
+     },
+     "incoming": [
+      {
+       "id": "e1",
+       "source": "n0",
+       "target": "n1",
+       "type": "derivation",
+       "data": {
+        "time": "t",
+        "prompt": "猫"
+       }
+      },
+      {
+       "id": "e2",
+       "source": "n0",
+       "target": "n1"
+      }
+     ],
+     "outgoing": [
+      {
+       "id": "e3",
+       "source": "n1",
+       "target": "n2",
+       "type": null
+      }
+     ],
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "incomingEdges",
+       [
+        {
+         "$pairs": [
+          [
+           "source",
+           "n0"
+          ],
+          [
+           "target",
+           "n1"
+          ],
+          [
+           "type",
+           "derivation"
+          ]
+         ]
+        },
+        {
+         "$pairs": [
+          [
+           "source",
+           "n0"
+          ],
+          [
+           "target",
+           "n1"
+          ]
+         ]
+        }
+       ]
+      ],
+      [
+       "outgoingEdges",
+       [
+        {
+         "$pairs": [
+          [
+           "source",
+           "n1"
+          ],
+          [
+           "target",
+           "n2"
+          ],
+          [
+           "type",
+           null
+          ]
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "case": "node_without_id_key",
+    "input": {
+     "node": {
+      "type": "image"
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "type",
+       "image"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "memo_copy_and_hit_semantics",
+    "input": {
+     "node": {
+      "id": "m1",
+      "type": "image"
+     },
+     "memo": {
+      "generation": 1,
+      "max_entries": 2
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "result",
+       {
+        "$pairs": [
+         [
+          "id",
+          "m1"
+         ],
+         [
+          "type",
+          "image"
+         ]
+        ]
+       }
+      ],
+      [
+       "second_is_distinct",
+       true
+      ],
+      [
+       "cache_isolated",
+       true
+      ],
+      [
+       "memo_keys",
+       [
+        "1:m1:"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "case": "asset_name_empty_string_accepted",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "assetId": "a1"
+     },
+     "assets": {
+      "a1": {
+       "name": ""
+      }
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "name",
+       ""
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "build_node_summary": {
+  "cases": [
+   {
+    "case": "image_asset_name_and_prompt_trimmed",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "assetId": "a1"
+     },
+     "assets": {
+      "a1": {
+       "name": "资产上的名字",
+       "metadata": {
+        "prompt": "  画只猫  "
+       }
+      }
+     }
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "name",
+       "资产上的名字"
+      ],
+      [
+       "promptSnippet",
+       "画只猫"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "image_asset_name_empty_string_wins",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "assetId": "a1",
+      "data": {
+       "name": "身份名"
+      }
+     },
+     "assets": {
+      "a1": {
+       "name": ""
+      }
+     }
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "name",
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "case": "image_no_asset_no_name",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image"
+     },
+     "assets": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "file_identity_passthrough_all_keys",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "file",
+      "data": {
+       "name": "  说明书.pdf  ",
+       "pluginId": "comfyui",
+       "currentWorkflowId": "w1",
+       "currentWorkflowName": "工作流",
+       "comfyuiTemplateCopyOrdinal": 2,
+       "sourceTemplateId": "t1",
+       "sourceTemplateName": "模板",
+       "hasWorkflowContent": true
+      }
+     },
+     "assets": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "file"
+      ],
+      [
+       "name",
+       "  说明书.pdf  "
+      ],
+      [
+       "pluginId",
+       "comfyui"
+      ],
+      [
+       "currentWorkflowId",
+       "w1"
+      ],
+      [
+       "currentWorkflowName",
+       "工作流"
+      ],
+      [
+       "comfyuiTemplateCopyOrdinal",
+       2
+      ],
+      [
+       "sourceTemplateId",
+       "t1"
+      ],
+      [
+       "sourceTemplateName",
+       "模板"
+      ],
+      [
+       "hasWorkflowContent",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "group_label_raw_value_kept",
+    "input": {
+     "node": {
+      "id": "g1",
+      "type": "group",
+      "data": {
+       "label": "  第一章  "
+      }
+     },
+     "assets": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "g1"
+      ],
+      [
+       "type",
+       "group"
+      ],
+      [
+       "label",
+       "  第一章  "
+      ]
+     ]
+    }
+   },
+   {
+    "case": "group_label_bom_only_absent",
+    "input": {
+     "node": {
+      "id": "g1",
+      "type": "group",
+      "data": {
+       "label": "﻿"
+      }
+     },
+     "assets": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "g1"
+      ],
+      [
+       "type",
+       "group"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "non_group_label_ignored",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "data": {
+       "label": "x"
+      }
+     },
+     "assets": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "prompt_falls_back_to_description",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "assetId": "a1"
+     },
+     "assets": {
+      "a1": {
+       "metadata": {
+        "description": "一段描述"
+       }
+      }
+     }
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "promptSnippet",
+       "一段描述"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "metadata_not_mapping",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "assetId": "a1"
+     },
+     "assets": {
+      "a1": {
+       "metadata": "不是对象"
+      }
+     }
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "explicit_null_id_kept",
+    "input": {
+     "node": {
+      "id": null,
+      "type": "image"
+     },
+     "assets": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       null
+      ],
+      [
+       "type",
+       "image"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "type_only_node",
+    "input": {
+     "node": {
+      "type": "video"
+     },
+     "assets": {}
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "type",
+       "video"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "asset_id_resolved_from_node_id",
+    "input": {
+     "node": {
+      "id": "a9",
+      "type": "image"
+     },
+     "assets": {
+      "a9": {
+       "name": "反解资产"
+      }
+     }
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "a9"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "name",
+       "反解资产"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "asset_id_from_data_asset_id",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "data": {
+       "assetId": "a1"
+      }
+     },
+     "assets": {
+      "a1": {
+       "name": "data 资产"
+      }
+     }
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "name",
+       "data 资产"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "prompt_snippet_truncated",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image",
+      "assetId": "a1"
+     },
+     "assets": {
+      "a1": {
+       "metadata": {
+        "prompt": "猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫"
+       }
+      }
+     }
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "id",
+       "n1"
+      ],
+      [
+       "type",
+       "image"
+      ],
+      [
+       "promptSnippet",
+       "猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫…"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "resolve_content_stamp": {
+  "cases": [
+   {
+    "case": "non_stamped_type",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "image"
+     },
+     "asset": null,
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "empty"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_no_asset",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "asset": null,
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "empty"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_asset_not_mapping",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "asset": [
+      "不是对象"
+     ],
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "empty"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_empty_path",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "asset": {
+      "path": ""
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "empty"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_non_string_path",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "asset": {
+      "path": 123
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "empty"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_base_dir_none",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "asset": {
+      "path": "a.md"
+     },
+     "base_dir": false
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "missing"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_missing_file",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "asset": {
+      "path": "missing.md"
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "missing"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_existing_file",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "asset": {
+      "path": "a.md"
+     },
+     "files": {
+      "a.md": "x"
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "stamp"
+      ],
+      [
+       "size",
+       1
+      ],
+      [
+       "mtime_digits",
+       true
+      ],
+      [
+       "mtime_matches_stat",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_stable_twice",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "asset": {
+      "path": "a.md"
+     },
+     "files": {
+      "a.md": "x"
+     },
+     "base_dir": true,
+     "repeat": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "stamp"
+      ],
+      [
+       "size",
+       1
+      ],
+      [
+       "mtime_digits",
+       true
+      ],
+      [
+       "mtime_matches_stat",
+       true
+      ],
+      [
+       "stable",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "text_content_changed",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "text"
+     },
+     "asset": {
+      "path": "b.md"
+     },
+     "files": {
+      "b.md": "v1"
+     },
+     "change_content": {
+      "b.md": "v2-longer"
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "stamp"
+      ],
+      [
+       "size",
+       2
+      ],
+      [
+       "mtime_digits",
+       true
+      ],
+      [
+       "mtime_matches_stat",
+       true
+      ],
+      [
+       "second",
+       {
+        "$pairs": [
+         [
+          "kind",
+          "stamp"
+         ],
+         [
+          "size",
+          9
+         ],
+         [
+          "mtime_digits",
+          true
+         ],
+         [
+          "mtime_matches_stat",
+          true
+         ]
+        ]
+       }
+      ],
+      [
+       "changed",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "table_path_missing_file",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "table",
+      "data": {
+       "tablePath": "t.htable"
+      }
+     },
+     "asset": null,
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "missing"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "table_existing_file",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "table",
+      "data": {
+       "tablePath": "t.htable"
+      }
+     },
+     "asset": null,
+     "files": {
+      "t.htable": "table!"
+     },
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "stamp"
+      ],
+      [
+       "size",
+       6
+      ],
+      [
+       "mtime_digits",
+       true
+      ],
+      [
+       "mtime_matches_stat",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "case": "table_non_string_path",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "table",
+      "data": {
+       "tablePath": 5
+      }
+     },
+     "asset": null,
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "empty"
+      ]
+     ]
+    }
+   },
+   {
+    "case": "table_no_data",
+    "input": {
+     "node": {
+      "id": "n1",
+      "type": "table"
+     },
+     "asset": null,
+     "base_dir": true
+    },
+    "expected": {
+     "$pairs": [
+      [
+       "kind",
+       "empty"
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}

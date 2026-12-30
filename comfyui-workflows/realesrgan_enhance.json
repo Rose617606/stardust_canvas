@@ -1,0 +1,110 @@
+{
+  "load_source": {
+    "inputs": {
+      "image": "example.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载源图"
+    }
+  },
+  "upscale_model": {
+    "inputs": {
+      "model_name": "RealESRGAN_x4plus.safetensors"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "加载超分模型（RealESRGAN x4plus）"
+    }
+  },
+  "upscale": {
+    "inputs": {
+      "upscale_model": [
+        "upscale_model",
+        0
+      ],
+      "image": [
+        "load_source",
+        0
+      ]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "超分（×4）"
+    }
+  },
+  "resize": {
+    "inputs": {
+      "image": [
+        "upscale",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 0,
+      "height": 0,
+      "crop": "disabled"
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "目标尺寸（缺省＝源图×4；可选 target_width/target_height）"
+    }
+  },
+  "save": {
+    "inputs": {
+      "images": [
+        "resize",
+        0
+      ],
+      "filename_prefix": "realesrgan_enhance"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图片"
+    }
+  },
+  "sink_tool_version": {
+    "inputs": {
+      "value": "professional"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "参数占位（tool_version：本地轨不消费，固定 ×4）"
+    }
+  },
+  "sink_multiple": {
+    "inputs": {
+      "value": 0.0
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "参数占位（multiple：本地轨不消费）"
+    }
+  },
+  "sink_target_width": {
+    "inputs": {
+      "value": 0
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "参数占位（target_width：本地轨不消费）"
+    }
+  },
+  "sink_target_height": {
+    "inputs": {
+      "value": 0
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "参数占位（target_height：本地轨不消费）"
+    }
+  },
+  "sink_aspect_ratio": {
+    "inputs": {
+      "value": 0.0
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "参数占位（aspect_ratio：本地轨不消费）"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+display-name-zh: 视频处理（ffmpeg）
+summary-cn: 用 ffmpeg 工具完成视频裁剪、转码、抽音、合并与字幕封装。
+desc-cn: 面向本地视频素材的处理工作流：先确认路径与目标，再用 ffmpeg 或 media_edit 执行，产物入册并回到画布。
+tag-cn: 视频处理
+tag-en: video
+version: "0.1.0"
+author-cn: Stardust Canvas
+source: original

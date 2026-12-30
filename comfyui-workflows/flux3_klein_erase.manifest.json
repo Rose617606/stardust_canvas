@@ -1,0 +1,58 @@
+{
+  "title": "擦除（FLUX3 Klein 本地轨——无框纯指令，需在提示词里描述目标）",
+  "media_type": "image",
+  "params": {
+    "source": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "image_paths": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "prompt": {
+      "node": "raw",
+      "input": "value"
+    },
+    "seed": {
+      "node": "sampler",
+      "input": "seed"
+    },
+    "width": {
+      "spots": [
+        {
+          "node": "latent",
+          "input": "width"
+        },
+        {
+          "node": "model_sampling",
+          "input": "width"
+        }
+      ]
+    },
+    "height": {
+      "spots": [
+        {
+          "node": "latent",
+          "input": "height"
+        },
+        {
+          "node": "model_sampling",
+          "input": "height"
+        }
+      ]
+    }
+  },
+  "legacy_params": {
+    "prompt": {
+      "node": "pos",
+      "input": "text"
+    }
+  },
+  "ignored_params": {
+    "bboxes": "FLUX3 无框纯指令版不消费框选区域：请在提示词里描述要擦除的对象（框约束版受 ComfyUI API 的 editor_state 限制，尚未可用）",
+    "bbox": "FLUX3 无框纯指令版不消费框选区域：请在提示词里描述要擦除的对象（框约束版受 ComfyUI API 的 editor_state 限制，尚未可用）",
+    "resolution": "FLUX3 本地轨输出尺寸跟随源图比例（长边上限 2048、按 16 取整），resolution 档位设置不生效",
+    "aspect_ratio": "FLUX3 本地轨输出宽高比跟随源图比例，aspect_ratio 设置不生效"
+  }
+}

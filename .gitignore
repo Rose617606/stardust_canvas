@@ -1,0 +1,35 @@
+# Stardust Canvas OSS —— 导出仓 .gitignore（模板；导出脚本写入 <oss>/.gitignore）
+#
+# 导出只来自 git tracked 文件，本文件管的是导出仓后续开发产生的未跟踪物。
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv*/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / 前端
+node_modules/
+web/dist/
+web/.vite/
+.vitest/
+
+# 构建产物
+dist/
+releases/
+packaging/dist/
+packaging/releases/
+workers/
+
+# 台账与临时物
+temp/
+temp_*.log
+*.log
+*.orig
+.DS_Store
+Thumbs.db

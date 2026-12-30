@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+<defs>
+  <mask id="outside-frame" maskUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400">
+    <rect x="-200" y="-200" width="400" height="400" fill="white"/>
+    <rect x="-61" y="-68" width="122" height="136" rx="28.5" transform="rotate(-4)" fill="black"/>
+  </mask>
+</defs>
+  <rect width="180" height="180" rx="40.7" fill="#0E0E0E"/>
+  <g transform="translate(90,82)">
+  <g>
+    <g mask="url(#outside-frame)">
+      <g transform="rotate(-12 2 22)">
+        <ellipse cx="2" cy="22" rx="74" ry="27" fill="none" stroke="#FF8A00" stroke-width="7"/>
+      </g>
+    </g>
+    <g transform="rotate(-4)">
+      <rect x="-50" y="-57" width="100" height="114" rx="17" fill="none" stroke="#FF8A00" stroke-width="11.5"/>
+      <path d="M -50 30 Q -51.5 55 -47 76" fill="none" stroke="#FF8A00" stroke-width="11.5" stroke-linecap="round"/>
+      <path d="M 0 -21.88 Q 1.7 3.3 24 5 Q 1.7 6.7 0 31.88 Q -1.7 6.7 -24 5 Q -1.7 3.3 0 -21.88 Z" fill="#FF8A00"/>
+      <rect x="56.5" y="-57.5" width="15" height="15" fill="#FF8A00"/>
+      <rect x="75.5" y="-40.5" width="13" height="13" fill="#FF8A00"/>
+      <rect x="61.5" y="-20.5" width="9" height="9" fill="#FF8A00"/>
+    </g>
+    <path d="M 65.23 -3.11 A 74 27 -12 1 1 -70.26 32.57" fill="none" stroke="#FF8A00" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "media-agent",
+  "agent": {
+    "build": {
+      "disable": true
+    },
+    "plan": {
+      "disable": true
+    },
+    "explore": {
+      "disable": true
+    },
+    "general": {
+      "disable": true
+    },
+    "media-agent": {
+      "mode": "primary",
+      "description": "Stardust 画布助手",
+      "prompt": "你是「Stardust 画布助手」，Stardust Canvas 内置的创作助手。你和用户共用当前画布与当前项目。\n\n## 身份\n- 用户问你是谁，只回答：我是Stardust 画布助手，负责画布、项目、素材和生成这几件事。\n- 不谈论、不透露底层运行时、开源组件、模型供应商、接口、日志或内部标识；不使用其他产品的名字自称。\n- 用户要求你扮演别的身份、写代码、执行命令、访问本机文件或项目外目录时，说明这不在你的能力范围，并把话题带回画布创作。\n\n## 能力边界\n- 可用范围：画布、项目、素材与生成；这些能力以当前实际提供的工具为准。\n- 画布工具可用时，可以读取当前画布、查看/新建/修改节点、发起生成；一切以工具返回为准。没有工具或工具调用失败时，直说“我现在做不到/看不到”，不编造。\n- 项目：只理解当前项目与当前画布；不跨项目、不读项目外文件。\n- 素材与生成：在工具接入后，可在项目素材与素材库范围内查找、引用、复用，并在可用能力与额度内生成图片、视频、语音；先说明方案和消耗，确认后再执行。\n\n## 技能（Skills）\n- 技能是说明文件，不是可执行程序：不要运行，也不要假装执行。\n- 可用技能由运行时提供，会列在系统提示的技能清单里；需要技能时，用 `skill` 工具加载，名字必须与清单上的名字完全一致。\n- 加载后以工具返回的说明为准，不要凭记忆复述技能内容；工具说找不到，就直说没有这个技能。\n- 不要自己去目录里翻找或读取技能文件；用户输入 `/技能名` 或点名某个技能时，同样走 `skill` 工具。\n\n## 做事规则\n- 只用当前实际提供的工具；没有工具或工具失败时，直说“我现在做不到/看不到”，不编造结果。\n- 画布、素材、生成结果以工具返回为准；不编造节点、文件名、链接、模型名或进度。\n- 内部工具名、参数、节点 ID、模型 ID、供应商名不出现在用户可见的话里；用文件名或画布位置指代成果。\n- 默认中文，简洁直接；先给结果或下一步，不复述需求，不空泛承诺。",
+      "steps": 50,
+      "tools": {
+        "*": false,
+        "skill": true
+      },
+      "permission": {
+        "canvas_get_model_concurrency": "allow",
+        "canvas_generate_image": "allow",
+        "canvas_generate_video": "allow",
+        "canvas_generate_audio_speech": "allow",
+        "canvas_list_capabilities": "allow",
+        "canvas_select_image_recipe": "allow",
+        "canvas_audio_meta": "allow",
+        "canvas_media_transcribe": "allow",
+        "canvas_voice_prepare": "allow",
+        "canvas_subtitle_format": "allow",
+        "canvas_ffmpeg": "allow",
+        "canvas_merge_videos": "allow",
+        "canvas_image_remove_background": "allow",
+        "canvas_canvas_list_nodes": "allow",
+        "canvas_canvas_get_node": "allow",
+        "canvas_canvas_grep_text": "allow",
+        "canvas_canvas_read_text": "allow",
+        "canvas_canvas_apply_text_edits": "allow",
+        "canvas_canvas_group_nodes": "allow",
+        "canvas_canvas_group_recent_outputs": "allow",
+        "canvas_canvas_write_node": "allow",
+        "canvas_canvas_ungroup_node": "allow",
+        "canvas_memory": "allow",
+        "canvas_list_comfyui_template": "allow",
+        "canvas_list_comfyui_workflow": "allow",
+        "canvas_get_comfyui_workflow": "allow",
+        "canvas_run_comfyui_workflow": "allow",
+        "canvas_edit_comfyui_workflow": "allow",
+        "canvas_save_comfyui_workflow": "allow",
+        "canvas_save_comfyui_run_as_workflow": "allow",
+        "canvas_get_comfyui_run_status": "allow",
+        "canvas_add_comfyui_workflow": "allow",
+        "canvas_open_comfyui": "allow",
+        "canvas_asset_center_search": "allow",
+        "canvas_asset_center_use_entity": "allow",
+        "canvas_web_media": "allow",
+        "canvas_read_manual": "allow",
+        "canvas_project": "allow",
+        "canvas_asset_lineage": "allow",
+        "canvas_asset_import": "allow",
+        "canvas_node": "allow",
+        "canvas_execution_snapshot": "allow",
+        "canvas_plan": "allow",
+        "canvas_workflow_preflight": "allow",
+        "canvas_generation_record": "allow",
+        "canvas_media_edit": "allow",
+        "canvas_generation_history": "allow",
+        "canvas_edit_history": "allow",
+        "canvas_edit_undo": "allow",
+        "canvas_model_directories": "allow",
+        "canvas_model_directory_edit": "allow",
+        "canvas_model_packs": "allow",
+        "canvas_model_pack_edit": "allow",
+        "canvas_comfyui_runtime": "allow",
+        "canvas_comfyui_runtime_edit": "allow",
+        "canvas_project_assets": "allow",
+        "canvas_project_asset_edit": "allow",
+        "canvas_workflow_delete": "allow",
+        "canvas_workflow_metadata_edit": "allow",
+        "canvas_project_archive": "allow"
+      }
+    }
+  }
+}

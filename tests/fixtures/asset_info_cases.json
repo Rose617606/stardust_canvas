@@ -1,0 +1,1762 @@
+{
+  "generated_with": "canvas.asset_info（由一次性生成器产出，生成器已在交付前删除）",
+  "source_path": "src/canvas/asset_info.py",
+  "source_mtime": "2026-12-08T16:24:28.379416+00:00",
+  "source_sha256": "2420b05890a6895cc8a23dcc1a48221fce0bed2c2416c786f04bb61ab8674c2e",
+  "to_asset_info_from_row": {
+    "cases": [
+      {
+        "case": "minimal_row",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {}
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "surface_fixture_row",
+        "row": {
+          "id": "a1",
+          "path": "media/a.png",
+          "type": "file",
+          "name": "a.png",
+          "time": "2026-09-21T00:00:00.000Z",
+          "fileSize": 0,
+          "metadata": null
+        },
+        "expected": {
+          "id": "a1",
+          "path": "media/a.png",
+          "type": "file",
+          "name": "a.png",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T00:00:00.000Z",
+          "fileSize": 0,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "full_metadata_row",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "prompt": "一只猫",
+            "model": "h3",
+            "description": "desc",
+            "width": 1920,
+            "height": 1080,
+            "aspect_ratio": "16:9",
+            "voice_id": "v1",
+            "lyrics": "la la",
+            "composition_plan": [
+              "shot1"
+            ],
+            "params": {
+              "steps": 30
+            },
+            "backend": "ref2va",
+            "model_id": "m-9",
+            "source_tool": "canvas",
+            "cloud_trace_id": "trace-1",
+            "cloud_task_id": "task-1",
+            "gateway_task_id": "gt-1",
+            "provider_task_id": "pt-1",
+            "duration": 12.5,
+            "reference_images": [
+              "r1"
+            ],
+            "subtitle_path": "subs/hello.srt",
+            "tagIds": [
+              "t1",
+              7,
+              "t2",
+              null,
+              "t3"
+            ]
+          }
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "一只猫",
+          "model": "h3",
+          "description": "desc",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "width": 1920,
+          "height": 1080,
+          "aspect_ratio": "16:9",
+          "voice_id": "v1",
+          "lyrics": "la la",
+          "composition_plan": [
+            "shot1"
+          ],
+          "params": {
+            "steps": 30
+          },
+          "backend": "ref2va",
+          "model_id": "m-9",
+          "source_tool": "canvas",
+          "cloud_trace_id": "trace-1",
+          "cloud_task_id": "task-1",
+          "gateway_task_id": "gt-1",
+          "provider_task_id": "pt-1",
+          "duration": 12.5,
+          "reference_images": [
+            "r1"
+          ],
+          "subtitle_path": "subs/hello.srt",
+          "tagIds": [
+            "t1",
+            "t2",
+            "t3"
+          ],
+          "metadata": {
+            "prompt": "一只猫",
+            "model": "h3",
+            "description": "desc",
+            "width": 1920,
+            "height": 1080,
+            "aspect_ratio": "16:9",
+            "voice_id": "v1",
+            "lyrics": "la la",
+            "composition_plan": [
+              "shot1"
+            ],
+            "params": {
+              "steps": 30
+            },
+            "backend": "ref2va",
+            "model_id": "m-9",
+            "source_tool": "canvas",
+            "cloud_trace_id": "trace-1",
+            "cloud_task_id": "task-1",
+            "gateway_task_id": "gt-1",
+            "provider_task_id": "pt-1",
+            "duration": 12.5,
+            "reference_images": [
+              "r1"
+            ],
+            "subtitle_path": "subs/hello.srt",
+            "tagIds": [
+              "t1",
+              7,
+              "t2",
+              null,
+              "t3"
+            ]
+          },
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "width",
+          "height",
+          "aspect_ratio",
+          "voice_id",
+          "lyrics",
+          "composition_plan",
+          "params",
+          "backend",
+          "model_id",
+          "source_tool",
+          "cloud_trace_id",
+          "cloud_task_id",
+          "gateway_task_id",
+          "provider_task_id",
+          "duration",
+          "reference_images",
+          "subtitle_path",
+          "tagIds",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "missing_keys_row",
+        "row": {
+          "id": "a2"
+        },
+        "expected": {
+          "id": "a2",
+          "path": null,
+          "type": "file",
+          "name": null,
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "1970-01-01T00:00:00.000Z",
+          "fileSize": null,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "extra_keys_row",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "custom": "keep",
+            "width": 10
+          },
+          "unknown_top": "ignored",
+          "candidate_note": "ignored"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "width": 10,
+          "metadata": {
+            "custom": "keep",
+            "width": 10
+          },
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "width",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "time_none",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": null,
+          "fileSize": 12,
+          "metadata": {}
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "1970-01-01T00:00:00.000Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "time_epoch_number_raises",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": 1726900000000,
+          "fileSize": 12,
+          "metadata": {}
+        },
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: 1726900000000"
+      },
+      {
+        "case": "time_timezone_iso_raises",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567+08:00",
+          "fileSize": 12,
+          "metadata": {}
+        },
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: '2026-09-21T07:12:34.567+08:00'"
+      },
+      {
+        "case": "time_invalid_string_raises",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "not-a-time",
+          "fileSize": 12,
+          "metadata": {}
+        },
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: 'not-a-time'"
+      },
+      {
+        "case": "time_trailing_newline_quirk",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z\n",
+          "fileSize": 12,
+          "metadata": {}
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z\n",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "metadata_absent",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "metadata_unparseable_string",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": "not json"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "metadata_array",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": [
+            "x"
+          ]
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "metadata_scalar",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": 12
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "metadata_object_extra_keys",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "custom": "keep",
+            "width": 10
+          }
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "width": 10,
+          "metadata": {
+            "custom": "keep",
+            "width": 10
+          },
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "width",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "status_missing",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "missing"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "missing"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "status_active",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "status_none",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": null
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "status_weird",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "weird"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "candidate_both",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "candidate_asset_id": "cand-1",
+          "candidate_path": "miss/new.png"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active",
+          "candidate": {
+            "asset_id": "cand-1",
+            "path": "miss/new.png"
+          }
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status",
+          "candidate"
+        ]
+      },
+      {
+        "case": "candidate_only_id",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "candidate_asset_id": "cand-1"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "candidate_only_path",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "candidate_path": "miss/new.png"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "candidate_empty_strings",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "candidate_asset_id": "",
+          "candidate_path": "miss/new.png"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "candidate_empty_containers_truthy",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "candidate_asset_id": [],
+          "candidate_path": {}
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active",
+          "candidate": {
+            "asset_id": [],
+            "path": {}
+          }
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status",
+          "candidate"
+        ]
+      },
+      {
+        "case": "candidate_bool_true",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "candidate_asset_id": true,
+          "candidate_path": "miss/new.png"
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active",
+          "candidate": {
+            "asset_id": true,
+            "path": "miss/new.png"
+          }
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status",
+          "candidate"
+        ]
+      },
+      {
+        "case": "tag_ids_mixed",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "tagIds": [
+              "t1",
+              7,
+              "t2",
+              null,
+              "t3"
+            ]
+          }
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "tagIds": [
+            "t1",
+            "t2",
+            "t3"
+          ],
+          "metadata": {
+            "tagIds": [
+              "t1",
+              7,
+              "t2",
+              null,
+              "t3"
+            ]
+          },
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "tagIds",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "tag_ids_not_list",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "tagIds": "t1"
+          }
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "tagIds": "t1"
+          },
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "tag_ids_empty",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "tagIds": []
+          }
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "tagIds": [],
+          "metadata": {
+            "tagIds": []
+          },
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "tagIds",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "text_key_zero",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "prompt": 0,
+            "model": 0,
+            "description": 0
+          }
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": 0,
+          "model": 0,
+          "description": 0,
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "prompt": 0,
+            "model": 0,
+            "description": 0
+          },
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "text_key_none",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "prompt": null,
+            "model": null,
+            "description": null
+          }
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "prompt": null,
+            "model": null,
+            "description": null
+          },
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "present_null",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {
+            "width": null,
+            "duration": null
+          }
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "width": null,
+          "duration": null,
+          "metadata": {
+            "width": null,
+            "duration": null
+          },
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "width",
+          "duration",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "type_missing_image_path",
+        "row": {
+          "id": "a1",
+          "path": "photo.png",
+          "type": null,
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {}
+        },
+        "expected": {
+          "id": "a1",
+          "path": "photo.png",
+          "type": "image",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "type_missing_no_ext",
+        "row": {
+          "id": "a1",
+          "path": "notes/plain",
+          "type": null,
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {}
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/plain",
+          "type": "file",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "type_non_string_recomputed",
+        "row": {
+          "id": "a1",
+          "path": "clip.mp4",
+          "type": 5,
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {}
+        },
+        "expected": {
+          "id": "a1",
+          "path": "clip.mp4",
+          "type": "video",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": 12,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      },
+      {
+        "case": "file_size_none",
+        "row": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": null,
+          "metadata": {}
+        },
+        "expected": {
+          "id": "a1",
+          "path": "notes/hello.md",
+          "type": "text",
+          "name": "hello.md",
+          "prompt": "",
+          "model": "",
+          "description": "",
+          "time": "2026-09-21T07:12:34.567Z",
+          "fileSize": null,
+          "metadata": {},
+          "status": "active"
+        },
+        "expected_keys": [
+          "id",
+          "path",
+          "type",
+          "name",
+          "prompt",
+          "model",
+          "description",
+          "time",
+          "fileSize",
+          "metadata",
+          "status"
+        ]
+      }
+    ]
+  },
+  "rows_ordered_by_path": {
+    "cases": [
+      {
+        "case": "unsorted_rows",
+        "rows": [
+          {
+            "id": "2",
+            "path": "z.md"
+          },
+          {
+            "id": "3",
+            "path": "标题.md"
+          },
+          {
+            "id": "1",
+            "path": "a.md"
+          },
+          {
+            "id": "4",
+            "path": "b/inside.md"
+          }
+        ],
+        "expected": [
+          {
+            "id": "1",
+            "path": "a.md"
+          },
+          {
+            "id": "4",
+            "path": "b/inside.md"
+          },
+          {
+            "id": "2",
+            "path": "z.md"
+          },
+          {
+            "id": "3",
+            "path": "标题.md"
+          }
+        ]
+      },
+      {
+        "case": "duplicate_paths_stable",
+        "rows": [
+          {
+            "id": "1",
+            "path": "b.md"
+          },
+          {
+            "id": "2",
+            "path": "a.md"
+          },
+          {
+            "id": "3",
+            "path": "b.md"
+          },
+          {
+            "id": "4",
+            "path": "a.md"
+          }
+        ],
+        "expected": [
+          {
+            "id": "2",
+            "path": "a.md"
+          },
+          {
+            "id": "4",
+            "path": "a.md"
+          },
+          {
+            "id": "1",
+            "path": "b.md"
+          },
+          {
+            "id": "3",
+            "path": "b.md"
+          }
+        ]
+      },
+      {
+        "case": "empty_rows",
+        "rows": [],
+        "expected": []
+      },
+      {
+        "case": "single_row",
+        "rows": [
+          {
+            "id": "solo",
+            "path": "only.md"
+          }
+        ],
+        "expected": [
+          {
+            "id": "solo",
+            "path": "only.md"
+          }
+        ]
+      },
+      {
+        "case": "missing_path_sorts_first",
+        "rows": [
+          {
+            "id": "1",
+            "path": "b.md"
+          },
+          {
+            "id": "2"
+          }
+        ],
+        "expected": [
+          {
+            "id": "2"
+          },
+          {
+            "id": "1",
+            "path": "b.md"
+          }
+        ]
+      },
+      {
+        "case": "none_path_sorts_first",
+        "rows": [
+          {
+            "id": "1",
+            "path": "b.md"
+          },
+          {
+            "id": "2",
+            "path": null
+          }
+        ],
+        "expected": [
+          {
+            "id": "2",
+            "path": null
+          },
+          {
+            "id": "1",
+            "path": "b.md"
+          }
+        ]
+      }
+    ]
+  },
+  "_project_time": {
+    "cases": [
+      {
+        "case": "none",
+        "input": null,
+        "expected": "1970-01-01T00:00:00.000Z"
+      },
+      {
+        "case": "canonical",
+        "input": "2026-09-21T07:12:34.567Z",
+        "expected": "2026-09-21T07:12:34.567Z"
+      },
+      {
+        "case": "canonical_trailing_newline",
+        "input": "2026-09-21T07:12:34.567Z\n",
+        "expected": "2026-09-21T07:12:34.567Z\n"
+      },
+      {
+        "case": "canonical_unicode_digits",
+        "input": "٢٠٢٦-09-21T07:12:34.567Z",
+        "expected": "٢٠٢٦-09-21T07:12:34.567Z"
+      },
+      {
+        "case": "timezone_offset_raises",
+        "input": "2026-09-21T07:12:34.567+08:00",
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: '2026-09-21T07:12:34.567+08:00'"
+      },
+      {
+        "case": "empty_string_raises",
+        "input": "",
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: ''"
+      },
+      {
+        "case": "garbage_raises",
+        "input": "garbage",
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: 'garbage'"
+      },
+      {
+        "case": "date_only_raises",
+        "input": "2026-09-21",
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: '2026-09-21'"
+      },
+      {
+        "case": "no_millis_raises",
+        "input": "2026-09-21T07:12:34Z",
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: '2026-09-21T07:12:34Z'"
+      },
+      {
+        "case": "four_millis_raises",
+        "input": "2026-09-21T07:12:34.5678Z",
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: '2026-09-21T07:12:34.5678Z'"
+      },
+      {
+        "case": "lowercase_z_raises",
+        "input": "2026-09-21T07:12:34.567z",
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: '2026-09-21T07:12:34.567z'"
+      },
+      {
+        "case": "missing_z_raises",
+        "input": "2026-09-21T07:12:34.567",
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: '2026-09-21T07:12:34.567'"
+      },
+      {
+        "case": "epoch_number_raises",
+        "input": 1726900000000,
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: 1726900000000"
+      },
+      {
+        "case": "zero_int_raises",
+        "input": 0,
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: 0"
+      },
+      {
+        "case": "true_raises",
+        "input": true,
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: True"
+      },
+      {
+        "case": "false_raises",
+        "input": false,
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: False"
+      },
+      {
+        "case": "float_raises",
+        "input": 1.5,
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: 1.5"
+      },
+      {
+        "case": "list_raises",
+        "input": [
+          "2026-09-21T07:12:34.567Z"
+        ],
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: ['2026-09-21T07:12:34.567Z']"
+      },
+      {
+        "case": "object_raises",
+        "input": {
+          "time": "2026-09-21T07:12:34.567Z"
+        },
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: {'time': '2026-09-21T07:12:34.567Z'}"
+      },
+      {
+        "case": "shape_only_zero_date",
+        "input": "0000-00-00T00:00:00.000Z",
+        "expected": "0000-00-00T00:00:00.000Z"
+      },
+      {
+        "case": "shape_only_out_of_range",
+        "input": "9999-99-99T99:99:99.999Z",
+        "expected": "9999-99-99T99:99:99.999Z"
+      },
+      {
+        "case": "trailing_space_raises",
+        "input": "2026-09-21T07:12:34.567Z ",
+        "raises": "ValueError",
+        "message": "asset row time is not in the canonical ISO shape: '2026-09-21T07:12:34.567Z '"
+      }
+    ]
+  }
+}

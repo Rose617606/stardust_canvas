@@ -1,0 +1,227 @@
+{
+  "generated_with": "finite_json_value / finite_json_number（JSON 值语义规则；由一次性生成器产出，生成器已在交付前删除）",
+  "cases": [
+    {
+      "id": "nan",
+      "input": {
+        "$float": "NaN"
+      },
+      "expected_value": null,
+      "expected_value_text": "null",
+      "expected_number": null,
+      "expected_number_text": "null",
+      "value_keys": null
+    },
+    {
+      "id": "pos_inf",
+      "input": {
+        "$float": "+Inf"
+      },
+      "expected_value": null,
+      "expected_value_text": "null",
+      "expected_number": null,
+      "expected_number_text": "null",
+      "value_keys": null
+    },
+    {
+      "id": "neg_inf",
+      "input": {
+        "$float": "-Inf"
+      },
+      "expected_value": null,
+      "expected_value_text": "null",
+      "expected_number": null,
+      "expected_number_text": "null",
+      "value_keys": null
+    },
+    {
+      "id": "zero_float",
+      "input": 0.0,
+      "expected_value": 0.0,
+      "expected_value_text": "0.0",
+      "expected_number": 0.0,
+      "expected_number_text": "0.0",
+      "value_keys": null
+    },
+    {
+      "id": "one_half",
+      "input": 1.5,
+      "expected_value": 1.5,
+      "expected_value_text": "1.5",
+      "expected_number": 1.5,
+      "expected_number_text": "1.5",
+      "value_keys": null
+    },
+    {
+      "id": "neg_two_half",
+      "input": -2.5,
+      "expected_value": -2.5,
+      "expected_value_text": "-2.5",
+      "expected_number": -2.5,
+      "expected_number_text": "-2.5",
+      "value_keys": null
+    },
+    {
+      "id": "int",
+      "input": 42,
+      "expected_value": 42,
+      "expected_value_text": "42",
+      "expected_number": 42,
+      "expected_number_text": "42",
+      "value_keys": null
+    },
+    {
+      "id": "true",
+      "input": true,
+      "expected_value": true,
+      "expected_value_text": "true",
+      "expected_number": true,
+      "expected_number_text": "true",
+      "value_keys": null
+    },
+    {
+      "id": "false",
+      "input": false,
+      "expected_value": false,
+      "expected_value_text": "false",
+      "expected_number": false,
+      "expected_number_text": "false",
+      "value_keys": null
+    },
+    {
+      "id": "none",
+      "input": null,
+      "expected_value": null,
+      "expected_value_text": "null",
+      "expected_number": null,
+      "expected_number_text": "null",
+      "value_keys": null
+    },
+    {
+      "id": "nan_string",
+      "input": "NaN",
+      "expected_value": "NaN",
+      "expected_value_text": "\"NaN\"",
+      "expected_number": "NaN",
+      "expected_number_text": "\"NaN\"",
+      "value_keys": null
+    },
+    {
+      "id": "nested",
+      "input": {
+        "a": {
+          "$float": "NaN"
+        },
+        "b": [
+          {
+            "$float": "+Inf"
+          },
+          {
+            "c": {
+              "$float": "-Inf"
+            }
+          }
+        ],
+        "d": 1.0
+      },
+      "expected_value": {
+        "a": null,
+        "b": [
+          null,
+          {
+            "c": null
+          }
+        ],
+        "d": 1.0
+      },
+      "expected_value_text": "{\"a\":null,\"b\":[null,{\"c\":null}],\"d\":1.0}",
+      "expected_number": {
+        "a": {
+          "$float": "NaN"
+        },
+        "b": [
+          {
+            "$float": "+Inf"
+          },
+          {
+            "c": {
+              "$float": "-Inf"
+            }
+          }
+        ],
+        "d": 1.0
+      },
+      "expected_number_text": "{\"a\":{\"$float\":\"NaN\"},\"b\":[{\"$float\":\"+Inf\"},{\"c\":{\"$float\":\"-Inf\"}}],\"d\":1.0}",
+      "value_keys": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "key_order",
+      "input": {
+        "b": 2,
+        "0": 1
+      },
+      "expected_value": {
+        "b": 2,
+        "0": 1
+      },
+      "expected_value_text": "{\"b\":2,\"0\":1}",
+      "expected_number": {
+        "b": 2,
+        "0": 1
+      },
+      "expected_number_text": "{\"b\":2,\"0\":1}",
+      "value_keys": [
+        "b",
+        "0"
+      ]
+    },
+    {
+      "id": "tuple",
+      "input": {
+        "$tuple": [
+          {
+            "$float": "NaN"
+          },
+          1
+        ]
+      },
+      "expected_value": [
+        null,
+        1
+      ],
+      "expected_value_text": "[null,1]",
+      "expected_number": {
+        "$tuple": [
+          {
+            "$float": "NaN"
+          },
+          1
+        ]
+      },
+      "expected_number_text": "{\"$tuple\":[{\"$float\":\"NaN\"},1]}",
+      "value_keys": null
+    },
+    {
+      "id": "empty_dict",
+      "input": {},
+      "expected_value": {},
+      "expected_value_text": "{}",
+      "expected_number": {},
+      "expected_number_text": "{}",
+      "value_keys": []
+    },
+    {
+      "id": "empty_list",
+      "input": [],
+      "expected_value": [],
+      "expected_value_text": "[]",
+      "expected_number": [],
+      "expected_number_text": "[]",
+      "value_keys": null
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "H3 唇形同步（h3_lipsync）",
+  "media_type": "video",
+  "randomize_seed": true,
+  "params": {
+    "seed": {
+      "node": "140:129",
+      "input": "noise_seed"
+    },
+    "source": {
+      "node": "load_video",
+      "input": "file"
+    },
+    "prompt": {
+      "node": "140:131",
+      "input": "prompt"
+    },
+    "duration": {
+      "node": "140:133",
+      "input": "value"
+    },
+    "audio": {
+      "node": "load_audio",
+      "input": "audio"
+    },
+    "video_paths": {
+      "node": "load_video",
+      "input": "file"
+    },
+    "audio_paths": {
+      "node": "load_audio",
+      "input": "audio"
+    }
+  }
+}

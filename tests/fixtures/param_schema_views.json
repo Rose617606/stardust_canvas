@@ -1,0 +1,381 @@
+{
+  "localH3T2V": {
+    "version": 1,
+    "source": "manifest:h3_t2v",
+    "params": {
+      "aspect_ratio": {
+        "label": "宽高比",
+        "control": "enum",
+        "default": "16:9 (Widescreen)",
+        "min": null,
+        "max": null,
+        "step": null,
+        "integer": false,
+        "options": [
+          {
+            "value": "1:1 (Square)",
+            "label": "1:1",
+            "disabled": false
+          },
+          {
+            "value": "2:3 (Portrait Photo)",
+            "label": "2:3",
+            "disabled": false
+          },
+          {
+            "value": "3:2 (Photo)",
+            "label": "3:2",
+            "disabled": false
+          },
+          {
+            "value": "3:4 (Portrait Standard)",
+            "label": "3:4",
+            "disabled": false
+          },
+          {
+            "value": "4:3 (Standard)",
+            "label": "4:3",
+            "disabled": false
+          },
+          {
+            "value": "9:16 (Portrait Widescreen)",
+            "label": "9:16",
+            "disabled": false
+          },
+          {
+            "value": "16:9 (Widescreen)",
+            "label": "16:9",
+            "disabled": false
+          },
+          {
+            "value": "21:9 (Ultrawide)",
+            "label": "21:9",
+            "disabled": false
+          }
+        ],
+        "group": "resolution",
+        "order": 10,
+        "advanced": false,
+        "unit": "",
+        "help": "",
+        "required": false,
+        "visibleWhen": null,
+        "verifiedMax": null,
+        "unverifiedHint": null,
+        "display": null,
+        "randomizePerRun": false,
+        "mediaKind": null,
+        "maxItems": null
+      },
+      "megapixels": {
+        "label": "清晰度（MP）",
+        "control": "number",
+        "default": 0.4,
+        "min": 0.1,
+        "max": 16,
+        "step": 0.1,
+        "integer": false,
+        "options": null,
+        "group": "resolution",
+        "order": 20,
+        "advanced": false,
+        "unit": "MP",
+        "help": "",
+        "required": false,
+        "visibleWhen": null,
+        "verifiedMax": 0.4,
+        "unverifiedHint": "未验证：可能显存不足/更慢",
+        "display": {
+          "kind": "resolution",
+          "aspectRatioParam": "aspect_ratio",
+          "multiple": 32
+        },
+        "randomizePerRun": false,
+        "mediaKind": null,
+        "maxItems": null
+      },
+      "seed": {
+        "label": "种子",
+        "control": "seed",
+        "default": "0",
+        "min": 0,
+        "max": 9007199254740991,
+        "step": 1,
+        "integer": false,
+        "options": null,
+        "group": "basic",
+        "order": 30,
+        "advanced": false,
+        "unit": "",
+        "help": "",
+        "required": false,
+        "visibleWhen": null,
+        "verifiedMax": null,
+        "unverifiedHint": null,
+        "display": null,
+        "randomizePerRun": true,
+        "mediaKind": null,
+        "maxItems": null
+      }
+    }
+  },
+  "cloudMiniMaxH3Max": {
+    "version": 1,
+    "source": "cloud:MiniMax-H3-Max",
+    "params": {
+      "image_mode": {
+        "label": "图像模式",
+        "control": "enum",
+        "default": "reference",
+        "min": null,
+        "max": null,
+        "step": null,
+        "integer": false,
+        "options": [
+          {
+            "value": "reference",
+            "label": "参考",
+            "disabled": false
+          },
+          {
+            "value": "first-last-frame",
+            "label": "首尾帧",
+            "disabled": false
+          },
+          {
+            "value": "text-to-video",
+            "label": "文生视频",
+            "disabled": false
+          }
+        ],
+        "group": "basic",
+        "order": 0,
+        "advanced": false,
+        "unit": "",
+        "help": "",
+        "required": false,
+        "visibleWhen": null,
+        "verifiedMax": null,
+        "unverifiedHint": null,
+        "display": null,
+        "randomizePerRun": false,
+        "mediaKind": null,
+        "maxItems": null
+      },
+      "aspect_ratio": {
+        "label": "宽高比",
+        "control": "enum",
+        "default": "adaptive",
+        "min": null,
+        "max": null,
+        "step": null,
+        "integer": false,
+        "options": [
+          {
+            "value": "adaptive",
+            "label": "自适应",
+            "disabled": false
+          },
+          {
+            "value": "16:9",
+            "label": "16:9",
+            "disabled": false
+          },
+          {
+            "value": "4:3",
+            "label": "4:3",
+            "disabled": false
+          },
+          {
+            "value": "1:1",
+            "label": "1:1",
+            "disabled": false
+          },
+          {
+            "value": "3:4",
+            "label": "3:4",
+            "disabled": false
+          },
+          {
+            "value": "9:16",
+            "label": "9:16",
+            "disabled": false
+          },
+          {
+            "value": "21:9",
+            "label": "21:9",
+            "disabled": false
+          }
+        ],
+        "group": "basic",
+        "order": 1,
+        "advanced": false,
+        "unit": "",
+        "help": "",
+        "required": false,
+        "visibleWhen": {
+          "param": "image_mode",
+          "notEquals": "first-last-frame"
+        },
+        "verifiedMax": null,
+        "unverifiedHint": null,
+        "display": null,
+        "randomizePerRun": false,
+        "mediaKind": null,
+        "maxItems": null
+      },
+      "resolution": {
+        "label": "分辨率",
+        "control": "enum",
+        "default": "768P",
+        "min": null,
+        "max": null,
+        "step": null,
+        "integer": false,
+        "options": [
+          {
+            "value": "768P",
+            "label": "768P",
+            "disabled": false
+          },
+          {
+            "value": "480P",
+            "label": "480P",
+            "disabled": false
+          }
+        ],
+        "group": "basic",
+        "order": 2,
+        "advanced": false,
+        "unit": "",
+        "help": "",
+        "required": false,
+        "visibleWhen": null,
+        "verifiedMax": null,
+        "unverifiedHint": null,
+        "display": null,
+        "randomizePerRun": false,
+        "mediaKind": null,
+        "maxItems": null
+      },
+      "duration": {
+        "label": "时长",
+        "control": "enum",
+        "default": "5",
+        "min": null,
+        "max": null,
+        "step": null,
+        "integer": false,
+        "options": [
+          {
+            "value": "5",
+            "label": "5",
+            "disabled": false
+          },
+          {
+            "value": "6",
+            "label": "6",
+            "disabled": false
+          },
+          {
+            "value": "7",
+            "label": "7",
+            "disabled": false
+          },
+          {
+            "value": "8",
+            "label": "8",
+            "disabled": false
+          },
+          {
+            "value": "9",
+            "label": "9",
+            "disabled": false
+          },
+          {
+            "value": "10",
+            "label": "10",
+            "disabled": false
+          },
+          {
+            "value": "11",
+            "label": "11",
+            "disabled": false
+          },
+          {
+            "value": "12",
+            "label": "12",
+            "disabled": false
+          },
+          {
+            "value": "13",
+            "label": "13",
+            "disabled": false
+          },
+          {
+            "value": "14",
+            "label": "14",
+            "disabled": false
+          },
+          {
+            "value": "15",
+            "label": "15",
+            "disabled": false
+          }
+        ],
+        "group": "basic",
+        "order": 3,
+        "advanced": false,
+        "unit": "",
+        "help": "",
+        "required": false,
+        "visibleWhen": null,
+        "verifiedMax": null,
+        "unverifiedHint": null,
+        "display": null,
+        "randomizePerRun": false,
+        "mediaKind": null,
+        "maxItems": null
+      },
+      "prompt_expansion_mode": {
+        "label": "提示词扩写",
+        "control": "enum",
+        "default": "balanced",
+        "min": null,
+        "max": null,
+        "step": null,
+        "integer": false,
+        "options": [
+          {
+            "value": "disabled",
+            "label": "关闭",
+            "disabled": false
+          },
+          {
+            "value": "balanced",
+            "label": "均衡",
+            "disabled": false
+          },
+          {
+            "value": "quality",
+            "label": "高质量",
+            "disabled": false
+          }
+        ],
+        "group": "basic",
+        "order": 4,
+        "advanced": false,
+        "unit": "",
+        "help": "",
+        "required": false,
+        "visibleWhen": null,
+        "verifiedMax": null,
+        "unverifiedHint": null,
+        "display": null,
+        "randomizePerRun": false,
+        "mediaKind": null,
+        "maxItems": null
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "title": "重绘（FLUX3 Klein·官方管线）",
+  "media_type": "image",
+  "params": {
+    "source": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "image_paths": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "prompt": {
+      "node": "raw",
+      "input": "value"
+    },
+    "seed": {
+      "node": "sampler",
+      "input": "seed"
+    }
+  },
+  "legacy_params": {
+    "prompt": {
+      "node": "pos",
+      "input": "text"
+    }
+  },
+  "ignored_params": {
+    "bbox": "FLUX3 无框纯指令版不消费框选区域：本次按整图指令重绘，框内/框外不做区分（框约束版受 ComfyUI API 的 editor_state 限制，尚未可用）",
+    "model": "本地轨固定 FLUX3 Klein 单模型，模型选择仅云端轨生效",
+    "resolution": "本地重绘固定输出 1248×1248（官方管线），该参数不生效",
+    "aspect_ratio": "本地重绘固定输出 1248×1248（官方管线），该参数不生效",
+    "mask": "FLUX3 无框纯指令版不消费蒙版：蒙版输入不会写入工作流"
+  }
+}

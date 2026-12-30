@@ -1,0 +1,27 @@
+{
+  "title": "超分（RealESRGAN ×4 本地轨）",
+  "media_type": "image",
+  "params": {
+    "source": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "image_paths": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "target_width": {
+      "node": "resize",
+      "input": "width"
+    },
+    "target_height": {
+      "node": "resize",
+      "input": "height"
+    }
+  },
+  "ignored_params": {
+    "tool_version": "本地轨固定使用 RealESRGAN ×4，画质档位仅云端轨生效",
+    "multiple": "本地轨固定 ×4 放大，倍数设置仅云端轨生效",
+    "aspect_ratio": "本地轨输出比例跟随源图，比例设置暂不生效"
+  }
+}

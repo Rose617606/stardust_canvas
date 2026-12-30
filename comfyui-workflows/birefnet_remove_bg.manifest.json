@@ -1,0 +1,14 @@
+{
+  "title": "去背景（BiRefNet 本地轨）",
+  "media_type": "image",
+  "params": {
+    "source": {
+      "node": "load_source",
+      "input": "image"
+    },
+    "image_paths": {
+      "node": "load_source",
+      "input": "image"
+    }
+  }
+}
